@@ -1,0 +1,75 @@
+# Lexicon
+
+**A prompting dictionary for Claude Code.** Lexicon keeps the precise words I use to talk to AI models next to the chat, so I can find the right word fast, check my draft against it before sending, and turn a vague prompt into a clear one.
+
+> *Resumen en español más abajo.*
+
+## Why
+
+Models do what you *say*, not what you *mean*. Most bad answers trace back to a prompt that was ambiguous, wordy or loose, not to a weak model. My way of working with AI comes down to one habit: **say exactly what I mean, in plain words, with as little as possible.**
+
+A good vocabulary is the cheapest way to get there:
+
+- **Clear.** One precise word removes a whole family of misreadings. *"Logging is orthogonal to this change"* leaves less room than *"logging doesn't really have much to do with this"*.
+- **Efficient.** One word often replaces a sentence. *"Don't hedge"* says what *"please don't fill the answer with qualifiers and 'it depends' to avoid committing"* says.
+- **Rigorous.** Some words carry a standard with them. Asking for a *falsifiable* hypothesis, the *invariants* of a function or the *root cause* of a bug sets a bar the model has to meet.
+- **Not complicated.** No tricks, templates or magic phrases. Just the right word in the right place, the way you'd brief a sharp colleague.
+
+Lexicon is the tool I built to practise that habit every day.
+
+## What it does
+
+A pane beside the chat in every Claude Code session:
+
+- **Search as you type.** Matches in the word rank above matches in the definition. Accents and case are ignored, and small typos are tolerated when nothing matches exactly.
+- **Search by meaning.** Press Enter and Claude (Haiku) finds the entry you half-remember from a fragment of its definition, a synonym or a related idea.
+- **Read and add fast.** Click a word for its definition. Add one with `word: definition` in the pane, or with `/lex word: definition` from the prompt.
+- **Bilingual entries.** One entry can hold an English and a Spanish word that share a definition: `orthogonal / ortogonal: independent; changing one doesn't affect the other`.
+- **Review my draft.** "review prompt" reads the unsent draft and underlines the places where a dictionary word would be more precise, with the suggestion shown inline. Click a suggestion to apply it. Nothing is ever sent for you.
+- **Improve a pasted prompt.** Paste a prompt and Claude (Sonnet) rewrites it with your words where they truly add precision. It keeps your intent, requirements, language and length, and shows which words it used and why. One click puts the result in the message box.
+
+It starts with 50 words for reasoning, precise language, engineering and design, and communication: *steelman*, *falsifiable*, *parsimony*, *conflate*, *invariant*, *blast radius*, *Chesterton's fence*, *table stakes*, *sycophancy*, and more. Each comes with an example of use in a prompt. Seeding only ever adds: your own words and edits are never touched, and a word you delete stays deleted.
+
+## Install
+
+At the prompt of a terminal Claude Code session:
+
+```
+/plugin install lexicon --marketplace CarlosHDev85/lexicon
+```
+
+From a shell:
+
+```
+claude plugin install lexicon --marketplace CarlosHDev85/lexicon
+```
+
+In the Claude desktop app (Code tab): click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `CarlosHDev85/lexicon`, then **Add plugin**.
+
+Then open the pane with `/lex`. It also opens by itself at the start of each session.
+
+## Privacy and cost
+
+- Your dictionary is stored locally, in Claude Code's plugin store on your machine.
+- Search by meaning, draft review and prompt improvement send your dictionary and the text involved to Claude through your own Claude Code session. Those calls count toward your usage like any other request. Plain search, reading and adding make no model calls.
+
+## Development
+
+```
+claude plugin validate .
+claude plugin test .
+```
+
+The code is a single hooks module (`hooks/register.tsx`), the starter words are in `hooks/seed.ts`, and the tests are in `hooks/lexicon.test.tsx`.
+
+## License
+
+MIT
+
+---
+
+## Resumen en español
+
+**Lexicon es un diccionario para escribir prompts en Claude Code.** Lo hice porque creo que los modelos hacen lo que dices, no lo que quieres decir. Por eso intento decir exactamente lo que quiero, con palabras simples y las menos posibles. Una palabra precisa hace un prompt más **claro** (menos interpretaciones), más **eficiente** (una palabra reemplaza una frase) y más **riguroso** (palabras como *falsable* o *invariante* le ponen un estándar al modelo), sin complicarlo con trucos.
+
+Es un panel junto al chat con búsqueda instantánea y por significado, entradas bilingües (inglés / español), una revisión de tu borrador antes de enviarlo y una función que mejora un prompt pegado usando tus palabras. Para instalarlo: `/plugin install lexicon --marketplace CarlosHDev85/lexicon`.

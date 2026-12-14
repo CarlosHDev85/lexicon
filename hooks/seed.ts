@@ -1,0 +1,61 @@
+// Starter vocabulary, advanced: less common words that make prompts and
+// requirements sharper. Each has a short example of use in a prompt.
+export const SEED: readonly string[] = [
+  // Razonamiento
+  'first principles / primeros principios: razonar desde las verdades básicas en lugar de por analogía o costumbre. Ej: "resuélvelo desde primeros principios, sin copiar cómo lo hacen otros"',
+  'second-order effects / efectos de segundo orden: consecuencias de las consecuencias, las que aparecen después. Ej: "considera los efectos de segundo orden de cachear esto"',
+  'counterfactual / contrafactual: lo que habría pasado si algo hubiera sido distinto. Ej: "¿cuál es el contrafactual si no hacemos la migración?"',
+  'steelman / argumento de acero: la versión más fuerte y justa de una postura contraria. Ej: "haz el steelman de usar SQL en vez de DynamoDB"',
+  'strawman / hombre de paja: deformar una postura para refutarla fácilmente; pedir que se evite. Ej: "no hagas un hombre de paja de la otra opción"',
+  'falsifiable / falsable: que puede demostrarse falso con una prueba concreta. Ej: "dame una hipótesis falsable sobre por qué falla el deploy"',
+  'parsimony / parsimonia: preferir la explicación o solución más simple que basta (navaja de Ockham). Ej: "aplica parsimonia: la explicación más simple primero"',
+  'confound / variable de confusión: factor oculto que hace parecer que A causa B. Ej: "¿hay alguna variable de confusión en esta métrica?"',
+  'calibrated / calibrado: que la confianza declarada coincide con la probabilidad real de acertar. Ej: "da tu respuesta con confianza calibrada, en %"',
+  'epistemic status / estatus epistémico: qué tan seguro es algo y de dónde sale (dato, inferencia, suposición). Ej: "marca el estatus epistémico de cada afirmación"',
+  'conflate / amalgamar: tratar como una sola cosa dos conceptos distintos. Ej: "no amalgames autenticación con autorización"',
+  'presuppose / presuponer: dar algo por sentado dentro de la propia pregunta. Ej: "señala qué presupone mi pregunta que podría ser falso"',
+  'tacit / tácito: conocimiento que se tiene pero no se dice; la IA no lo ve. Ej: "hazme preguntas para sacar los requisitos tácitos"',
+  'latent / latente: que existe pero aún no se manifiesta. Ej: "busca bugs latentes que solo aparecerían con más carga"',
+  'emergent / emergente: comportamiento del sistema que no está en ninguna parte por separado. Ej: "¿qué comportamiento emergente puede salir de estos reintentos?"',
+
+  // Lenguaje preciso
+  'disambiguate / desambiguar: elegir explícitamente entre los sentidos posibles de algo. Ej: "antes de responder, desambigua qué entiendes por usuario activo"',
+  'delineate / delimitar: trazar con precisión los bordes de algo. Ej: "delimita qué hace este servicio y qué no"',
+  'elucidate / dilucidar: aclarar algo confuso hasta que se entienda. Ej: "dilucida por qué estos dos tests se contradicen"',
+  'elide / elidir: omitir partes a propósito. Ej: "elide el código que no cambia, muestra solo el diff"',
+  'gloss / glosa: explicación breve al margen de un término. Ej: "añade una glosa de una línea a cada término técnico"',
+  'hedge / curarse en salud: llenar la respuesta de matices y "depende" para no comprometerse. Ej: "no te cures en salud: recomienda una opción"',
+  'pithy / incisivo: breve, con fuerza y al grano. Ej: "dame tres títulos incisivos, máximo 6 palabras"',
+  'register / registro: nivel de formalidad y vocabulario de un texto. Ej: "mantén un registro técnico pero cercano"',
+  'connotation / connotación: lo que una palabra sugiere además de su significado literal. Ej: "evita palabras con connotación negativa para el cliente"',
+  'idiomatic / idiomático: que suena natural para un nativo o sigue las convenciones de un lenguaje. Ej: "reescríbelo en TypeScript idiomático"',
+  'hand-wave / pasar de puntillas: saltarse lo difícil con vaguedades. Ej: "no pases de puntillas por el manejo de errores, detállalo"',
+  'desideratum / desiderátum: algo deseable, no obligatorio. Ej: "separa requisitos de desiderata"',
+  'operationalize / operacionalizar: convertir una idea vaga en algo medible o ejecutable. Ej: "operacionaliza rápido: ¿qué latencia exacta?"',
+  'adjudicate / dirimir: decidir entre posturas en conflicto con un criterio. Ej: "dirime entre estas dos propuestas según costo y riesgo"',
+
+  // Ingeniería y diseño
+  'invariant / invariante: condición que siempre debe ser verdad, pase lo que pase. Ej: "el invariante es que el saldo nunca es negativo"',
+  'precondition / precondición: lo que debe cumplirse antes de ejecutar algo; su par es la postcondición. Ej: "lista precondiciones y postcondiciones de esta función"',
+  'orthogonal / ortogonal: independiente; cambiar uno no afecta al otro. Ej: "el logging es ortogonal a este cambio, no lo toques"',
+  'load-bearing / estructural: pieza de la que depende todo lo demás; tocarla es riesgoso. Ej: "¿qué partes de este módulo son estructurales?"',
+  'canonical / canónico: la forma oficial o de referencia, la fuente única de verdad. Ej: "¿cuál es la fuente canónica del precio?"',
+  'MECE / MECE: mutuamente excluyente y colectivamente exhaustivo; categorías sin solapes ni huecos. Ej: "clasifica los errores de forma MECE"',
+  'leaky abstraction / abstracción con fugas: abstracción que obliga a conocer lo que esconde. Ej: "¿este wrapper es una abstracción con fugas?"',
+  'graceful degradation / degradación elegante: seguir funcionando parcialmente cuando algo falla. Ej: "si el servicio de recomendaciones cae, degrada con elegancia"',
+  'fail fast / fallar rápido: detectar y cortar en cuanto algo está mal, en vez de seguir con datos malos. Ej: "valida la config al arrancar y falla rápido"',
+  'blast radius / radio de impacto: cuánto se rompe si esto falla. Ej: "minimiza el radio de impacto del deploy"',
+  'one-way door / puerta de un solo sentido: decisión difícil o imposible de revertir; exige más cuidado. Ej: "¿cuáles de estas decisiones son puertas de un solo sentido?"',
+  "Chesterton's fence / valla de Chesterton: no quites algo hasta entender por qué se puso. Ej: \"antes de borrar este check, aplica la valla de Chesterton\"",
+  'provenance / procedencia: de dónde viene un dato y por qué manos pasó. Ej: "cita la procedencia de cada cifra"',
+  'grounded / fundamentado: respaldado en fuentes o datos dados, no inventado. Ej: "responde solo fundamentado en estos documentos"',
+  'affordance / posibilidad de uso: lo que un elemento invita a hacer con solo verlo. Ej: "¿qué affordance tiene este botón? ¿parece clicable?"',
+
+  // Proceso y comunicación
+  'north star / estrella polar: la métrica u objetivo que guía todas las decisiones. Ej: "nuestra estrella polar es el tiempo hasta el primer pedido"',
+  'table stakes / mínimo indispensable: lo básico sin lo cual ni se compite. Ej: "separa lo que es mínimo indispensable de lo diferenciador"',
+  'litmus test / prueba de fuego: criterio simple y decisivo para juzgar algo. Ej: "¿cuál sería la prueba de fuego de que esto funciona?"',
+  'bikeshedding / discusión bizantina: gastar tiempo en detalles triviales mientras lo importante espera. Ej: "esto es bizantino, céntrate en el modelo de datos"',
+  'yak shaving / afeitar al yak: cadena de tareas previas que te aleja del objetivo real. Ej: "si para esto hay que afeitar al yak, avísame antes"',
+  'sycophancy / complacencia: dar la razón para agradar en vez de decir la verdad. Ej: "sin complacencia: dime qué está mal de mi plan"',
+]

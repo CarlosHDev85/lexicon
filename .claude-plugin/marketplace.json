@@ -1,0 +1,6 @@
+{
+  "name": "carloshdev85-lexicon",
+  "owner": { "name": "CarlosHDev85" },
+  "description": "Lexicon: a prompting dictionary mod for Claude Code.",
+  "plugins": [{ "name": "lexicon", "source": "./" }]
+}
