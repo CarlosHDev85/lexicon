@@ -364,3 +364,31 @@ for (const surface of ['terminal', 'desktop'] as const) {
     await ui.unmount()
   })
 }
+
+for (const [lang, want] of [
+  ['en', { count: '3 words', review: 'Review my draft', none: 'Nothing matches “zzqx”' }],
+  ['es', { count: '3 palabras', review: 'Revisar mi borrador', none: 'Nada coincide con “zzqx”' }],
+  ['en-es', { count: '3 palabras', review: 'Revisar mi borrador', none: 'Nada coincide con “zzqx”' }],
+] as const) {
+  test(`the pane speaks the language option (${lang}) and says when nothing matches`, { options: { language: lang } }, async ($, on) => {
+    const kv: Record<string, unknown> = { 'seeded-3': true, 'seed-lang': lang, 'fixed-accents-1': true, entries: SEED }
+    seedHooks(on, kv)
+    await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+    const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+    expect(await ui.find({ type: 'Text', text: want.count })).toBeDefined()
+    expect(await ui.find({ key: 'review', text: want.review })).toBeDefined()
+    await ui.input({ key: 'q', text: 'zzqx', kind: 'change' })
+    expect(await ui.find({ type: 'Text', text: want.none })).toBeDefined()
+    await ui.unmount()
+  })
+}
+
+test('an empty dictionary says so and how to add a word', async ($, on) => {
+  const kv: Record<string, unknown> = { 'seeded-3': true, 'seed-lang': 'en', 'fixed-accents-1': true, entries: [] }
+  seedHooks(on, kv)
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect(await ui.find({ type: 'Text', text: 'Your dictionary is empty' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^0 words$/ })).toBeDefined()
+  await ui.unmount()
+})

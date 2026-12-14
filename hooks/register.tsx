@@ -2,6 +2,8 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Entry, Improved, Review, Semantic, Suggestion } from '../types'
+import { copyFor } from './copy'
+import type { Copy } from './copy'
 import { LANGS, SEED, render } from './seed'
 import type { Lang } from './seed'
 
@@ -21,6 +23,9 @@ const improved = atom({ plugin: 'lexicon', key: 'improved' } as const, null as I
 const improving = atom({ plugin: 'lexicon', key: 'improving' } as const, false, { shape: 'improving-1' })
 const pasteNonce = atom({ plugin: 'lexicon', key: 'pasteNonce' } as const, 0, { shape: 'pasteNonce-1' })
 const nonce = atom({ plugin: 'lexicon', key: 'nonce' } as const, 0, { shape: 'nonce-1' })
+
+// The words the pane, toasts and /lex show; set from the language option.
+let t: Copy = copyFor('en')
 
 // Lowercase and drop accents, so "canción" matches "cancion".
 const norm = (s: string) =>
@@ -177,7 +182,7 @@ async function save($: EngineInterface, fn: (l: Entry[]) => Entry[]) {
 async function add($: EngineInterface, raw: string) {
   const entry = parseAdd(raw)
   if (!entry) {
-    $.ui.toast('Format: word: definition  ·  terse / conciso: definition')
+    $.ui.toast(t.addFormat)
     return false
   }
   let existed = false
@@ -189,10 +194,10 @@ async function add($: EngineInterface, raw: string) {
     return next
   })
   if (!saved) {
-    $.ui.toast(`“${entry.w}” needs a definition`)
+    $.ui.toast(t.needsDefinition(entry.w))
     return false
   }
-  $.ui.toast(`${existed ? 'Updated' : 'Added'} “${(saved as Entry).w}”`)
+  $.ui.toast((existed ? t.updated : t.added)((saved as Entry).w))
   return true
 }
 
@@ -224,7 +229,7 @@ async function searchByMeaning($: EngineInterface, q: string) {
       /* unparseable reply: treat as no match */
     }
   } else {
-    $.ui.toast(`Meaning search failed: ${r.reason}`)
+    $.ui.toast(t.meaningFailed(r.reason))
   }
   await update($, semantic, () => ({ q, words }))
   await update($, busy, () => false)
@@ -285,7 +290,7 @@ async function paintReview($: EngineInterface, r: Review) {
 async function reviewDraft($: EngineInterface) {
   const { text: draft } = await $.prompt.read()
   if (!draft.trim()) {
-    $.ui.toast('Escribe tu prompt primero; lo reviso sin enviarlo')
+    $.ui.toast(t.writeFirst)
     return
   }
   const list = await read($, entries)
@@ -310,11 +315,11 @@ async function reviewDraft($: EngineInterface) {
   })
   let items: Suggestion[] = []
   if (r.isAnswered) items = parseSuggestions(r.text, draft, list)
-  else $.ui.toast(`La revisión falló: ${r.reason}`)
+  else $.ui.toast(t.reviewFailed(r.reason))
   const next: Review = { draft, items }
   await update($, review, () => next)
   await update($, reviewing, () => false)
-  if (r.isAnswered && items.length === 0) $.ui.toast('Nada que mejorar con tu diccionario')
+  if (r.isAnswered && items.length === 0) $.ui.toast(t.nothingToImprove)
   await paintReview($, next)
 }
 
@@ -331,10 +336,10 @@ async function applySuggestions($: EngineInterface, picked: readonly Suggestion[
   }
   const { isFilled } = await $.prompt.fill({ text, mode: 'replace' })
   if (!isFilled) {
-    $.ui.toast('No pude editar la caja de mensaje')
+    $.ui.toast(t.cannotEdit)
     return
   }
-  if (missed.length) $.ui.toast(`Ya no está en el borrador: “${missed[0]}”`)
+  if (missed.length) $.ui.toast(t.goneFromDraft(missed[0]!))
   const rest = r.items.filter(s => !picked.includes(s) && text.includes(s.phrase))
   const next: Review = rest.length ? { draft: text, items: rest } : null
   await update($, review, () => next)
@@ -384,7 +389,7 @@ async function improvePrompt($: EngineInterface, source: string) {
   })
   let next: Improved = null
   if (r.isAnswered) next = parseImproved(r.text, source, list)
-  if (!next) $.ui.toast(r.isAnswered ? 'No pude leer la mejora; prueba otra vez' : `La mejora falló: ${r.reason}`)
+  if (!next) $.ui.toast(r.isAnswered ? t.cannotRead : t.improveFailed(r.reason))
   await update($, improved, () => next)
   await update($, improving, () => false)
 }
@@ -394,10 +399,10 @@ async function useImproved($: EngineInterface) {
   if (!r) return
   const { isFilled } = await $.prompt.fill({ text: r.text, mode: 'replace' })
   if (!isFilled) {
-    $.ui.toast('No pude escribir en la caja de mensaje')
+    $.ui.toast(t.cannotWrite)
     return
   }
-  $.ui.toast('Prompt mejorado en la caja de mensaje; revisa y envía')
+  $.ui.toast(t.improvedPlaced)
 }
 
 async function closeImproved($: EngineInterface) {
@@ -407,15 +412,12 @@ async function closeImproved($: EngineInterface) {
 
 export const register: Register = (on, options) => {
   const lang: Lang = LANGS.find(l => l === options.language) ?? 'en'
-
-
-
-
+  t = copyFor(lang)
 
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'lex',
-      description: 'Lexicon: open it, or add with /lex word: definition',
+      description: t.commandDescription,
     })
     await seedOnce($, lang)
     await applyLanguage($, lang)
@@ -435,15 +437,15 @@ export const register: Register = (on, options) => {
   on('command.run', { command: 'lex' }, async ($, e) => {
     if (e.args.trim()) {
       const ok = await add($, e.args)
-      return { text: ok ? `Saved to lexicon.` : 'Use: /lex word: definition' }
+      return { text: ok ? t.commandSaved : t.commandUsage }
     }
     await load($)
     await $.ui.open({ id: PANE, title: TITLE })
-    return { text: 'Lexicon open.' }
+    return { text: t.commandOpened }
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
-    const { Box, Text, Button, Input } = $.ui.resolve(e)
+    const { Box, Text, Button, Input, Progress } = $.ui.resolve(e)
     const list = await read($, entries)
     const q = await read($, query)
     const sem = await read($, semantic)
@@ -474,129 +476,208 @@ export const register: Register = (on, options) => {
       await save($, l => l.filter(x => x.w !== w))
       await update($, armed, () => '')
       await update($, open, () => '')
-      $.ui.toast(`Removed “${w}”`)
+      $.ui.toast(t.removed(w))
     }
 
+    // A section's name: small, spaced capitals in the accent color.
+    const heading = (label: string) => (
+      <Text color="claude" size="caption" weight="semibold">
+        {label.toUpperCase()}
+      </Text>
+    )
+
+    const status = isBusy
+      ? t.searchingMeaning
+      : bySem
+        ? t.byMeaning(shown.length)
+        : q.trim()
+          ? t.matches(shown.length)
+          : t.words(list.length)
+
     return (
-      <Box flexDirection="column" gap={1}>
-        <Box flexDirection="column">
-          <Box flexDirection="row" gap={2}>
-            <Button key="review" onPress={() => void reviewDraft($)}>
-              {isReviewing ? 'revisando…' : 'revisar prompt'}
+      <Box flexDirection="column" gap={1} paddingX={1} paddingY={1}>
+        {/* ---- Sharpen a prompt: review the draft, or rewrite a pasted one ---- */}
+        <Box flexDirection="column" gap={1}>
+          {heading(t.sharpen)}
+          <Box flexDirection="row" gap={2} alignItems="center">
+            <Button key="review" variant={rev ? 'secondary' : 'primary'} onPress={() => void reviewDraft($)}>
+              {isReviewing ? t.reviewing : t.review}
             </Button>
             {rev && rev.items.length > 1 && (
               <Button key="apply-all" plain onPress={() => void applySuggestions($, rev.items)}>
-                usar todas
+                {t.applyAll}
               </Button>
             )}
             {rev && (
               <Button key="close-review" plain dimColor onPress={() => void closeReview($)}>
-                cerrar
+                {t.close}
               </Button>
             )}
           </Box>
-          {rev &&
-            rev.items.map((s, i) => (
-              <Box key={`s:${i}`} flexDirection="column">
+          {isReviewing && <Progress label={t.reviewing} color="claude" />}
+          {!rev && !isReviewing && (
+            <Text dimColor size="footnote" wrap="wrap">
+              {t.reviewHint}
+            </Text>
+          )}
+          {rev && rev.items.length > 0 && (
+            <Box flexDirection="column" gap={1}>
+              <Text dimColor size="footnote">
+                {t.suggestions(rev.items.length)}
+              </Text>
+              {rev.items.map((s, i) => (
                 <Button key={`use:${i}:${s.phrase}`} plain onPress={() => void applySuggestions($, [s])}>
-                  <Text dimColor>“{s.phrase}”</Text>
-                  <Text> → </Text>
-                  <Text bold>{s.word}</Text>
+                  <Box flexDirection="column" borderStyle="round" borderColor="subtle" paddingX={1}>
+                    <Text wrap="wrap">
+                      <Text dimColor strikethrough>
+                        {s.phrase}
+                      </Text>
+                      <Text color="subtle">{'  →  '}</Text>
+                      <Text color="claude" weight="semibold">
+                        {s.word}
+                      </Text>
+                    </Text>
+                    <Text dimColor size="footnote" wrap="wrap">
+                      {s.replacement !== s.word ? `“${s.replacement}” · ` : ''}
+                      {s.why}
+                    </Text>
+                  </Box>
                 </Button>
-                <Text dimColor wrap="wrap">
-                  {'   '}
-                  {s.replacement !== s.word ? `“${s.replacement}” · ` : ''}
-                  {s.why}
-                </Text>
-              </Box>
-            ))}
-        </Box>
-        <Box flexDirection="column">
+              ))}
+            </Box>
+          )}
+
           <Input
             key={`paste-${pn}`}
             rows={3}
-            placeholder="pega un prompt para mejorarlo con tu diccionario"
-            submitLabel="mejorar"
+            placeholder={t.pastePlaceholder}
+            submitLabel={t.improveLabel}
             onSubmit={v => void improvePrompt($, v)}
           />
-          {isImproving && <Text dimColor>mejorando…</Text>}
+          {isImproving && <Progress label={t.improving} color="claude" />}
           {imp && !isImproving && (
-            <Box flexDirection="column" gap={1}>
+            <Box flexDirection="column" gap={1} borderStyle="round" borderColor="claude" paddingX={1}>
+              <Text color="claude" size="caption" weight="semibold">
+                {`✦ ${t.rewritten.toUpperCase()}`}
+              </Text>
               <Text wrap="wrap">{imp.text}</Text>
               {imp.used.length > 0 && (
                 <Box flexDirection="column">
                   {imp.used.map(u => (
-                    <Text dimColor wrap="wrap">
-                      <Text bold>{u.word}</Text> · {u.why}
+                    <Text dimColor size="footnote" wrap="wrap">
+                      <Text color="claude" weight="semibold">
+                        {u.word}
+                      </Text>{' '}
+                      · {u.why}
                     </Text>
                   ))}
                 </Box>
               )}
-              {imp.used.length === 0 && <Text dimColor>Sin palabras de tu diccionario que encajen.</Text>}
-              <Box flexDirection="row" gap={2}>
+              {imp.used.length === 0 && (
+                <Text dimColor size="footnote">
+                  {t.noneFit}
+                </Text>
+              )}
+              <Box flexDirection="row" gap={2} alignItems="center">
                 <Button key="use-improved" variant="primary" onPress={() => void useImproved($)}>
-                  poner en la caja
+                  {t.useRewrite}
                 </Button>
                 <Button key="close-improved" plain dimColor onPress={() => void closeImproved($)}>
-                  cerrar
+                  {t.close}
                 </Button>
               </Box>
             </Box>
           )}
         </Box>
-        <Input
-          key="q"
-          value={q}
-          placeholder="search… (Enter: by meaning)"
-          submitLabel="meaning"
-          autoFocus
-          onInput={v => void update($, query, () => v)}
-          onSubmit={async v => {
-            await update($, query, () => v)
-            await searchByMeaning($, v)
-          }}
-        />
-        <Text dimColor>
-          {isBusy
-            ? 'searching by meaning…'
-            : bySem
-              ? `≈ ${shown.length} by meaning`
-              : q.trim()
-                ? `${shown.length} match${shown.length === 1 ? '' : 'es'}${shown.length === 0 ? ' · Enter to search by meaning' : ''}`
-                : `${list.length} word${list.length === 1 ? '' : 's'}`}
-        </Text>
-        <Box flexDirection="column">
-          {list.length === 0 && <Text dimColor>Empty. Add one below.</Text>}
-          {shown.map(x =>
-            opened === x.w ? (
-              <Box key={`o:${x.w}`} flexDirection="column">
-                <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
-                  <Text bold>{x.w}</Text>
-                </Button>
-                <Text>{x.d}</Text>
-                <Button key={`del:${x.w}`} plain dimColor onPress={remove(x.w)}>
-                  {armedFor === x.w ? 'press again to delete' : 'delete'}
-                </Button>
-              </Box>
-            ) : (
-              <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
-                <Text bold>{x.w}</Text>
-                <Text dimColor wrap="truncate-end">
-                  {'  '}
-                  {x.d}
-                </Text>
-              </Button>
-            ),
+
+        {/* ---- Dictionary: search, entries, add ---- */}
+        <Box flexDirection="column" gap={1} marginTop={1}>
+          <Box flexDirection="row" justifyContent="space-between" alignItems="center">
+            {heading(t.dictionary)}
+            <Text color={bySem ? 'suggestion' : undefined} dimColor={!bySem} size="footnote" tabular>
+              {status}
+            </Text>
+          </Box>
+          <Input
+            key="q"
+            value={q}
+            placeholder={t.searchPlaceholder}
+            submitLabel={t.meaningLabel}
+            autoFocus
+            onInput={v => void update($, query, () => v)}
+            onSubmit={async v => {
+              await update($, query, () => v)
+              await searchByMeaning($, v)
+            }}
+          />
+          {isBusy && <Progress label={t.searchingMeaning} color="suggestion" />}
+
+          {list.length === 0 ? (
+            <Box flexDirection="column" borderStyle="round" borderColor="subtle" paddingX={1}>
+              <Text weight="semibold">{t.emptyTitle}</Text>
+              <Text dimColor size="footnote" wrap="wrap">
+                {t.emptyHint}
+              </Text>
+            </Box>
+          ) : shown.length === 0 && q.trim() && !isBusy ? (
+            <Box flexDirection="column" paddingX={1}>
+              <Text weight="semibold" wrap="wrap">
+                {bySem ? t.noMeaning(q.trim()) : t.noMatch(q.trim())}
+              </Text>
+              <Text dimColor size="footnote" wrap="wrap">
+                {bySem ? t.noMeaningHint : t.noMatchHint}
+              </Text>
+            </Box>
+          ) : (
+            <Box flexDirection="column">
+              {shown.map(x =>
+                opened === x.w ? (
+                  <Box
+                    key={`o:${x.w}`}
+                    flexDirection="column"
+                    gap={1}
+                    borderStyle="round"
+                    borderColor="claude"
+                    paddingX={1}
+                    marginY={1}
+                  >
+                    <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
+                      <Text color="claude" weight="bold" size="heading">
+                        {x.w}
+                      </Text>
+                    </Button>
+                    <Text wrap="wrap">{x.d}</Text>
+                    <Button key={`del:${x.w}`} plain dimColor={armedFor !== x.w} onPress={remove(x.w)}>
+                      <Text color={armedFor === x.w ? 'error' : undefined} size="footnote">
+                        {armedFor === x.w ? t.removeArmed : t.remove}
+                      </Text>
+                    </Button>
+                  </Box>
+                ) : (
+                  <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
+                    <Text weight="semibold">{x.w}</Text>
+                    <Text dimColor wrap="truncate-end">
+                      {'   '}
+                      {x.d}
+                    </Text>
+                  </Button>
+                ),
+              )}
+            </Box>
           )}
         </Box>
-        <Input
-          key={`add-${n}`}
-          placeholder="word / palabra: definition"
-          submitLabel="add"
-          onSubmit={async v => {
-            if (await add($, v)) await update($, nonce, k => k + 1)
-          }}
-        />
+
+        <Box flexDirection="column" gap={1} marginTop={1}>
+          {heading(t.addTitle)}
+          <Input
+            key={`add-${n}`}
+            placeholder={t.addPlaceholder}
+            submitLabel={t.addLabel}
+            onSubmit={async v => {
+              if (await add($, v)) await update($, nonce, k => k + 1)
+            }}
+          />
+        </Box>
       </Box>
     )
   })

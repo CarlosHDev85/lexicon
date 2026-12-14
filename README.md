@@ -30,9 +30,9 @@ A pane beside the chat in every Claude Code session:
 
 It starts with **59 words** from my own dictionary, for reasoning, precise language, engineering and design, and communication: *steelman*, *falsifiable*, *parsimony*, *conflate*, *invariant*, *blast radius*, *Chesterton's fence*, *survivorship bias*, *Goodhart's law*, *sycophancy*, and more. Each comes with an example of use in a prompt. Seeding only ever adds: your own words and edits are never touched, and a word you delete stays deleted.
 
-### Starter words in English, Spanish or both
+### English, Spanish or both
 
-The `language` option sets the language of the starter words:
+The `language` option sets the language of the pane (buttons, hints, toasts) and of the starter words. `en` shows the pane in English; `es` and `en-es` show it in Spanish:
 
 | Option | Entry looks like |
 | --- | --- |

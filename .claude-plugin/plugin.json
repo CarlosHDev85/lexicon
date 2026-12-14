@@ -20,8 +20,8 @@
   "userConfig": {
     "language": {
       "type": "string",
-      "title": "Starter words language",
-      "description": "Language of the starter words: en (English), es (Spanish), or en-es (both words, Spanish definition). Changing it switches the starter words you haven't edited.",
+      "title": "Language",
+      "description": "Language of the pane and the starter words: en (English), es (Spanish), or en-es (both words, Spanish definitions, Spanish pane). Changing it switches the starter words you haven't edited.",
       "default": "en",
       "options": [
         "en",
