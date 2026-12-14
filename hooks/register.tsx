@@ -2,7 +2,8 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Entry, Improved, Review, Semantic, Suggestion } from '../types'
-import { SEED } from './seed'
+import { LANGS, SEED, render } from './seed'
+import type { Lang } from './seed'
 
 const PANE = 'lexicon'
 const TITLE = 'Lexicon'
@@ -99,19 +100,38 @@ export const merge = (list: readonly Entry[], entry: Entry): { next: Entry[]; me
   return { next: [...list.filter(x => !hits.includes(x)), merged], merged }
 }
 
-// The starter words go in once per machine. Seeding only ever adds: a word
-// already there keeps its definition, and nothing is ever removed.
-async function seedOnce($: EngineInterface) {
-  if (await $.store.get('seeded-2')) return
-  await $.store.set('seeded-1', true)
-  await $.store.set('seeded-2', true)
+// The starter words go in once per machine, in the chosen language, keeping
+// any word already there, so a deleted word stays deleted. Installs seeded by
+// an earlier version (seeded-2) keep what they have.
+async function seedOnce($: EngineInterface, lang: Lang) {
+  if ((await $.store.get('seeded-2')) || (await $.store.get('seeded-3'))) return
+  await $.store.set('seeded-3', true)
+  await $.store.set('seed-lang', lang)
+  const at = Date.now()
   await save($, list =>
-    SEED.reduce<Entry[]>((acc, raw) => {
-      const entry = parseAdd(raw)
-      if (!entry || acc.some(x => sameWord(x, entry))) return acc
-      return merge(acc, entry).next
+    SEED.reduce<Entry[]>((acc, seed, i) => {
+      const entry = { ...render(seed, lang), at: at + i, s: seed.en[0] }
+      return acc.some(x => sameWord(x, entry)) ? acc : [...acc, entry]
     }, list),
   )
+}
+
+// When the language option changes, starter words still exactly as seeded
+// switch to the new language; edited ones stay as the person left them.
+export const relabel = (list: readonly Entry[], from: Lang, to: Lang): Entry[] =>
+  list.map(x => {
+    const seed = x.s ? SEED.find(s => s.en[0] === x.s) : undefined
+    if (!seed) return x
+    const was = render(seed, from)
+    if (x.w !== was.w || x.d !== was.d) return x
+    return { ...x, ...render(seed, to) }
+  })
+
+async function applyLanguage($: EngineInterface, lang: Lang) {
+  const from = (await $.store.get('seed-lang')) as Lang | undefined
+  if (!from || from === lang) return
+  await save($, list => relabel(list, from, lang))
+  await $.store.set('seed-lang', lang)
 }
 
 // Once: an earlier version dropped a starter word's accent twin
@@ -120,7 +140,7 @@ async function seedOnce($: EngineInterface) {
 async function repairAccentsOnce($: EngineInterface) {
   if (await $.store.get('fixed-accents-1')) return
   await $.store.set('fixed-accents-1', true)
-  const seeds = SEED.map(parseAdd).filter((e): e is Entry => !!e)
+  const seeds = SEED.map(seed => render(seed, 'en-es'))
   await save($, list =>
     list.map(x => {
       const own = heads(x.w)
@@ -385,7 +405,9 @@ async function closeImproved($: EngineInterface) {
   await update($, pasteNonce, k => k + 1)
 }
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
+  const lang: Lang = LANGS.find(l => l === options.language) ?? 'en'
+
 
 
 
@@ -395,7 +417,8 @@ export const register: Register = on => {
       name: 'lex',
       description: 'Lexicon: open it, or add with /lex word: definition',
     })
-    await seedOnce($)
+    await seedOnce($, lang)
+    await applyLanguage($, lang)
     await repairAccentsOnce($)
     await load($)
     // No surface in a headless run (claude -p): nothing to open there.

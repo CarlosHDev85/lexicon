@@ -1,11 +1,33 @@
 {
   "name": "lexicon",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A personal prompting dictionary for Claude Code: precise words to make prompts clearer, more efficient and more rigorous. Search by word or meaning, review a draft, improve a pasted prompt.",
-  "author": { "name": "CarlosHDev85", "url": "https://github.com/CarlosHDev85" },
+  "author": {
+    "name": "CarlosHDev85",
+    "url": "https://github.com/CarlosHDev85"
+  },
   "homepage": "https://github.com/CarlosHDev85/lexicon",
   "repository": "https://github.com/CarlosHDev85/lexicon",
   "license": "MIT",
-  "keywords": ["prompting", "dictionary", "vocabulary", "prompt-engineering", "mod"],
-  "types": "./types/index.d.ts"
+  "keywords": [
+    "prompting",
+    "dictionary",
+    "vocabulary",
+    "prompt-engineering",
+    "mod"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Starter words language",
+      "description": "Language of the starter words: en (English), es (Spanish), or en-es (both words, Spanish definition). Changing it switches the starter words you haven't edited.",
+      "default": "en",
+      "options": [
+        "en",
+        "es",
+        "en-es"
+      ]
+    }
+  }
 }

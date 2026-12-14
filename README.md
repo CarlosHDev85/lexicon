@@ -28,7 +28,19 @@ A pane beside the chat in every Claude Code session:
 - **Review my draft.** "review prompt" reads the unsent draft and underlines the places where a dictionary word would be more precise, with the suggestion shown inline. Click a suggestion to apply it. Nothing is ever sent for you.
 - **Improve a pasted prompt.** Paste a prompt and Claude (Sonnet) rewrites it with your words where they truly add precision. It keeps your intent, requirements, language and length, and shows which words it used and why. One click puts the result in the message box.
 
-It starts with 50 words for reasoning, precise language, engineering and design, and communication: *steelman*, *falsifiable*, *parsimony*, *conflate*, *invariant*, *blast radius*, *Chesterton's fence*, *table stakes*, *sycophancy*, and more. Each comes with an example of use in a prompt. Seeding only ever adds: your own words and edits are never touched, and a word you delete stays deleted.
+It starts with **59 words** from my own dictionary, for reasoning, precise language, engineering and design, and communication: *steelman*, *falsifiable*, *parsimony*, *conflate*, *invariant*, *blast radius*, *Chesterton's fence*, *survivorship bias*, *Goodhart's law*, *sycophancy*, and more. Each comes with an example of use in a prompt. Seeding only ever adds: your own words and edits are never touched, and a word you delete stays deleted.
+
+### Starter words in English, Spanish or both
+
+The `language` option sets the language of the starter words:
+
+| Option | Entry looks like |
+| --- | --- |
+| `en` (default) | **orthogonal**: independent; changing one doesn't affect the other. E.g. "logging is orthogonal to this change, don't touch it" |
+| `es` | **ortogonal**: independiente; cambiar uno no afecta al otro. Ej: "el logging es ortogonal a este cambio, no lo toques" |
+| `en-es` | **orthogonal / ortogonal**: independiente; cambiar uno no afecta al otro. Ej: … |
+
+`en-es` keeps both words with the Spanish definition: it's for Spanish speakers learning the English terms models know best. You pick the option when you install, and can change it later in the plugin's settings. Changing it switches the starter words you haven't edited; anything you edited or added stays as it is.
 
 ## Install
 
@@ -72,4 +84,4 @@ MIT
 
 **Lexicon es un diccionario para escribir prompts en Claude Code.** Lo hice porque creo que los modelos hacen lo que dices, no lo que quieres decir. Por eso intento decir exactamente lo que quiero, con palabras simples y las menos posibles. Una palabra precisa hace un prompt más **claro** (menos interpretaciones), más **eficiente** (una palabra reemplaza una frase) y más **riguroso** (palabras como *falsable* o *invariante* le ponen un estándar al modelo), sin complicarlo con trucos.
 
-Es un panel junto al chat con búsqueda instantánea y por significado, entradas bilingües (inglés / español), una revisión de tu borrador antes de enviarlo y una función que mejora un prompt pegado usando tus palabras. Para instalarlo: `/plugin install lexicon --marketplace CarlosHDev85/lexicon`.
+Es un panel junto al chat con búsqueda instantánea y por significado, 59 palabras iniciales que puedes usar en inglés, en español o en ambos (opción `language`: `en`, `es` o `en-es`), una revisión de tu borrador antes de enviarlo y una función que mejora un prompt pegado usando tus palabras. Para instalarlo: `/plugin install lexicon --marketplace CarlosHDev85/lexicon`.

@@ -1,61 +1,81 @@
-// Starter vocabulary, advanced: less common words that make prompts and
-// requirements sharper. Each has a short example of use in a prompt.
-export const SEED: readonly string[] = [
-  // Razonamiento
-  'first principles / primeros principios: razonar desde las verdades básicas en lugar de por analogía o costumbre. Ej: "resuélvelo desde primeros principios, sin copiar cómo lo hacen otros"',
-  'second-order effects / efectos de segundo orden: consecuencias de las consecuencias, las que aparecen después. Ej: "considera los efectos de segundo orden de cachear esto"',
-  'counterfactual / contrafactual: lo que habría pasado si algo hubiera sido distinto. Ej: "¿cuál es el contrafactual si no hacemos la migración?"',
-  'steelman / argumento de acero: la versión más fuerte y justa de una postura contraria. Ej: "haz el steelman de usar SQL en vez de DynamoDB"',
-  'strawman / hombre de paja: deformar una postura para refutarla fácilmente; pedir que se evite. Ej: "no hagas un hombre de paja de la otra opción"',
-  'falsifiable / falsable: que puede demostrarse falso con una prueba concreta. Ej: "dame una hipótesis falsable sobre por qué falla el deploy"',
-  'parsimony / parsimonia: preferir la explicación o solución más simple que basta (navaja de Ockham). Ej: "aplica parsimonia: la explicación más simple primero"',
-  'confound / variable de confusión: factor oculto que hace parecer que A causa B. Ej: "¿hay alguna variable de confusión en esta métrica?"',
-  'calibrated / calibrado: que la confianza declarada coincide con la probabilidad real de acertar. Ej: "da tu respuesta con confianza calibrada, en %"',
-  'epistemic status / estatus epistémico: qué tan seguro es algo y de dónde sale (dato, inferencia, suposición). Ej: "marca el estatus epistémico de cada afirmación"',
-  'conflate / amalgamar: tratar como una sola cosa dos conceptos distintos. Ej: "no amalgames autenticación con autorización"',
-  'presuppose / presuponer: dar algo por sentado dentro de la propia pregunta. Ej: "señala qué presupone mi pregunta que podría ser falso"',
-  'tacit / tácito: conocimiento que se tiene pero no se dice; la IA no lo ve. Ej: "hazme preguntas para sacar los requisitos tácitos"',
-  'latent / latente: que existe pero aún no se manifiesta. Ej: "busca bugs latentes que solo aparecerían con más carga"',
-  'emergent / emergente: comportamiento del sistema que no está en ninguna parte por separado. Ej: "¿qué comportamiento emergente puede salir de estos reintentos?"',
+// Starter words: precise vocabulary for clearer, more efficient, more
+// rigorous prompts. Each has an English and a Spanish version; the
+// `language` option picks which one is seeded (en, es, or en-es).
 
-  // Lenguaje preciso
-  'disambiguate / desambiguar: elegir explícitamente entre los sentidos posibles de algo. Ej: "antes de responder, desambigua qué entiendes por usuario activo"',
-  'delineate / delimitar: trazar con precisión los bordes de algo. Ej: "delimita qué hace este servicio y qué no"',
-  'elucidate / dilucidar: aclarar algo confuso hasta que se entienda. Ej: "dilucida por qué estos dos tests se contradicen"',
-  'elide / elidir: omitir partes a propósito. Ej: "elide el código que no cambia, muestra solo el diff"',
-  'gloss / glosa: explicación breve al margen de un término. Ej: "añade una glosa de una línea a cada término técnico"',
-  'hedge / curarse en salud: llenar la respuesta de matices y "depende" para no comprometerse. Ej: "no te cures en salud: recomienda una opción"',
-  'pithy / incisivo: breve, con fuerza y al grano. Ej: "dame tres títulos incisivos, máximo 6 palabras"',
-  'register / registro: nivel de formalidad y vocabulario de un texto. Ej: "mantén un registro técnico pero cercano"',
-  'connotation / connotación: lo que una palabra sugiere además de su significado literal. Ej: "evita palabras con connotación negativa para el cliente"',
-  'idiomatic / idiomático: que suena natural para un nativo o sigue las convenciones de un lenguaje. Ej: "reescríbelo en TypeScript idiomático"',
-  'hand-wave / pasar de puntillas: saltarse lo difícil con vaguedades. Ej: "no pases de puntillas por el manejo de errores, detállalo"',
-  'desideratum / desiderátum: algo deseable, no obligatorio. Ej: "separa requisitos de desiderata"',
-  'operationalize / operacionalizar: convertir una idea vaga en algo medible o ejecutable. Ej: "operacionaliza rápido: ¿qué latencia exacta?"',
-  'adjudicate / dirimir: decidir entre posturas en conflicto con un criterio. Ej: "dirime entre estas dos propuestas según costo y riesgo"',
+export type Lang = 'en' | 'es' | 'en-es'
+export const LANGS: readonly Lang[] = ['en', 'es', 'en-es']
 
-  // Ingeniería y diseño
-  'invariant / invariante: condición que siempre debe ser verdad, pase lo que pase. Ej: "el invariante es que el saldo nunca es negativo"',
-  'precondition / precondición: lo que debe cumplirse antes de ejecutar algo; su par es la postcondición. Ej: "lista precondiciones y postcondiciones de esta función"',
-  'orthogonal / ortogonal: independiente; cambiar uno no afecta al otro. Ej: "el logging es ortogonal a este cambio, no lo toques"',
-  'load-bearing / estructural: pieza de la que depende todo lo demás; tocarla es riesgoso. Ej: "¿qué partes de este módulo son estructurales?"',
-  'canonical / canónico: la forma oficial o de referencia, la fuente única de verdad. Ej: "¿cuál es la fuente canónica del precio?"',
-  'MECE / MECE: mutuamente excluyente y colectivamente exhaustivo; categorías sin solapes ni huecos. Ej: "clasifica los errores de forma MECE"',
-  'leaky abstraction / abstracción con fugas: abstracción que obliga a conocer lo que esconde. Ej: "¿este wrapper es una abstracción con fugas?"',
-  'graceful degradation / degradación elegante: seguir funcionando parcialmente cuando algo falla. Ej: "si el servicio de recomendaciones cae, degrada con elegancia"',
-  'fail fast / fallar rápido: detectar y cortar en cuanto algo está mal, en vez de seguir con datos malos. Ej: "valida la config al arrancar y falla rápido"',
-  'blast radius / radio de impacto: cuánto se rompe si esto falla. Ej: "minimiza el radio de impacto del deploy"',
-  'one-way door / puerta de un solo sentido: decisión difícil o imposible de revertir; exige más cuidado. Ej: "¿cuáles de estas decisiones son puertas de un solo sentido?"',
-  "Chesterton's fence / valla de Chesterton: no quites algo hasta entender por qué se puso. Ej: \"antes de borrar este check, aplica la valla de Chesterton\"",
-  'provenance / procedencia: de dónde viene un dato y por qué manos pasó. Ej: "cita la procedencia de cada cifra"',
-  'grounded / fundamentado: respaldado en fuentes o datos dados, no inventado. Ej: "responde solo fundamentado en estos documentos"',
-  'affordance / posibilidad de uso: lo que un elemento invita a hacer con solo verlo. Ej: "¿qué affordance tiene este botón? ¿parece clicable?"',
+// [word, definition with an example of use in a prompt]
+export type SeedWord = { en: readonly [string, string]; es: readonly [string, string] }
 
-  // Proceso y comunicación
-  'north star / estrella polar: la métrica u objetivo que guía todas las decisiones. Ej: "nuestra estrella polar es el tiempo hasta el primer pedido"',
-  'table stakes / mínimo indispensable: lo básico sin lo cual ni se compite. Ej: "separa lo que es mínimo indispensable de lo diferenciador"',
-  'litmus test / prueba de fuego: criterio simple y decisivo para juzgar algo. Ej: "¿cuál sería la prueba de fuego de que esto funciona?"',
-  'bikeshedding / discusión bizantina: gastar tiempo en detalles triviales mientras lo importante espera. Ej: "esto es bizantino, céntrate en el modelo de datos"',
-  'yak shaving / afeitar al yak: cadena de tareas previas que te aleja del objetivo real. Ej: "si para esto hay que afeitar al yak, avísame antes"',
-  'sycophancy / complacencia: dar la razón para agradar en vez de decir la verdad. Ej: "sin complacencia: dime qué está mal de mi plan"',
+// The entry a starter word becomes in a language. en-es puts both words in
+// one entry with the Spanish definition, for Spanish speakers learning the
+// English terms models know best.
+export const render = (s: SeedWord, lang: Lang): { w: string; d: string } => {
+  if (lang === 'en') return { w: s.en[0], d: s.en[1] }
+  if (lang === 'es') return { w: s.es[0], d: s.es[1] }
+  const same = s.en[0].toLowerCase() === s.es[0].toLowerCase()
+  return { w: same ? s.en[0] : `${s.en[0]} / ${s.es[0]}`, d: s.es[1] }
+}
+
+export const SEED: readonly SeedWord[] = [
+  { en: ["terse", "few words, to the point"], es: ["escueto", "pocas palabras, directo al punto. Ej: \"respuestas escuetas, sin relleno\""] },
+  { en: ["salient", "what matters the most; the most noticeable or important part"], es: ["destacado", "lo que más importa, lo que más destaca. Ej: \"dame solo los puntos destacados\""] },
+  { en: ["disambiguate", "to make clear which of several possible meanings applies"], es: ["desambiguar", "aclarar cuál de varios significados aplica. Ej: \"antes de responder, desambigua qué entiendes por usuario activo\""] },
+  { en: ["granular", "very detailed, broken down into small parts"], es: ["granular", "con mucho nivel de detalle, dividido en partes pequeñas. Ej: \"desglósalo de forma granular, paso por paso\""] },
+  { en: ["diegetic", "describes something that exists inside a story's fictional world and can be experienced or perceived by the characters within it"], es: ["diegético", "describe algo que existe dentro del mundo ficticio de una historia y que los personajes pueden percibir. Ej: \"la música debe ser diegética: que suene dentro de la escena\""] },
+  { en: ["first principles", "reasoning up from basic truths instead of by analogy or habit. E.g. \"solve it from first principles, don't copy how others do it\""], es: ["primeros principios", "razonar desde las verdades básicas en lugar de por analogía o costumbre. Ej: \"resuélvelo desde primeros principios, sin copiar cómo lo hacen otros\""] },
+  { en: ["second-order effects", "the consequences of the consequences, the ones that show up later. E.g. \"consider the second-order effects of caching this\""], es: ["efectos de segundo orden", "consecuencias de las consecuencias, las que aparecen después. Ej: \"considera los efectos de segundo orden de cachear esto\""] },
+  { en: ["counterfactual", "what would have happened if something had been different. E.g. \"what's the counterfactual if we skip the migration?\""], es: ["contrafactual", "lo que habría pasado si algo hubiera sido distinto. Ej: \"¿cuál es el contrafactual si no hacemos la migración?\""] },
+  { en: ["steelman", "the strongest, fairest version of an opposing position. E.g. \"steelman using SQL instead of DynamoDB\""], es: ["argumento de acero", "la versión más fuerte y justa de una postura contraria. Ej: \"haz el steelman de usar SQL en vez de DynamoDB\""] },
+  { en: ["strawman", "distorting a position so it is easy to refute; something to ask the AI to avoid. E.g. \"don't strawman the other option\""], es: ["hombre de paja", "deformar una postura para refutarla fácilmente; pedir que se evite. Ej: \"no hagas un hombre de paja de la otra opción\""] },
+  { en: ["falsifiable", "able to be proven false by a concrete test. E.g. \"give me a falsifiable hypothesis for why the deploy fails\""], es: ["falsable", "que puede demostrarse falso con una prueba concreta. Ej: \"dame una hipótesis falsable sobre por qué falla el deploy\""] },
+  { en: ["parsimony", "preferring the simplest explanation or solution that is enough (Occam's razor). E.g. \"apply parsimony: simplest explanation first\""], es: ["parsimonia", "preferir la explicación o solución más simple que basta (navaja de Ockham). Ej: \"aplica parsimonia: la explicación más simple primero\""] },
+  { en: ["confound", "a hidden factor that makes it look like A causes B. E.g. \"is there a confound in this metric?\""], es: ["variable de confusión", "factor oculto que hace parecer que A causa B. Ej: \"¿hay alguna variable de confusión en esta métrica?\""] },
+  { en: ["calibrated", "stated confidence that matches the real probability of being right. E.g. \"give your answer with calibrated confidence, in %\""], es: ["calibrado", "que la confianza declarada coincide con la probabilidad real de acertar. Ej: \"da tu respuesta con confianza calibrada, en %\""] },
+  { en: ["epistemic status", "how certain something is and where it comes from (data, inference, assumption). E.g. \"mark the epistemic status of each claim\""], es: ["estatus epistémico", "qué tan seguro es algo y de dónde sale (dato, inferencia, suposición). Ej: \"marca el estatus epistémico de cada afirmación\""] },
+  { en: ["conflate", "to treat two distinct concepts as one. E.g. \"don't conflate authentication with authorization\""], es: ["amalgamar", "tratar como una sola cosa dos conceptos distintos. Ej: \"no amalgames autenticación con autorización\""] },
+  { en: ["presuppose", "to take something for granted inside the question itself. E.g. \"point out what my question presupposes that might be false\""], es: ["presuponer", "dar algo por sentado dentro de la propia pregunta. Ej: \"señala qué presupone mi pregunta que podría ser falso\""] },
+  { en: ["tacit", "knowledge someone has but doesn't say; the AI can't see it. E.g. \"ask me questions to surface the tacit requirements\""], es: ["tácito", "conocimiento que se tiene pero no se dice; la IA no lo ve. Ej: \"hazme preguntas para sacar los requisitos tácitos\""] },
+  { en: ["latent", "existing but not yet showing. E.g. \"look for latent bugs that would only appear under more load\""], es: ["latente", "que existe pero aún no se manifiesta. Ej: \"busca bugs latentes que solo aparecerían con más carga\""] },
+  { en: ["emergent", "system behavior that isn't in any single part on its own. E.g. \"what emergent behavior could these retries cause?\""], es: ["emergente", "comportamiento del sistema que no está en ninguna parte por separado. Ej: \"¿qué comportamiento emergente puede salir de estos reintentos?\""] },
+  { en: ["delineate", "to draw the boundaries of something precisely. E.g. \"delineate what this service does and doesn't do\""], es: ["delimitar", "trazar con precisión los bordes de algo. Ej: \"delimita qué hace este servicio y qué no\""] },
+  { en: ["elucidate", "to clarify something confusing until it's understood. E.g. \"elucidate why these two tests contradict each other\""], es: ["dilucidar", "aclarar algo confuso hasta que se entienda. Ej: \"dilucida por qué estos dos tests se contradicen\""] },
+  { en: ["elide", "to leave parts out on purpose. E.g. \"elide the unchanged code, show only the diff\""], es: ["elidir", "omitir partes a propósito. Ej: \"elide el código que no cambia, muestra solo el diff\""] },
+  { en: ["gloss", "a short explanation of a term, given alongside it. E.g. \"add a one-line gloss to each technical term\""], es: ["glosa", "explicación breve al margen de un término. Ej: \"añade una glosa de una línea a cada término técnico\""] },
+  { en: ["hedge", "filling an answer with qualifiers and \"it depends\" to avoid committing. E.g. \"don't hedge: recommend one option\""], es: ["curarse en salud", "llenar la respuesta de matices y \"depende\" para no comprometerse. Ej: \"no te cures en salud: recomienda una opción\""] },
+  { en: ["pithy", "brief, forceful and to the point. E.g. \"give me three pithy titles, 6 words max\""], es: ["incisivo", "breve, con fuerza y al grano. Ej: \"dame tres títulos incisivos, máximo 6 palabras\""] },
+  { en: ["register", "the level of formality and vocabulary of a text. E.g. \"keep a technical but friendly register\""], es: ["registro", "nivel de formalidad y vocabulario de un texto. Ej: \"mantén un registro técnico pero cercano\""] },
+  { en: ["connotation", "what a word suggests beyond its literal meaning. E.g. \"avoid words with a negative connotation for the customer\""], es: ["connotación", "lo que una palabra sugiere además de su significado literal. Ej: \"evita palabras con connotación negativa para el cliente\""] },
+  { en: ["idiomatic", "sounding natural to a native speaker, or following a language's conventions. E.g. \"rewrite it in idiomatic TypeScript\""], es: ["idiomático", "que suena natural para un nativo o sigue las convenciones de un lenguaje. Ej: \"reescríbelo en TypeScript idiomático\""] },
+  { en: ["hand-wave", "skipping over the hard part with vagueness. E.g. \"don't hand-wave the error handling, spell it out\""], es: ["pasar de puntillas", "saltarse lo difícil con vaguedades. Ej: \"no pases de puntillas por el manejo de errores, detállalo\""] },
+  { en: ["desideratum", "something desirable but not required (plural: desiderata). E.g. \"separate requirements from desiderata\""], es: ["desiderátum", "algo deseable, no obligatorio. Ej: \"separa requisitos de desiderata\""] },
+  { en: ["operationalize", "to turn a vague idea into something measurable or executable. E.g. \"operationalize fast: what latency exactly?\""], es: ["operacionalizar", "convertir una idea vaga en algo medible o ejecutable. Ej: \"operacionaliza rápido: ¿qué latencia exacta?\""] },
+  { en: ["adjudicate", "to decide between conflicting positions using a criterion. E.g. \"adjudicate between these two proposals on cost and risk\""], es: ["dirimir", "decidir entre posturas en conflicto con un criterio. Ej: \"dirime entre estas dos propuestas según costo y riesgo\""] },
+  { en: ["invariant", "a condition that must always hold, no matter what. E.g. \"the invariant is that the balance is never negative\""], es: ["invariante", "condición que siempre debe ser verdad, pase lo que pase. Ej: \"el invariante es que el saldo nunca es negativo\""] },
+  { en: ["precondition", "what must be true before something runs; its pair is the postcondition. E.g. \"list the preconditions and postconditions of this function\""], es: ["precondición", "lo que debe cumplirse antes de ejecutar algo; su par es la postcondición. Ej: \"lista precondiciones y postcondiciones de esta función\""] },
+  { en: ["orthogonal", "independent; changing one doesn't affect the other. E.g. \"logging is orthogonal to this change, don't touch it\""], es: ["ortogonal", "independiente; cambiar uno no afecta al otro. Ej: \"el logging es ortogonal a este cambio, no lo toques\""] },
+  { en: ["load-bearing", "a piece everything else depends on; touching it is risky. E.g. \"which parts of this module are load-bearing?\""], es: ["estructural", "pieza de la que depende todo lo demás; tocarla es riesgoso. Ej: \"¿qué partes de este módulo son estructurales?\""] },
+  { en: ["canonical", "the official or reference form, the single source of truth. E.g. \"what's the canonical source of the price?\""], es: ["canónico", "la forma oficial o de referencia, la fuente única de verdad. Ej: \"¿cuál es la fuente canónica del precio?\""] },
+  { en: ["MECE", "mutually exclusive, collectively exhaustive; categories with no overlaps and no gaps. E.g. \"classify the errors in a MECE way\""], es: ["MECE", "mutuamente excluyente y colectivamente exhaustivo; categorías sin solapes ni huecos. Ej: \"clasifica los errores de forma MECE\""] },
+  { en: ["leaky abstraction", "an abstraction that forces you to know what it hides. E.g. \"is this wrapper a leaky abstraction?\""], es: ["abstracción con fugas", "abstracción que obliga a conocer lo que esconde. Ej: \"¿este wrapper es una abstracción con fugas?\""] },
+  { en: ["graceful degradation", "keeping partly working when something fails. E.g. \"if the recommendations service is down, degrade gracefully\""], es: ["degradación elegante", "seguir funcionando parcialmente cuando algo falla. Ej: \"si el servicio de recomendaciones cae, degrada con elegancia\""] },
+  { en: ["fail fast", "detecting and stopping as soon as something is wrong, instead of carrying on with bad data. E.g. \"validate the config at startup and fail fast\""], es: ["fallar rápido", "detectar y cortar en cuanto algo está mal, en vez de seguir con datos malos. Ej: \"valida la config al arrancar y falla rápido\""] },
+  { en: ["blast radius", "how much breaks if this fails. E.g. \"minimize the blast radius of the deploy\""], es: ["radio de impacto", "cuánto se rompe si esto falla. Ej: \"minimiza el radio de impacto del deploy\""] },
+  { en: ["one-way door", "a decision that is hard or impossible to reverse; it calls for more care. E.g. \"which of these decisions are one-way doors?\""], es: ["puerta de un solo sentido", "decisión difícil o imposible de revertir; exige más cuidado. Ej: \"¿cuáles de estas decisiones son puertas de un solo sentido?\""] },
+  { en: ["Chesterton's fence", "don't remove something until you understand why it was put there. E.g. \"before deleting this check, apply Chesterton's fence\""], es: ["valla de Chesterton", "no quites algo hasta entender por qué se puso. Ej: \"antes de borrar este check, aplica la valla de Chesterton\""] },
+  { en: ["provenance", "where a piece of data comes from and whose hands it passed through. E.g. \"cite the provenance of each figure\""], es: ["procedencia", "de dónde viene un dato y por qué manos pasó. Ej: \"cita la procedencia de cada cifra\""] },
+  { en: ["grounded", "backed by the given sources or data, not made up. E.g. \"answer only grounded in these documents\""], es: ["fundamentado", "respaldado en fuentes o datos dados, no inventado. Ej: \"responde solo fundamentado en estos documentos\""] },
+  { en: ["affordance", "what an element invites you to do just by looking at it. E.g. \"what affordance does this button have? does it look clickable?\""], es: ["posibilidad de uso", "lo que un elemento invita a hacer con solo verlo. Ej: \"¿qué affordance tiene este botón? ¿parece clicable?\""] },
+  { en: ["north star", "the metric or goal that guides every decision. E.g. \"our north star is time to first order\""], es: ["estrella polar", "la métrica u objetivo que guía todas las decisiones. Ej: \"nuestra estrella polar es el tiempo hasta el primer pedido\""] },
+  { en: ["table stakes", "the basics without which you can't even compete. E.g. \"separate what's table stakes from what's differentiating\""], es: ["mínimo indispensable", "lo básico sin lo cual ni se compite. Ej: \"separa lo que es mínimo indispensable de lo diferenciador\""] },
+  { en: ["litmus test", "a simple, decisive criterion for judging something. E.g. \"what would be the litmus test that this works?\""], es: ["prueba de fuego", "criterio simple y decisivo para juzgar algo. Ej: \"¿cuál sería la prueba de fuego de que esto funciona?\""] },
+  { en: ["bikeshedding", "spending time on trivial details while the important things wait. E.g. \"this is bikeshedding, focus on the data model\""], es: ["discusión bizantina", "gastar tiempo en detalles triviales mientras lo importante espera. Ej: \"esto es bizantino, céntrate en el modelo de datos\""] },
+  { en: ["yak shaving", "a chain of prerequisite tasks that pulls you away from the real goal. E.g. \"if this needs yak shaving, tell me first\""], es: ["afeitar al yak", "cadena de tareas previas que te aleja del objetivo real. Ej: \"si para esto hay que afeitar al yak, avísame antes\""] },
+  { en: ["sycophancy", "agreeing to please instead of telling the truth. E.g. \"no sycophancy: tell me what's wrong with my plan\""], es: ["complacencia", "dar la razón para agradar en vez de decir la verdad. Ej: \"sin complacencia: dime qué está mal de mi plan\""] },
+  { en: ["reify", "to treat an abstract idea as if it were a concrete thing. E.g. \"Don't reify 'the user' as one person; segment them.\""], es: ["reificar", "tratar una idea abstracta como si fuera algo concreto. Ej: \"no reifiques 'el usuario' como una sola persona; segméntalo\""] },
+  { en: ["begging the question", "an argument that already assumes its own conclusion. E.g. \"Flag any step that begs the question.\""], es: ["petición de principio", "argumento que ya da por cierta su conclusión. Ej: \"señala cualquier paso que sea una petición de principio\""] },
+  { en: ["anchoring", "getting stuck on the first number or idea you heard. E.g. \"Don't anchor on my estimate; size it yourself first.\""], es: ["anclaje", "quedarse pegado al primer número o idea que se oyó. Ej: \"no te ancles a mi estimación; calcúlala tú primero\""] },
+  { en: ["survivorship bias", "drawing conclusions from only the cases that survived. E.g. \"Check this analysis for survivorship bias.\""], es: ["sesgo de supervivencia", "sacar conclusiones mirando solo los casos que sobrevivieron. Ej: \"revisa si este análisis tiene sesgo de supervivencia\""] },
+  { en: ["Goodhart's law", "when a measure becomes a target, it stops being a good measure. E.g. \"How could this KPI fall to Goodhart's law?\""], es: ["ley de Goodhart", "cuando una métrica se vuelve meta, deja de medir bien. Ej: \"¿cómo podría este KPI caer en la ley de Goodhart?\""] },
 ]

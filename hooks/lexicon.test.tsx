@@ -1,7 +1,9 @@
 import { expect, test } from 'claude-code/testing'
+import type { On } from 'claude-code'
 
-import { applyTo, lexical, marksFor, merge, parseAdd, parseImproved, parseSuggestions } from './register'
-import { SEED as STARTER } from './seed'
+import type { Entry } from '../types'
+import { applyTo, lexical, marksFor, merge, parseAdd, parseImproved, parseSuggestions, relabel } from './register'
+import { SEED as STARTER, render } from './seed'
 
 const PANE = {
   plugin: 'lexicon',
@@ -57,12 +59,13 @@ test('one entry holds Spanish and English words sharing a definition', () => {
 
 for (const surface of ['terminal', 'desktop'] as const) {
   test(`pane searches, adds and searches by meaning on ${surface}`, async ($, on) => {
-    let stored: unknown = SEED
-    on('store.get', () => ({ value: stored }))
+    const kv: Record<string, unknown> = { 'seeded-2': true, entries: SEED }
+    on('store.get', (_, e) => ({ value: kv[e.key] }))
     on('store.set', (_, e) => {
-      stored = e.value
+      kv[e.key] = e.value
       return { value: undefined }
     })
+    const stored = () => kv.entries
     on('command.register', () => ({ value: { command: 'lex' } }))
     on('ui.open', () => ({ value: { isPlaced: true } }))
     on('ui.toast', () => ({ value: undefined }))
@@ -88,25 +91,28 @@ for (const surface of ['terminal', 'desktop'] as const) {
     await ui.input({ key: 'q', text: '', kind: 'change' })
     await ui.input({ key: 'add-0', text: 'crisp: clear and exact', kind: 'submit' })
     expect(await ui.find({ type: 'Text', text: /^4 words$/ })).toBeDefined()
-    expect((stored as { w: string }[]).map(e => e.w)).toContain('crisp')
+    expect((stored() as { w: string }[]).map(e => e.w)).toContain('crisp')
 
     await ui.unmount()
   })
 }
 
-test('the 50 starter words all parse, each with two words and a definition', () => {
-  const parsed = STARTER.map(parseAdd)
-  expect(parsed.every(e => !!e && e.d.length > 10 && e.w.includes(' / '))).toBe(true)
-  const merged = parsed.reduce((acc, e) => merge(acc, e!).next, [] as ReturnType<typeof merge>['next'])
-  expect(merged.length).toBe(50)
+test('the 59 starter words render in each language', () => {
+  expect(STARTER.length).toBe(59)
+  for (const lang of ['en', 'es', 'en-es'] as const) {
+    const rows = STARTER.map(s => render(s, lang))
+    expect(rows.every(r => r.w.length > 0 && r.d.length > 10)).toBe(true)
+    expect(new Set(rows.map(r => r.w.toLowerCase())).size).toBe(59)
+  }
+  const ortho = STARTER.find(s => s.en[0] === 'orthogonal')!
+  expect(render(ortho, 'en').w).toBe('orthogonal')
+  expect(render(ortho, 'es').w).toBe('ortogonal')
+  expect(render(ortho, 'en-es')).toEqual({ w: 'orthogonal / ortogonal', d: render(ortho, 'es').d })
+  // the same word in both languages is shown once
+  expect(render(STARTER.find(s => s.en[0] === 'granular')!, 'en-es').w).toBe('granular')
 })
 
-test('seeding only adds: every word already there stays as it is', async ($, on) => {
-  const kept = [
-    { w: 'edge case / caso límite', d: 'kept by me', at: 1 },
-    { w: 'parsimony', d: 'mine', at: 2 },
-  ]
-  const kv: Record<string, unknown> = { 'seeded-1': true, entries: kept }
+const seedHooks = (on: On, kv: Record<string, unknown>) => {
   on('store.get', (_, e) => ({ value: kv[e.key] }))
   on('store.set', (_, e) => {
     kv[e.key] = e.value
@@ -115,17 +121,73 @@ test('seeding only adds: every word already there stays as it is', async ($, on)
   on('command.register', () => ({ value: { command: 'lex' } }))
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
+}
 
+for (const lang of ['en', 'es', 'en-es'] as const) {
+  test(`a new install seeds the starter words in ${lang}`, { options: { language: lang } }, async ($, on) => {
+    const kv: Record<string, unknown> = {}
+    seedHooks(on, kv)
+    await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+    const list = kv.entries as Entry[]
+    expect(list.length).toBe(59)
+    const want = { en: 'orthogonal', es: 'ortogonal', 'en-es': 'orthogonal / ortogonal' }[lang]
+    expect(list.some(x => x.w === want)).toBe(true)
+  })
+}
+
+test('seeding only adds: every word already there stays as it is', async ($, on) => {
+  const kv: Record<string, unknown> = {
+    entries: [
+      { w: 'edge case', d: 'kept by me', at: 1 },
+      { w: 'parsimony', d: 'mine', at: 2 },
+    ],
+  }
+  seedHooks(on, kv)
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  const list = kv.entries as { w: string; d: string }[]
-  expect(list.find(x => x.w === 'edge case / caso límite')?.d).toBe('kept by me')
+  const list = kv.entries as Entry[]
+  expect(list.find(x => x.w === 'edge case')?.d).toBe('kept by me')
   expect(list.find(x => x.w === 'parsimony')?.d).toBe('mine')
-  expect(list.length).toBe(51) // 2 kept + 49 new (parsimony already there)
+  expect(list.length).toBe(60) // 2 kept + 58 new (parsimony already there)
 
   // a word deleted afterwards stays deleted
-  kv.entries = list.filter(x => x.w !== 'orthogonal / ortogonal')
+  kv.entries = list.filter(x => x.w !== 'orthogonal')
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  expect((kv.entries as unknown[]).length).toBe(50)
+  expect((kv.entries as unknown[]).length).toBe(59)
+})
+
+test('an install seeded by an earlier version keeps exactly what it has', async ($, on) => {
+  const kv: Record<string, unknown> = { 'seeded-2': true, entries: [{ w: 'terse', d: 'mine', at: 1 }] }
+  seedHooks(on, kv)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  expect(kv.entries).toEqual([{ w: 'terse', d: 'mine', at: 1 }])
+})
+
+test('switching language relabels only the starter words left untouched', () => {
+  const ortho = STARTER.find(s => s.en[0] === 'orthogonal')!
+  const terse = STARTER.find(s => s.en[0] === 'terse')!
+  const list: Entry[] = [
+    { ...render(ortho, 'en'), at: 1, s: 'orthogonal' },
+    { w: 'terse', d: 'edited by me', at: 2, s: 'terse' },
+    { w: 'my word', d: 'mine', at: 3 },
+  ]
+  const next = relabel(list, 'en', 'es')
+  expect(next[0]).toEqual({ ...render(ortho, 'es'), at: 1, s: 'orthogonal' })
+  expect(next[1]).toEqual(list[1])
+  expect(next[2]).toEqual(list[2])
+  expect(render(terse, 'es').w).toBe('escueto')
+})
+
+test('a language change in the options switches the starter words, once', { options: { language: 'es' } }, async ($, on) => {
+  const ortho = STARTER.find(s => s.en[0] === 'orthogonal')!
+  const kv: Record<string, unknown> = {
+    'seeded-3': true,
+    'seed-lang': 'en',
+    entries: [{ ...render(ortho, 'en'), at: 1, s: 'orthogonal' }],
+  }
+  seedHooks(on, kv)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  expect((kv.entries as Entry[])[0]!.w).toBe('ortogonal')
+  expect(kv['seed-lang']).toBe('es')
 })
 
 test('an English and a Spanish word that differ only by an accent both stay', () => {
