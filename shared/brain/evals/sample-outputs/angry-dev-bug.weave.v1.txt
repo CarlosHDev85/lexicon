@@ -1,0 +1,4 @@
+OK, this is the THIRD time the login breaks after you "fix" the session thing. Every time you touch auth.ts you cause a regression somewhere else. Now the refresh token gets wiped on page reload and users get kicked out.
+Find the root cause this time, don't patch the symptom. Keep the blast radius small: a minimal diff, and don't go rewriting half the app again like last time. Add a regression test that fails now and passes once it's fixed, so this can't happen a fourth time.
+---
+{"used":[{"term":"root cause","how":"asks for the real reason, not another patch"},{"term":"minimal diff","how":"turns 'don't rewrite half the app' into a clear limit"},{"term":"regression test","how":"makes sure the bug can't come back"},{"term":"blast radius","how":"keeps the change away from the rest of auth"}],"skipped":[]}

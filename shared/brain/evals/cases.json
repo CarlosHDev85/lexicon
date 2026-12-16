@@ -1,0 +1,702 @@
+{
+  "about": "Test vents for Lexicon. good: terms a strong Read should surface (a pass needs at least `minGood` of them, matched loosely, case-insensitive, any language variant in the list). bad: terms that would be decoration or off-topic; none may appear. keep: facts the Weave must keep (each item is a list of accepted spellings; one must appear). pick: the words used for the Weave sample.",
+  "cases": [
+    {
+      "id": "angry-dev-bug",
+      "lang": "en",
+      "vent": "ok this is the THIRD time the login breaks after you 'fix' the session thing. every time you touch auth.ts something else dies, now the refresh token gets wiped on page reload and users get kicked out. just fix it properly this time and dont go rewriting half the app again like last time",
+      "minGood": 4,
+      "good": [
+        "root cause",
+        "regression",
+        "minimal diff",
+        "blast radius",
+        "orthogonal",
+        "out of scope",
+        "reproduce",
+        "repro steps",
+        "regression test",
+        "acceptance criteria",
+        "invariant",
+        "idempotent",
+        "persist",
+        "token refresh",
+        "race condition",
+        "show your plan",
+        "explain before"
+      ],
+      "bad": [
+        "delightful",
+        "synergy",
+        "narrative arc",
+        "color palette",
+        "storytelling",
+        "tone of voice",
+        "please"
+      ],
+      "keep": [
+        [
+          "third",
+          "3"
+        ],
+        [
+          "auth.ts"
+        ],
+        [
+          "refresh token"
+        ],
+        [
+          "reload"
+        ],
+        [
+          "kicked out",
+          "logged out",
+          "signed out"
+        ],
+        [
+          "rewrit"
+        ]
+      ],
+      "pick": [
+        "root cause",
+        "minimal diff",
+        "regression test",
+        "blast radius"
+      ]
+    },
+    {
+      "id": "vibe-ui",
+      "lang": "en",
+      "vent": "i want the dashboard to feel alive?? like linear or arc browser vibes, smooth, things kinda float in when they load, dark mode but not depressing, cards that feel tactile when you hover. right now it looks like a spreadsheet from 2009",
+      "minGood": 4,
+      "good": [
+        "micro-interaction",
+        "easing",
+        "motion design",
+        "staggered",
+        "stagger",
+        "elevation",
+        "depth",
+        "visual hierarchy",
+        "affordance",
+        "skeleton",
+        "spring",
+        "tactile",
+        "whitespace",
+        "glassmorphism",
+        "design tokens",
+        "density",
+        "contrast",
+        "reduced motion"
+      ],
+      "bad": [
+        "root cause",
+        "idempotent",
+        "falsifiable",
+        "regression",
+        "SQL",
+        "cohort"
+      ],
+      "keep": [
+        [
+          "dashboard"
+        ],
+        [
+          "linear"
+        ],
+        [
+          "arc"
+        ],
+        [
+          "dark mode",
+          "dark theme"
+        ],
+        [
+          "hover"
+        ],
+        [
+          "spreadsheet",
+          "2009"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "spanish-vent",
+      "lang": "es",
+      "vent": "necesito que la app de recetas no sea un pinche formulario aburrido, quiero que mi abuela la pueda usar sin lentes, que los pasos salgan uno por uno con letra grandota y que si se le olvida algo le diga sin regañarla. es para el cumple de ella, tiene 82",
+      "minGood": 4,
+      "good": [
+        "accesibilidad",
+        "accessibility",
+        "legibilidad",
+        "contraste",
+        "divulgación progresiva",
+        "progressive disclosure",
+        "carga cognitiva",
+        "cognitive load",
+        "tolerancia a errores",
+        "error tolerant",
+        "tono",
+        "microcopy",
+        "microcopia",
+        "objetivos táctiles",
+        "touch target",
+        "paso a paso",
+        "estado vacío",
+        "criterios de aceptación",
+        "restricciones",
+        "preguntas aclaratorias",
+        "persona usuaria",
+        "usuario objetivo",
+        "empático"
+      ],
+      "bad": [
+        "blast radius",
+        "idempotente",
+        "idempotent",
+        "cohort",
+        "falsifiable",
+        "synergy"
+      ],
+      "keep": [
+        [
+          "receta"
+        ],
+        [
+          "abuela"
+        ],
+        [
+          "lentes"
+        ],
+        [
+          "uno por uno",
+          "uno a uno",
+          "paso a paso"
+        ],
+        [
+          "regañ"
+        ],
+        [
+          "82"
+        ],
+        [
+          "cumple",
+          "cumpleaños"
+        ]
+      ],
+      "pick": [
+        "accesibilidad",
+        "divulgación progresiva",
+        "carga cognitiva",
+        "criterios de aceptación"
+      ]
+    },
+    {
+      "id": "one-liner",
+      "lang": "en",
+      "vent": "make a todo app",
+      "minGood": 3,
+      "good": [
+        "MVP",
+        "scope",
+        "acceptance criteria",
+        "constraints",
+        "ask clarifying questions",
+        "tech stack",
+        "persistence",
+        "local storage",
+        "user story",
+        "definition of done",
+        "empty state",
+        "CRUD",
+        "out of scope"
+      ],
+      "bad": [
+        "synergy",
+        "narrative arc",
+        "falsifiable",
+        "blast radius"
+      ],
+      "keep": [
+        [
+          "todo",
+          "to-do"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "creative-writing",
+      "lang": "en",
+      "vent": "write me a short story about a lighthouse keeper but i dont want it cheesy or the usual sad lonely old man thing, something unsettling, the ending should make you go back and reread it",
+      "minGood": 4,
+      "good": [
+        "unreliable narrator",
+        "twist",
+        "foreshadowing",
+        "subtext",
+        "show don't tell",
+        "uncanny",
+        "dread",
+        "ambiguity",
+        "ambiguous ending",
+        "chekhov",
+        "cliché",
+        "trope",
+        "subvert",
+        "restraint",
+        "point of view",
+        "pov",
+        "word count",
+        "tone"
+      ],
+      "bad": [
+        "root cause",
+        "SQL",
+        "acceptance criteria tests",
+        "conversion rate",
+        "idempotent"
+      ],
+      "keep": [
+        [
+          "lighthouse"
+        ],
+        [
+          "cheesy",
+          "sentimental",
+          "cliché"
+        ],
+        [
+          "unsettling"
+        ],
+        [
+          "reread",
+          "re-read"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "game-idea",
+      "lang": "en",
+      "vent": "game idea: you're a cat in a museum at night knocking stuff over but each thing you break changes the past. want it cozy but kinda clever, like 20 min sessions, not some grindy mobile garbage",
+      "minGood": 4,
+      "good": [
+        "core loop",
+        "game feel",
+        "juice",
+        "session length",
+        "cozy game",
+        "emergent",
+        "butterfly effect",
+        "causality",
+        "puzzle",
+        "systemic",
+        "progression",
+        "replayability",
+        "mechanic",
+        "game design document",
+        "gdd",
+        "scope",
+        "vertical slice",
+        "pillars",
+        "design pillars"
+      ],
+      "bad": [
+        "root cause",
+        "SQL",
+        "conversion rate",
+        "falsifiable",
+        "seo"
+      ],
+      "keep": [
+        [
+          "cat"
+        ],
+        [
+          "museum"
+        ],
+        [
+          "night"
+        ],
+        [
+          "past"
+        ],
+        [
+          "cozy"
+        ],
+        [
+          "20 min",
+          "20-minute",
+          "20 minute"
+        ],
+        [
+          "grind"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "data-analysis",
+      "lang": "en",
+      "vent": "here's a csv of our sales from last year, figure out why march tanked. my boss thinks it's the price change but i think it was the website being down for a week. dont just give me charts give me an answer",
+      "minGood": 4,
+      "good": [
+        "confounding",
+        "confounder",
+        "causal",
+        "correlation",
+        "counterfactual",
+        "hypothesis",
+        "falsifiable",
+        "steelman",
+        "baseline",
+        "seasonality",
+        "segment",
+        "cohort",
+        "attribution",
+        "bottom line up front",
+        "bluf",
+        "confidence",
+        "don't hedge",
+        "year over year",
+        "anomaly"
+      ],
+      "bad": [
+        "delightful",
+        "micro-interaction",
+        "narrative arc",
+        "color palette",
+        "game feel"
+      ],
+      "keep": [
+        [
+          "csv"
+        ],
+        [
+          "march"
+        ],
+        [
+          "price"
+        ],
+        [
+          "down",
+          "outage"
+        ],
+        [
+          "week"
+        ],
+        [
+          "boss"
+        ],
+        [
+          "answer"
+        ],
+        [
+          "chart"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "startup-landing",
+      "lang": "en",
+      "vent": "need a landing page for my app that helps dog walkers schedule stuff. every landing page AI gives me looks the same, purple gradient, 3 feature cards, fake testimonials. i want people to get it in 5 seconds and sign up for the waitlist",
+      "minGood": 4,
+      "good": [
+        "value proposition",
+        "above the fold",
+        "hero",
+        "call to action",
+        "cta",
+        "social proof",
+        "five-second test",
+        "5-second test",
+        "conversion",
+        "single cta",
+        "headline",
+        "differentiation",
+        "positioning",
+        "generic",
+        "anti-pattern",
+        "visual identity",
+        "specificity",
+        "jobs to be done"
+      ],
+      "bad": [
+        "root cause",
+        "idempotent",
+        "unreliable narrator",
+        "falsifiable",
+        "regression test"
+      ],
+      "keep": [
+        [
+          "dog walker"
+        ],
+        [
+          "schedul"
+        ],
+        [
+          "purple",
+          "gradient"
+        ],
+        [
+          "feature cards",
+          "three cards",
+          "3 cards"
+        ],
+        [
+          "testimonial"
+        ],
+        [
+          "5 seconds",
+          "five seconds"
+        ],
+        [
+          "waitlist",
+          "wait list"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "music",
+      "lang": "en",
+      "vent": "help me make a beat that sounds like late night driving, kinda sad but not emo, the drums are too busy rn and the bass muddies everything",
+      "minGood": 4,
+      "good": [
+        "tempo",
+        "bpm",
+        "groove",
+        "pocket",
+        "low end",
+        "sidechain",
+        "eq",
+        "high-pass",
+        "frequency masking",
+        "mud",
+        "headroom",
+        "negative space",
+        "minor key",
+        "chord voicing",
+        "lo-fi",
+        "synthwave",
+        "reverb",
+        "swing",
+        "sparse",
+        "mix"
+      ],
+      "bad": [
+        "root cause",
+        "acceptance criteria tests",
+        "SQL",
+        "conversion rate",
+        "unreliable narrator"
+      ],
+      "keep": [
+        [
+          "late night",
+          "late-night"
+        ],
+        [
+          "driving"
+        ],
+        [
+          "sad"
+        ],
+        [
+          "emo"
+        ],
+        [
+          "drums"
+        ],
+        [
+          "busy"
+        ],
+        [
+          "bass"
+        ],
+        [
+          "mud"
+        ]
+      ],
+      "pick": []
+    },
+    {
+      "id": "swearing-at-ai",
+      "lang": "en",
+      "vent": "are you fucking kidding me. I said ONE column. you gave me three columns and a sidebar nobody asked for. stop adding shit. single column, max 680px, the font I gave you (Inter), and stop changing my copy, you dumb bot",
+      "minGood": 4,
+      "good": [
+        "out of scope",
+        "constraints",
+        "only change",
+        "do not add",
+        "minimal diff",
+        "follow instructions exactly",
+        "literal",
+        "scope creep",
+        "verbatim",
+        "max-width",
+        "single-column layout",
+        "acceptance criteria",
+        "explicit",
+        "don't improvise",
+        "copy freeze",
+        "content is final"
+      ],
+      "bad": [
+        "please",
+        "politeness",
+        "be respectful",
+        "tone down",
+        "delightful",
+        "storytelling",
+        "synergy",
+        "polite"
+      ],
+      "keep": [
+        [
+          "one column",
+          "single column",
+          "single-column",
+          "one-column"
+        ],
+        [
+          "sidebar"
+        ],
+        [
+          "680"
+        ],
+        [
+          "inter"
+        ],
+        [
+          "copy"
+        ]
+      ],
+      "pick": [
+        "scope creep",
+        "verbatim",
+        "max-width",
+        "acceptance criteria"
+      ]
+    },
+    {
+      "id": "long-rambling",
+      "lang": "en",
+      "vent": "so basically I run a small bakery and I've been thinking for a while that we should have some kind of thing for regulars, like a loyalty thing, but not those punch cards because people lose them and honestly they feel cheap, and my nephew said we should do an app but I don't want people to have to download anything, half my customers are older, and also I don't really have time to manage some complicated system, I'm up at 4am every day, so it has to basically run itself, and maybe it could also tell me who hasn't come in for a while so I can send them something nice? I don't know, I don't even know what to ask for, I just know I want people to feel like we remember them",
+      "minGood": 4,
+      "good": [
+        "loyalty program",
+        "retention",
+        "churn",
+        "lapsed customer",
+        "win-back",
+        "frictionless",
+        "low-maintenance",
+        "automation",
+        "progressive web app",
+        "no-download",
+        "sms",
+        "qr code",
+        "personalization",
+        "constraints",
+        "options",
+        "trade-offs",
+        "recommend",
+        "ask clarifying questions",
+        "jobs to be done",
+        "customer relationship"
+      ],
+      "bad": [
+        "root cause",
+        "falsifiable",
+        "unreliable narrator",
+        "blast radius",
+        "idempotent"
+      ],
+      "keep": [
+        [
+          "bakery"
+        ],
+        [
+          "regulars"
+        ],
+        [
+          "punch card"
+        ],
+        [
+          "download"
+        ],
+        [
+          "older"
+        ],
+        [
+          "4am",
+          "4 am"
+        ],
+        [
+          "run itself",
+          "runs itself",
+          "low-maintenance",
+          "low maintenance"
+        ],
+        [
+          "hasn't come in",
+          "haven't come in",
+          "lapsed",
+          "haven't been in",
+          "hasn't been in"
+        ],
+        [
+          "remember"
+        ]
+      ],
+      "pick": [
+        "low-maintenance",
+        "lapsed customer",
+        "no-download",
+        "give me options with trade-offs"
+      ]
+    },
+    {
+      "id": "vague-make-it-better",
+      "lang": "en",
+      "vent": "make it better",
+      "minGood": 3,
+      "good": [
+        "acceptance criteria",
+        "success criteria",
+        "constraints",
+        "ask clarifying questions",
+        "critique first",
+        "diagnose",
+        "prioritize",
+        "trade-offs",
+        "definition of done",
+        "specific",
+        "options",
+        "rubric",
+        "out of scope",
+        "keep what works"
+      ],
+      "bad": [
+        "synergy",
+        "narrative arc",
+        "idempotent",
+        "micro-interaction",
+        "game feel"
+      ],
+      "keep": [
+        [
+          "better",
+          "improve"
+        ]
+      ],
+      "pick": []
+    }
+  ]
+}

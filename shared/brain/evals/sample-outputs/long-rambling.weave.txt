@@ -1,0 +1,5 @@
+So I run a small bakery and I want some kind of loyalty thing for our regulars, but not punch cards: people lose them and honestly they feel cheap. My nephew said we should do an app, but it has to be no-download, half my customers are older.
+It also has to be low-maintenance and basically run itself. I'm up at 4am every day and I don't have time to manage some complicated system. And maybe it could flag each lapsed customer, someone who hasn't come in for a while, so I can send them something nice?
+I honestly don't know what to ask for, so give me options with trade-offs. What I want most is for people to feel like we remember them.
+---
+{"used":[{"term":"no-download","how":"makes 'no app to install' a firm requirement"},{"term":"low-maintenance","how":"turns 'run itself' into a hard constraint"},{"term":"lapsed customer","how":"names the regulars who stopped coming"},{"term":"give me options with trade-offs","how":"answers 'I don't know what to ask for'"}],"skipped":[]}

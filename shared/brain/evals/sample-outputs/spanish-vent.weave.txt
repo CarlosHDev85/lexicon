@@ -1,0 +1,4 @@
+Necesito que la app de recetas no sea un pinche formulario aburrido. Es para el cumple de mi abuela, tiene 82: accesibilidad primero, que la pueda usar sin lentes, con letra grandota y la mínima carga cognitiva. Que los pasos salgan uno por uno, con divulgación progresiva, y si se le olvida algo, que le avise sin regañarla.
+Criterios de aceptación: sigue una receta completa sola, sin lentes, y nada de lo que la app le dice suena a regaño.
+---
+{"used":[{"term":"accesibilidad","how":"pone usarla sin lentes como prioridad de diseño"},{"term":"carga cognitiva","how":"concreta 'no un formulario aburrido' en algo fácil de usar"},{"term":"divulgación progresiva","how":"nombra los pasos uno por uno"},{"term":"criterios de aceptación","how":"cierra con cuándo está lista, solo con lo que pediste"}],"skipped":[]}

@@ -1,0 +1,4 @@
+I said ONE column. You gave me three columns and a sidebar nobody asked for. Stop the scope creep, don't add anything. Single column, max-width 680px, the font I gave you (Inter), and keep my copy verbatim.
+Acceptance criteria: one column, no sidebar, max-width 680px, Inter, every word of my copy unchanged.
+---
+{"used":[{"term":"scope creep","how":"names the extra columns and sidebar as the problem"},{"term":"max-width","how":"turns 'max 680px' into the exact CSS rule"},{"term":"verbatim","how":"no rewording of your copy, not even small edits"},{"term":"acceptance criteria","how":"a checklist of your five rules to verify the result"}],"skipped":[]}
