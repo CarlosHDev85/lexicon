@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexicon</title>
+<meta name="claude:search" content="Lexicon is a next-generation dictionary for prompting AI. You vent what you want to make in your own messy words, it reads your intent and hands you precise words, concepts and techniques with plain definitions, and you pick the ones you like. Then it weaves them into your prompt without changing its voice, ready to copy or read aloud. Looks like ballpoint ink on paper with pink highlighter marks; a thesaurus, prompt improver and vocabulary builder in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--f-ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pen);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(16px,4vw)}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
+.brand b{font:600 28px/1 var(--f-head);letter-spacing:-.01em}
+.brand b i{font-style:normal;background:linear-gradient(transparent 58%,var(--hi-wash) 58%);padding:0 2px}
+.brand span{color:var(--soft);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--sheet)}
+.seg button{border:0;background:none;padding:6px 12px;min-height:36px;border-radius:999px;font-size:14px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ghost{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.ghost:hover{border-color:var(--soft)}
+.ghost .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--hi);color:var(--hi-ink);font-weight:600;font-size:12px}
+
+/* steps rail */
+.rail{display:flex;gap:6px;align-items:center;margin:22px 0 14px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.rail span{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px}
+.rail span i{width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--rule)}
+.rail span.on{color:var(--ink)}
+.rail span.on i{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
+.rail span.done i{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rail hr{flex:0 0 22px;border:0;border-top:1px dashed var(--rule);margin:0}
+
+/* main grid */
+main .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding-bottom:140px}
+@media(max-width:920px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:921px){.margin{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding:0 6px 90px 2px;scrollbar-width:thin}}
+@media(max-width:600px){header .ghost{padding:8px 12px}header .wrap{gap:8px}}
+
+/* the page you vent on */
+.page{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r3);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.page::before{content:"";position:absolute;inset:0 auto 0 54px;border-left:1.5px solid var(--hi-wash);pointer-events:none}
+.page h1{font:400 clamp(30px,4.2vw,46px)/1.05 var(--f-head);margin:0;padding:26px 24px 6px 70px;letter-spacing:-.015em}
+.page h1 em{color:var(--pen)}
+.page p.sub{margin:0;padding:0 24px 0 70px;color:var(--soft);font-size:15px}
+#vent{display:block;width:100%;min-height:230px;resize:vertical;border:0;background:
+ repeating-linear-gradient(transparent 0 33px,var(--rule) 33px 34px);background-attachment:local;
+ padding:8px 24px 16px 70px;font:19px/34px var(--f-head);outline:none}
+#vent::placeholder{color:var(--soft);font-style:italic}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px 16px 70px;border-top:1px solid var(--rule)}
+.tools .meta{margin-right:auto;color:var(--soft);font-size:13px}
+.example{display:inline-flex;gap:6px;align-items:center;font:500 17px/1 var(--f-hand);color:var(--hi);transform:rotate(-2deg);padding-left:70px;margin:8px 0 -4px}
+.round{width:46px;height:46px;border-radius:99px;border:1px solid var(--rule);background:var(--sheet);display:grid;place-items:center}
+.round svg{width:20px;height:20px}
+.round.live{background:var(--hi);border-color:var(--hi);color:var(--hi-ink);animation:pulse 1.4s var(--ease) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px var(--hi-wash)}}
+.primary{border:0;border-radius:999px;padding:12px 20px;min-height:46px;background:var(--pen);color:var(--on-pen);font-weight:600;display:inline-flex;gap:10px;align-items:center;box-shadow:0 6px 18px -8px var(--pen)}
+.primary:disabled{opacity:.5;cursor:default}
+.primary kbd{font:500 11px var(--f-ui);opacity:.75;border:1px solid currentColor;border-radius:5px;padding:1px 5px}
+
+/* what I hear */
+.hear{margin-top:18px;border-radius:var(--r2);padding:18px 20px;background:var(--pen-wash);color:var(--ink);display:none}
+.hear.on{display:block}
+.hear h3{margin:0 0 8px;font:500 22px/1.2 var(--f-hand);color:var(--pen)}
+.hear dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.hear dt{color:var(--soft);font-size:14px;padding-top:2px}
+.hear dd{margin:0;font:400 17px/1.45 var(--f-head)}
+.hear ul{margin:0;padding-left:18px}
+
+/* woven */
+.woven{margin-top:18px;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r3);box-shadow:var(--shadow);display:none;overflow:hidden}
+.woven.on{display:block}
+.woven .top{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.woven .top h2{margin:0 auto 0 4px;font:600 20px/1 var(--f-head)}
+#out{padding:18px 22px;font:19px/1.6 var(--f-head);white-space:pre-wrap;outline:none;min-height:120px}
+#out[contenteditable=true]{background:var(--pen-wash)}
+#out mark{background:linear-gradient(transparent 52%,var(--hi-wash) 52%);color:inherit;padding:0 1px}
+#out ins{text-decoration:none;background:var(--hi-wash);border-radius:3px}
+#out del{color:var(--soft);text-decoration-color:var(--hi)}
+#out.streaming::after{content:"";display:inline-block;width:.5em;height:1em;background:var(--pen);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.used{padding:0 22px 18px;display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft)}
+.used span{border:1px solid var(--rule);border-radius:99px;padding:4px 10px}
+.used span b{color:var(--ink);font-weight:600}
+
+/* the margin: word cards */
+.margin h2{font:600 clamp(22px,2.4vw,28px)/1.1 var(--f-head);margin:6px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.margin h2 small{font:400 14px var(--f-ui);color:var(--soft)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.filters button{border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:5px 12px;min-height:34px;font-size:13px;color:var(--soft)}
+.filters button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card.new{animation:in .45s var(--ease) both}
+.card{position:relative;text-align:left;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r2);padding:14px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .25s var(--ease),border-color .2s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card .hw{font:600 23px/1.1 var(--f-head);letter-spacing:-.01em;align-self:flex-start;background:linear-gradient(90deg,var(--hi-wash),var(--hi-wash)) no-repeat 0 85%/0% 45%;transition:background-size .45s var(--ease);padding:0 2px}
+.card .tag{font-size:12px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap}
+.card .tag em{font-style:normal;color:var(--pen)}
+.card .def{margin:0;font-size:15px}
+.card .why{margin:0;font:400 italic 15px/1.45 var(--f-head);color:var(--pen)}
+.card .ex{margin:0;font-size:14px;color:var(--soft);border-left:2px solid var(--rule);padding-left:10px}
+.card .ex b{color:var(--ink);font-weight:500}
+.card .pick{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:99px;border:1.5px solid var(--rule);background:var(--sheet);display:grid;place-items:center;transition:.2s}
+.card .pick svg{width:16px;height:16px;opacity:.35}
+.card.on{border-color:var(--hi)}
+.card.on .hw{background-size:100% 45%}
+.card.on .pick{background:var(--hi);border-color:var(--hi);color:var(--hi-ink)}
+.card.on .pick svg{opacity:1}
+.card .src{font:500 15px/1 var(--f-hand);color:var(--soft)}
+.card.ai .src{color:var(--pen)}
+.card .more{border:0;background:none;padding:0;color:var(--soft);font-size:13px;text-align:left;text-decoration:underline dotted;align-self:flex-start;min-height:24px}
+.ghostcard{border:1.5px dashed var(--rule);border-radius:var(--r2);min-height:150px;display:grid;place-items:center;color:var(--soft);font:500 18px var(--f-hand);animation:breathe 1.6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.note{color:var(--soft);font-size:14px;margin:12px 0}
+.deeper{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* tray */
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px max(16px,4vw) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--sheet) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--rule);transform:translateY(110%);transition:transform .35s var(--ease)}
+.tray.on{transform:none}
+.tray .wrap{display:flex;align-items:center;gap:12px;padding:0}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:4px;background:var(--hi-wash);border:0;border-radius:99px;padding:6px 6px 6px 12px;font:500 15px var(--f-head);min-height:36px}
+.chip b{font-weight:400;width:22px;height:22px;border-radius:99px;display:grid;place-items:center;color:var(--soft)}
+.magic{border:0;border-radius:999px;padding:12px 22px;min-height:48px;background:var(--hi);color:var(--hi-ink);font-weight:600;display:inline-flex;gap:8px;align-items:center;flex:none;box-shadow:0 8px 22px -10px var(--hi)}
+.magic svg{width:18px;height:18px}
+
+/* drawer */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(720px,100vw);max-width:100vw;height:100%;max-height:100%;margin:0 0 0 auto;box-shadow:-20px 0 60px -20px #0006}
+dialog::backdrop{background:#0b0c1066}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:2;flex-wrap:wrap}
+.dh h2{margin:0 auto 0 0;font:600 26px/1 var(--f-head)}
+.dh input{flex:1 1 200px;border:1px solid var(--rule);background:var(--sheet);border-radius:99px;padding:10px 16px;font-size:16px;min-height:44px}
+.db{padding:16px 20px 40px}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:99px;font-size:14px;transition:.3s var(--ease);z-index:50;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.offline{display:none;margin:14px 0 0;padding:12px 14px;border-radius:var(--r2);border:1px dashed var(--rule);color:var(--soft);font-size:14px}
+.offline.on{display:block}
+footer{color:var(--soft);font-size:13px;padding:24px 0}
+@media(max-width:600px){
+  .page::before{left:22px}
+  .page h1,.page p.sub,.example{padding-left:36px}
+  #vent{padding-left:36px;font-size:18px}
+  .tools{padding-left:16px}
+  .brand span{display:none}
+  .magic span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><b>Lex<i>i</i>con</b><span id="t-tag">the dictionary that reads your mind</span></div>
+  <div class="seg" role="group" aria-label="Language" id="langs">
+    <button data-l="en" aria-pressed="false">EN</button><button data-l="es" aria-pressed="false">ES</button><button data-l="auto" aria-pressed="true" id="t-auto">Auto</button>
+  </div>
+  <button class="ghost" id="shelfBtn"><span id="t-shelf">Shelf</span></button>
+  <button class="ghost" id="mineBtn"><span id="t-mine">My words</span><span class="n" id="mineN">0</span></button>
+  <button class="ghost" id="installBtn" hidden>Install app</button>
+</div></header>
+
+<main><div class="wrap">
+  <section>
+    <ol class="rail" aria-label="Steps" id="rail"></ol>
+    <div class="page">
+      <h1 id="t-h1">Say it <em>messy</em>.</h1>
+      <p class="sub" id="t-sub">Rant, ramble, vibe. Lexicon reads what you mean and hands you the words.</p>
+      <div class="example" id="exNote">← example, clear it and vent your own</div>
+      <label for="vent" class="sr" hidden>Your prompt</label>
+      <textarea id="vent" spellcheck="true"></textarea>
+      <div class="tools">
+        <span class="meta" id="count"></span>
+        <button class="round" id="mic" title="Dictate" aria-label="Dictate" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="round" id="clear" title="Clear" aria-label="Clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button class="primary" id="read"><span id="t-read">Read me</span> <kbd>⌘↵</kbd></button>
+      </div>
+    </div>
+    <p class="offline" id="offline"></p>
+
+    <div class="hear" id="hear" aria-live="polite">
+      <h3 id="t-hear">What I hear</h3>
+      <dl id="hearDl"></dl>
+    </div>
+
+    <div class="woven" id="woven">
+      <div class="top">
+        <h2 id="t-woven">Your prompt, woven</h2>
+        <button class="ghost" id="diffBtn" aria-pressed="false">Changes</button>
+        <button class="ghost" id="editBtn">Edit</button>
+        <button class="ghost" id="speakBtn">Read aloud</button>
+        <button class="ghost" id="undoBtn">Undo</button>
+        <button class="primary" id="copyBtn">Copy</button>
+      </div>
+      <div id="out" aria-live="polite"></div>
+      <div class="used" id="used"></div>
+    </div>
+  </section>
+
+  <section class="margin" aria-label="Suggested words">
+    <h2><span id="t-margin">In the margin</span> <small id="mStatus"></small></h2>
+    <div class="filters" id="filters"></div>
+    <div class="cards" id="cards"></div>
+    <div class="deeper" id="deeperRow" hidden>
+      <button class="ghost" id="moreBtn">More words</button>
+      <button class="ghost" id="deepBtn">Dig deeper, rarer words</button>
+    </div>
+    <footer id="t-foot">Lexicon asks Claude on your own plan when you press Read me or Weave. Your words and picks stay in this browser.</footer>
+  </section>
+</div></main>
+
+<div class="tray" id="tray"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <button class="magic" id="weave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L14 10M15 4v3M20 9h-3M18.5 5.5l-2 2M12 6l1 1M18 12l1 1"/></svg><span id="t-weave">Weave them in</span></button>
+</div></div>
+
+<dialog id="drawer"><div class="dh"><h2 id="dTitle"></h2><input id="dSearch" type="search" autocomplete="off"><button class="ghost" id="dClose">Close</button></div><div class="db"><div class="filters" id="dFilters"></div><div class="cards" id="dCards"></div></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import * as B from './brain.js'
+{
+const $ = s => document.querySelector(s)
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('lexicon:' + k); return v == null ? d : JSON.parse(v) } catch { return d } },
+  set(k, v) { try { localStorage.setItem('lexicon:' + k, JSON.stringify(v)) } catch {} },
+}
+
+const COPY = {
+  en: {
+    tag: 'the dictionary that reads your mind', shelf: 'Shelf', mine: 'My words', auto: 'Auto',
+    h1: 'Say it <em>messy</em>.', sub: 'Rant, ramble, vibe. Lexicon reads what you mean and hands you the words.',
+    ph: 'What do you want to make? Say it however it comes out…', ex: '← example, clear it and vent your own',
+    read: 'Read me', reading: 'Reading…', hear: 'What I hear', goal: 'You want', vibe: 'The vibe', gaps: 'Unsaid',
+    woven: 'Your prompt, woven', margin: 'In the margin', weave: 'Weave them in', weaving: 'Weaving…',
+    steps: ['Vent', 'Pick', 'Weave'], words: n => `${n} word${n === 1 ? '' : 's'}`,
+    shelfHint: 'from the shelf, matched as you type', aiHint: 'read for you', thinking: 'thinking about what you mean…',
+    more: 'More words', deeper: 'Dig deeper, rarer words', changes: 'Changes', edit: 'Edit', done: 'Done',
+    speak: 'Read aloud', stop: 'Stop', undo: 'Undo', copy: 'Copy', copied: 'Copied. Paste it to your agent.',
+    all: 'All', forYou: 'For you', example: 'Example', why: 'Why for you', usedL: 'Used', skippedL: 'Left out',
+    empty: 'Start typing and words show up here. Press Read me and Claude reads your intent.',
+    offline: 'Claude isn’t available in this view, so the shelf works but Read me and Weave don’t. Open Lexicon on claude.ai to use them.',
+    shelfTitle: 'The shelf', mineTitle: 'My words', search: 'Search words, meanings, or how it feels…',
+    mineEmpty: 'Words you pick are kept here, so your vocabulary grows every time.',
+    foot: 'Lexicon asks Claude on your own plan when you press Read me or Weave. Your words and picks stay in this browser.',
+    errors: { rate_limited: 'Claude is busy or you hit a usage limit. Try again in a moment.', not_granted: 'Claude wasn’t allowed for this page, so only the shelf works.', refused: 'Claude declined that one. Try rewording it.', session_expired: 'Sign in to Claude again, then retry.', default: 'Something went wrong talking to Claude. Try again.' },
+    needVent: 'Write something first, even one messy line.', needPick: 'Pick at least one word first.',
+    speakNo: 'Reading aloud isn’t available here.', install: 'Install app', kinds: { word: 'word', concept: 'concept', technique: 'technique', phrase: 'phrase' },
+  },
+  es: {
+    tag: 'el diccionario que te lee la mente', shelf: 'Estante', mine: 'Mis palabras', auto: 'Auto',
+    h1: 'Dilo <em>como salga</em>.', sub: 'Desahógate, divaga, vibea. Lexicon entiende lo que quieres decir y te da las palabras.',
+    ph: '¿Qué quieres crear? Dilo como te salga…', ex: '← ejemplo, bórralo y escribe lo tuyo',
+    read: 'Léeme', reading: 'Leyendo…', hear: 'Lo que entiendo', goal: 'Quieres', vibe: 'La onda', gaps: 'Sin decir',
+    woven: 'Tu prompt, tejido', margin: 'Al margen', weave: 'Tejerlas', weaving: 'Tejiendo…',
+    steps: ['Desahógate', 'Elige', 'Teje'], words: n => `${n} palabra${n === 1 ? '' : 's'}`,
+    shelfHint: 'del estante, según lo que escribes', aiHint: 'leídas para ti', thinking: 'pensando en lo que quieres decir…',
+    more: 'Más palabras', deeper: 'Más a fondo, palabras raras', changes: 'Cambios', edit: 'Editar', done: 'Listo',
+    speak: 'Leer en voz alta', stop: 'Parar', undo: 'Deshacer', copy: 'Copiar', copied: 'Copiado. Pégaselo a tu agente.',
+    all: 'Todas', forYou: 'Para ti', example: 'Ejemplo', why: 'Por qué a ti', usedL: 'Usadas', skippedL: 'Fuera',
+    empty: 'Empieza a escribir y aparecen palabras aquí. Pulsa Léeme y Claude lee tu intención.',
+    offline: 'Claude no está disponible en esta vista: el estante funciona, pero Léeme y Tejer no. Abre Lexicon en claude.ai para usarlos.',
+    shelfTitle: 'El estante', mineTitle: 'Mis palabras', search: 'Busca palabras, significados o cómo se siente…',
+    mineEmpty: 'Las palabras que eliges se guardan aquí, así tu vocabulario crece cada vez.',
+    foot: 'Lexicon le pregunta a Claude con tu propio plan al pulsar Léeme o Tejer. Tus palabras se quedan en este navegador.',
+    errors: { rate_limited: 'Claude está ocupado o llegaste a un límite. Inténtalo en un momento.', not_granted: 'No se permitió Claude en esta página; solo funciona el estante.', refused: 'Claude no quiso con ese. Prueba a decirlo de otra forma.', session_expired: 'Vuelve a iniciar sesión en Claude y reintenta.', default: 'Algo falló al hablar con Claude. Inténtalo otra vez.' },
+    needVent: 'Escribe algo primero, aunque sea una línea.', needPick: 'Elige al menos una palabra.',
+    speakNo: 'Leer en voz alta no está disponible aquí.', install: 'Instalar app', kinds: { word: 'palabra', concept: 'concepto', technique: 'técnica', phrase: 'frase' },
+  },
+}
+const FAM = {
+  en: { reasoning: 'reasoning', precision: 'precision', voice: 'voice', structure: 'structure', engineering: 'engineering', design: 'design', product: 'product', creative: 'creative', story: 'story', motion: 'motion', sound: 'sound', data: 'data', collaboration: 'working with AI' },
+  es: { reasoning: 'razonamiento', precision: 'precisión', voice: 'voz', structure: 'estructura', engineering: 'ingeniería', design: 'diseño', product: 'producto', creative: 'creativo', story: 'historia', motion: 'movimiento', sound: 'sonido', data: 'datos', collaboration: 'trabajar con IA' },
+}
+const SAMPLE = {
+  en: "ok so I want a landing page for my coffee subscription thing and every time I ask the AI it gives me the SAME generic startup page with a hero and three boxes. I want it to feel like walking into a tiny roastery at 7am, warm, a bit nerdy about beans, not corporate. people should get it in 5 seconds and sign up without thinking",
+  es: "quiero una app para guardar las recetas de mi abuela, pero cada vez que se lo pido a la IA me sale algo genérico y frío. quiero que se sienta como su cocina, cálida, con sus notas a mano, y que mi tía de 70 años la pueda usar sin pedir ayuda",
+}
+
+// ---------------- state
+let S = {
+  lang: store.get('lang', 'auto'),
+  vent: store.get('vent', null),
+  read: null,           // {goal, vibe, gaps}
+  ai: [],               // word objects from Claude
+  picked: store.get('picked', []), // [{term, def, family, kind}]
+  mine: store.get('mine', []),     // collected words over time
+  woven: store.get('woven', null), // {prompt, meta, source}
+  history: [],
+  filter: 'all',
+}
+let corpus = []
+let sample = null, tts = null, dict = null
+let ctl = null, busy = ''
+
+const uiLang = () => S.lang === 'auto' ? B.detectLang($('#vent').value, (navigator.language || 'en').startsWith('es') ? 'es' : 'en') : S.lang
+const T = () => COPY[uiLang()]
+const side = e => e[uiLang()] || e.en
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600) }
+const errMsg = e => (T().errors[e?.code] || T().errors.default)
+
+// ---------------- copy
+function paintCopy() {
+  const t = T()
+  document.documentElement.lang = uiLang()
+  $('#t-tag').textContent = t.tag; $('#t-shelf').textContent = t.shelf; $('#t-mine').textContent = t.mine; $('#t-auto').textContent = t.auto
+  $('#t-h1').innerHTML = t.h1; $('#t-sub').textContent = t.sub; $('#vent').placeholder = t.ph; $('#exNote').textContent = t.ex
+  if (!busy) $('#t-read').textContent = t.read
+  $('#t-hear').textContent = t.hear; $('#t-woven').textContent = t.woven; $('#t-margin').textContent = t.margin
+  if (busy !== 'weave') $('#t-weave').textContent = t.weave
+  $('#moreBtn').textContent = t.more; $('#deepBtn').textContent = t.deeper
+  $('#diffBtn').textContent = t.changes; $('#editBtn').textContent = $('#out').isContentEditable ? t.done : t.edit
+  $('#undoBtn').textContent = t.undo; $('#copyBtn').textContent = t.copy; $('#t-foot').textContent = t.foot
+  $('#installBtn').textContent = t.install
+  if (!speaking) $('#speakBtn').textContent = t.speak
+  for (const b of document.querySelectorAll('#langs button')) b.setAttribute('aria-pressed', String(b.dataset.l === S.lang))
+}
+
+// ---------------- rail
+function paintRail() {
+  const t = T(), stage = S.woven ? 2 : S.picked.length ? 1 : 0
+  $('#rail').innerHTML = t.steps.map((s, i) => `${i ? '<hr>' : ''}<span class="${i < stage ? 'done' : i === stage ? 'on' : ''}"><i>${i < stage ? '✓' : i + 1}</i>${esc(s)}</span>`).join('')
+}
+
+// ---------------- local shelf matching
+function shelfMatch(text, n = 10) {
+  const v = ' ' + norm(text).replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ') + ' '
+  const toks = new Set(v.trim().split(' ').filter(w => w.length > 3))
+  if (toks.size === 0) return []
+  const scored = []
+  for (const e of corpus) {
+    const terms = [norm(e.en.term), norm(e.es.term)]
+    if (terms.some(tm => v.includes(' ' + tm + ' '))) continue // they already use it
+    let s = 0
+    for (const tag of e.tags) {
+      const tg = norm(tag)
+      if (tg.includes(' ') ? v.includes(' ' + tg + ' ') : toks.has(tg)) s += tg.includes(' ') ? 4 : 2
+      else if (!tg.includes(' ') && tg.length > 4 && [...toks].some(w => w.startsWith(tg.slice(0, 5)))) s += 1
+    }
+    const d = norm(e.en.def + ' ' + e.es.def)
+    for (const w of toks) if (w.length > 5 && d.includes(w)) s += .5
+    if (s >= 2) scored.push([s, e])
+  }
+  return scored.sort((a, b) => b[0] - a[0]).slice(0, n).map(([, e]) => e)
+}
+const fromCorpus = e => ({ term: side(e).term, def: side(e).def, ex: side(e).ex, kind: e.kind, family: e.family, lift: e.lift, id: e.id, src: 'shelf' })
+
+// ---------------- cards
+const isPicked = term => S.picked.some(p => norm(p.term) === norm(term))
+const pickSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>'
+function exHtml(ex, term) {
+  const s = esc(ex), t = esc(term)
+  const i = s.toLowerCase().indexOf(t.toLowerCase())
+  return i < 0 ? s : s.slice(0, i) + '<b>' + s.slice(i, i + t.length) + '</b>' + s.slice(i + t.length)
+}
+const rendered = new Set()
+function cardHtml(w, i) {
+  const t = T(), k = w.src + ':' + norm(w.term), fresh = !rendered.has(k)
+  rendered.add(k)
+  return `<article class="card ${w.src === 'ai' ? 'ai' : ''} ${isPicked(w.term) ? 'on' : ''} ${fresh ? 'new' : ''}" data-i="${i}" style="animation-delay:${fresh ? Math.min(i, 8) * 35 : 0}ms">
+    <button class="pick" aria-label="Pick ${esc(w.term)}" aria-pressed="${isPicked(w.term)}">${pickSvg}</button>
+    <span class="src">${w.src === 'ai' ? esc(t.forYou) : esc(t.shelf)}</span>
+    <span class="hw">${esc(w.term)}</span>
+    <span class="tag"><em>${esc(t.kinds[w.kind] || w.kind)}</em>· ${esc((FAM[uiLang()] || FAM.en)[w.family] || w.family)}</span>
+    <p class="def">${esc(w.def)}</p>
+    ${w.why ? `<p class="why">${esc(w.why)}</p>` : w.lift ? `<p class="why">${esc(w.lift)}</p>` : ''}
+    ${w.ex ? `<p class="ex">“${exHtml(w.ex, w.term)}”</p>` : ''}
+  </article>`
+}
+let shown = []
+function marginWords() {
+  const shelf = shelfMatch($('#vent').value).map(fromCorpus)
+  const seen = new Set(S.ai.map(w => norm(w.term)))
+  return [...S.ai, ...shelf.filter(w => !seen.has(norm(w.term)))]
+}
+function paintCards() {
+  const t = T()
+  const all = marginWords()
+  const fams = [...new Set(all.map(w => w.family))]
+  if (S.filter !== 'all' && !fams.includes(S.filter)) S.filter = 'all'
+  $('#filters').innerHTML = all.length > 4 ? [['all', t.all], ...fams.map(f => [f, (FAM[uiLang()] || FAM.en)[f] || f])].map(([k, l]) => `<button data-f="${esc(k)}" aria-pressed="${S.filter === k}">${esc(l)}</button>`).join('') : ''
+  shown = all.filter(w => S.filter === 'all' || w.family === S.filter)
+  const ghosts = busy === 'read' && S.ai.length < 3 ? Array.from({ length: 3 - S.ai.length }, () => `<div class="ghostcard">${esc(t.thinking)}</div>`).join('') : ''
+  $('#cards').innerHTML = (busy === 'read' ? ghosts : '') + (shown.length ? shown.map(cardHtml).join('') : busy ? '' : `<p class="note">${esc(t.empty)}</p>`)
+  $('#mStatus').textContent = S.ai.length ? `${S.ai.length} ${t.aiHint}` : shelfMatch($('#vent').value).length ? t.shelfHint : ''
+  $('#deeperRow').hidden = !(S.ai.length && !busy && sample)
+}
+function togglePick(w) {
+  const k = norm(w.term)
+  if (isPicked(w.term)) S.picked = S.picked.filter(p => norm(p.term) !== k)
+  else {
+    const keep = { term: w.term, def: w.def, kind: w.kind, family: w.family, ex: w.ex, why: w.why || w.lift || '' }
+    S.picked.push(keep)
+    if (!S.mine.some(m => norm(m.term) === k)) { S.mine.unshift({ ...keep, at: Date.now() }); store.set('mine', S.mine) }
+  }
+  store.set('picked', S.picked)
+  paintAll()
+}
+function bindCards(root, list) {
+  root.onclick = e => {
+    const c = e.target.closest('.card'); if (!c) return
+    togglePick(list()[+c.dataset.i])
+  }
+}
+bindCards($('#cards'), () => shown)
+$('#filters').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.filter = b.dataset.f; paintCards() }
+
+// ---------------- tray
+function paintTray() {
+  $('#tray').classList.toggle('on', S.picked.length > 0)
+  $('#chips').innerHTML = S.picked.map((p, i) => `<button class="chip" data-i="${i}" aria-label="Remove ${esc(p.term)}">${esc(p.term)}<b>×</b></button>`).join('')
+  $('#mineN').textContent = S.mine.length
+}
+$('#chips').onclick = e => { const c = e.target.closest('.chip'); if (c) togglePick(S.picked[+c.dataset.i]) }
+
+// ---------------- what I hear
+function paintHear() {
+  const t = T(), r = S.read
+  $('#hear').classList.toggle('on', !!r)
+  if (!r) return
+  $('#hearDl').innerHTML =
+    (r.goal ? `<dt>${esc(t.goal)}</dt><dd>${esc(r.goal)}</dd>` : '') +
+    (r.vibe ? `<dt>${esc(t.vibe)}</dt><dd>${esc(r.vibe)}</dd>` : '') +
+    (r.gaps?.length ? `<dt>${esc(t.gaps)}</dt><dd><ul>${r.gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul></dd>` : '')
+}
+
+// ---------------- woven
+let diffOn = false
+function wordDiff(a, b) {
+  const A = a.split(/(\s+)/), Bw = b.split(/(\s+)/)
+  const n = A.length, m = Bw.length
+  if (n * m > 1.5e6) return esc(b)
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1))
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === Bw[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
+  let i = 0, j = 0, out = ''
+  while (i < n && j < m) {
+    if (A[i] === Bw[j]) { out += esc(A[i]); i++; j++ }
+    else if (L[i + 1][j] >= L[i][j + 1]) { if (A[i].trim()) out += `<del>${esc(A[i])}</del> `; i++ }
+    else { out += Bw[j].trim() ? `<ins>${esc(Bw[j])}</ins>` : esc(Bw[j]); j++ }
+  }
+  while (i < n) { if (A[i].trim()) out += `<del>${esc(A[i])}</del> `; i++ }
+  while (j < m) { out += Bw[j].trim() ? `<ins>${esc(Bw[j])}</ins>` : esc(Bw[j]); j++ }
+  return out
+}
+function markUsed(text, terms) {
+  let html = esc(text)
+  for (const tm of terms.sort((a, b) => b.length - a.length)) {
+    const e = esc(tm).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    html = html.replace(new RegExp(`(^|[^\\p{L}])(${e})(?![\\p{L}])`, 'giu'), '$1<mark>$2</mark>')
+  }
+  return html
+}
+function paintWoven(streaming = false) {
+  const w = S.woven, t = T()
+  $('#woven').classList.toggle('on', !!w)
+  if (!w) return
+  const out = $('#out')
+  if (out.isContentEditable) return
+  out.classList.toggle('streaming', streaming)
+  if (streaming) out.textContent = w.prompt
+  else if (diffOn) out.innerHTML = wordDiff(w.source, w.prompt)
+  else out.innerHTML = markUsed(w.prompt, (w.meta?.used || []).map(u => u.term).concat(S.picked.map(p => p.term)))
+  $('#diffBtn').setAttribute('aria-pressed', String(diffOn))
+  const m = w.meta
+  $('#used').innerHTML = m ? [
+    ...(m.used || []).map(u => `<span><b>${esc(u.term)}</b> · ${esc(u.how)}</span>`),
+    ...(m.skipped || []).map(u => `<span>${esc(t.skippedL)}: <b>${esc(u.term)}</b> · ${esc(u.why)}</span>`),
+  ].join('') : ''
+  $('#undoBtn').hidden = !S.history.length
+}
+
+function paintAll() { paintCopy(); paintRail(); paintHear(); paintCards(); paintTray(); paintWoven() }
+
+// ---------------- Claude: read
+const MODEL = { read: { modelTier: 'default', effort: 'low' }, deep: { modelTier: 'complex' }, weave: { modelTier: 'default' } }
+function setBusy(b) {
+  busy = b
+  $('#read').disabled = !!b && b !== 'read'
+  $('#t-read').textContent = b === 'read' ? T().reading : T().read
+  $('#t-weave').textContent = b === 'weave' ? T().weaving : T().weave
+}
+async function doRead({ more = false, deeper = false } = {}) {
+  const vent = $('#vent').value.trim()
+  if (!vent) return toast(T().needVent)
+  if (busy) { ctl?.abort(); return }
+  if (!sample) return toast(T().offline)
+  if (!more) { S.ai = []; S.read = null }
+  ctl = new AbortController()
+  setBusy('read'); paintAll()
+  const hints = shelfMatch(vent, 15).map(e => side(e).term)
+  const prompt = B.buildReadPrompt(vent, { lang: S.lang, picked: S.picked, seen: S.ai.map(w => w.term), deeper, hints })
+  const reader = B.makeLineReader(o => {
+    if (o.t === 'read') { S.read = o; paintHear() }
+    else if (o.t === 'word' && !S.ai.some(w => norm(w.term) === norm(o.term))) { S.ai.push({ ...o, src: 'ai' }); paintCards() }
+  })
+  try {
+    await sample(prompt, { ...(deeper ? MODEL.deep : MODEL.read), signal: ctl.signal, cache: more || deeper ? false : true, onText: ({ delta }) => reader.push(delta) })
+    reader.end()
+  } catch (e) {
+    reader.end()
+    if (e?.code !== 'cancelled') toast(errMsg(e))
+    if (['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled'].includes(e?.code)) goOffline()
+  } finally { setBusy(''); paintAll() }
+}
+
+// ---------------- Claude: weave
+async function doWeave() {
+  const vent = $('#vent').value.trim()
+  if (!vent) return toast(T().needVent)
+  if (!S.picked.length) return toast(T().needPick)
+  if (busy) { ctl?.abort(); return }
+  if (!sample) return toast(T().offline)
+  if (S.woven) S.history.push(S.woven)
+  ctl = new AbortController()
+  setBusy('weave')
+  S.woven = { prompt: '', meta: null, source: vent }
+  diffOn = false
+  paintAll()
+  $('#woven').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+  const prompt = B.buildWeavePrompt(vent, S.picked.map(p => ({ term: p.term, def: p.def })), { lang: S.lang })
+  try {
+    const { text } = await sample(prompt, { ...MODEL.weave, signal: ctl.signal, cache: false, onText: ({ text }) => { S.woven.prompt = B.splitWeave(text).prompt; paintWoven(true) } })
+    const sp = B.splitWeave(text)
+    S.woven = { prompt: sp.prompt.trim(), meta: sp.meta, source: vent }
+    store.set('woven', S.woven)
+  } catch (e) {
+    if (e?.text) S.woven.prompt = B.splitWeave(e.text).prompt
+    else S.woven = S.history.pop() || null
+    if (e?.code !== 'cancelled') toast(errMsg(e))
+  } finally { setBusy(''); paintAll() }
+}
+
+// ---------------- woven actions
+$('#copyBtn').onclick = async () => {
+  const text = $('#out').isContentEditable ? $('#out').innerText : S.woven?.prompt
+  try { await navigator.clipboard.writeText(text); toast(T().copied) }
+  catch { const r = document.createRange(); r.selectNodeContents($('#out')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('⌘C / Ctrl+C') }
+}
+$('#diffBtn').onclick = () => { diffOn = !diffOn; paintWoven() }
+$('#editBtn').onclick = () => {
+  const out = $('#out')
+  if (out.isContentEditable) {
+    S.history.push({ ...S.woven })
+    S.woven.prompt = out.innerText.trim(); out.contentEditable = 'false'; store.set('woven', S.woven)
+  } else { diffOn = false; out.textContent = S.woven.prompt; out.contentEditable = 'true'; out.focus() }
+  paintCopy(); paintWoven()
+}
+$('#undoBtn').onclick = () => { const p = S.history.pop(); if (p) { S.woven = p; store.set('woven', p); paintWoven() } }
+let speaking = false
+$('#speakBtn').onclick = async () => {
+  const text = S.woven?.prompt; if (!text) return
+  const btn = $('#speakBtn')
+  if (speaking) { tts?.stop?.(); try { speechSynthesis.cancel() } catch {}; return }
+  const done = () => { speaking = false; btn.textContent = T().speak }
+  speaking = true; btn.textContent = T().stop
+  if (tts) { try { await tts.speak(text.slice(0, 2000)); return done() } catch (e) { if (e?.code === 'viewer_stopped' || e?.code === 'cancelled') return done() } }
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = B.detectLang(text) === 'es' ? 'es-ES' : 'en-US'
+    u.onend = u.onerror = done; speechSynthesis.cancel(); speechSynthesis.speak(u)
+  } catch { done(); toast(T().speakNo) }
+}
+
+// ---------------- vent
+const vent = $('#vent')
+let isExample = false
+function paintCount() { const n = B.wordCount(vent.value); $('#count').textContent = n ? T().words(n) : '' }
+let typeT
+vent.addEventListener('input', () => {
+  isExample = false; $('#exNote').hidden = true
+  store.set('vent', vent.value); paintCount()
+  clearTimeout(typeT); typeT = setTimeout(() => { if (S.lang === 'auto') paintCopy(); paintCards(); paintRail() }, 180)
+})
+vent.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); e.shiftKey ? doWeave() : doRead() } })
+$('#read').onclick = () => doRead()
+$('#moreBtn').onclick = () => doRead({ more: true })
+$('#deepBtn').onclick = () => doRead({ more: true, deeper: true })
+$('#weave').onclick = doWeave
+$('#clear').onclick = () => {
+  vent.value = ''; store.set('vent', ''); isExample = false; $('#exNote').hidden = true
+  S.ai = []; S.read = null; S.picked = []; store.set('picked', []); S.woven = null; store.set('woven', null)
+  paintAll(); paintCount(); vent.focus()
+}
+$('#langs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return
+  S.lang = b.dataset.l; store.set('lang', S.lang)
+  if (isExample) { vent.value = SAMPLE[uiLang()] }
+  paintAll(); paintCount()
+}
+
+// ---------------- drawer: shelf and my words
+let dMode = 'shelf', dList = [], dFam = 'all'
+function paintDrawer() {
+  const t = T(), q = norm($('#dSearch').value.trim())
+  $('#dTitle').textContent = dMode === 'shelf' ? `${t.shelfTitle} · ${corpus.length}` : `${t.mineTitle} · ${S.mine.length}`
+  $('#dSearch').placeholder = t.search
+  let base = dMode === 'shelf' ? corpus.map(fromCorpus) : S.mine.map(m => ({ ...m, src: 'mine' }))
+  if (q) {
+    const hit = new Set(shelfMatch(q, 40).map(e => side(e).term))
+    base = base.filter(w => hit.has(w.term) || norm(w.term + ' ' + w.def).includes(q) || (dMode === 'shelf' && corpus.find(e => e.id === w.id)?.tags.some(tg => norm(tg).includes(q))))
+  }
+  const fams = [...new Set(base.map(w => w.family))].sort()
+  if (dFam !== 'all' && !fams.includes(dFam)) dFam = 'all'
+  $('#dFilters').innerHTML = [['all', t.all], ...fams.map(f => [f, (FAM[uiLang()] || FAM.en)[f] || f])].map(([k, l]) => `<button data-f="${esc(k)}" aria-pressed="${dFam === k}">${esc(l)}</button>`).join('')
+  dList = base.filter(w => dFam === 'all' || w.family === dFam)
+  $('#dCards').innerHTML = dList.length ? dList.slice(0, 300).map(cardHtml).join('') : `<p class="note">${esc(dMode === 'mine' ? t.mineEmpty : t.empty)}</p>`
+}
+const openDrawer = m => { dMode = m; dFam = 'all'; $('#dSearch').value = ''; paintDrawer(); $('#drawer').showModal() }
+$('#shelfBtn').onclick = () => openDrawer('shelf')
+$('#mineBtn').onclick = () => openDrawer('mine')
+$('#dClose').onclick = () => $('#drawer').close()
+$('#drawer').addEventListener('click', e => { if (e.target === $('#drawer')) $('#drawer').close() })
+$('#drawer').addEventListener('close', paintAll)
+$('#dSearch').oninput = paintDrawer
+$('#dFilters').onclick = e => { const b = e.target.closest('button'); if (!b) return; dFam = b.dataset.f; paintDrawer() }
+bindCards($('#dCards'), () => dList)
+$('#dCards').addEventListener('click', () => setTimeout(paintDrawer))
+
+function goOffline() { sample = null; $('#offline').textContent = T().offline; $('#offline').classList.add('on'); paintCards() }
+
+// ---------------- boot
+async function boot() {
+  try { corpus = await (await fetch('lexicon.json')).json() } catch { corpus = [] }
+  if (S.vent == null || !S.vent.trim()) { isExample = true; vent.value = SAMPLE[uiLang()] } else { vent.value = S.vent; $('#exNote').hidden = true }
+  paintAll(); paintCount()
+  const c = window.claude
+  if (!c?.use) { goOffline(); return }
+  c.use('sample').then(s => { sample = s; if (!s) goOffline(); else paintCards() }).catch(goOffline)
+  c.use('tts').then(t => { tts = t }).catch(() => {})
+  c.use('dictation').then(d => {
+    dict = d; if (!d) return
+    const mic = $('#mic'); mic.hidden = false
+    let live = false, base = ''
+    d.onState(({ state }) => { live = state === 'listening'; mic.classList.toggle('live', live) })
+    d.onPartial(({ text }) => { vent.value = base + text })
+    d.onFinal(({ text }) => { base = base + text + ' '; vent.value = base; vent.dispatchEvent(new Event('input')) })
+    mic.onclick = () => {
+      if (live) { d.stop().catch(() => {}); return }
+      if (isExample) { vent.value = '' }
+      base = vent.value ? vent.value.replace(/\s*$/, ' ') : ''
+      d.start().catch(e => { if (e?.code === 'not_granted') mic.hidden = true })
+    }
+  }).catch(() => {})
+  c.use('desktop').then(async dk => {
+    const st = await dk?.install?.state?.().catch(() => null)
+    const btn = $('#installBtn')
+    if (st === 'available') { btn.hidden = false; btn.onclick = () => dk.install.request().catch(() => {}) }
+  }).catch(() => {})
+}
+boot()
+window.__lex = { S, shelfMatch, B, get corpus() { return corpus }, get busy() { return busy } }
+}
+</script>
+</body>
+</html>

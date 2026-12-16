@@ -1,0 +1,27 @@
+/* Lexicon visual language: ballpoint ink on paper, picked words in highlighter.
+   Shared by the artifact and the mod pane. See VISUAL.md. */
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fbfaf6,#111214);
+  --sheet:light-dark(#ffffff,#18191c);
+  --rule:light-dark(#e6e3da,#2a2b30);
+  --ink:light-dark(#16171b,#eeede8);
+  --soft:light-dark(#5c5e66,#a3a4ab);
+  --pen:light-dark(#2742c9,#8fa6ff);       /* ballpoint blue: Lexicon's own voice */
+  --pen-wash:light-dark(#e9edff,#1c2246);
+  --on-pen:light-dark(#ffffff,#0b1030);
+  --hi:light-dark(#ff5f8f,#ff6f9a);        /* highlighter pink: what you picked */
+  --hi-wash:light-dark(#ffd9e5,#4a1f2e);
+  --hi-ink:#1a0610;
+  --ok:light-dark(#137a4b,#5fd49a);
+
+  --f-head:"Newsreader",Georgia,"Times New Roman",serif;  /* headwords, the dictionary */
+  --f-ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Caveat",cursive;                               /* margin notes, sparingly */
+
+  --r1:8px;--r2:14px;--r3:22px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --shadow:0 1px 0 light-dark(#0000000d,#ffffff08),0 10px 30px -12px light-dark(#1b1f3a33,#00000099);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
