@@ -1,0 +1,6200 @@
+[
+ {
+  "id": "terse",
+  "en": {
+   "term": "terse",
+   "def": "few words, to the point",
+   "ex": "keep the replies terse, no filler"
+  },
+  "es": {
+   "term": "escueto",
+   "def": "pocas palabras, directo al punto.",
+   "ex": "respuestas escuetas, sin relleno"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "shorter",
+   "too long",
+   "less words",
+   "get to the point",
+   "no fluff",
+   "concise",
+   "stop rambling"
+  ],
+  "lift": "Cuts filler and preamble so answers come back short and dense."
+ },
+ {
+  "id": "salient",
+  "en": {
+   "term": "salient",
+   "def": "what matters the most; the most noticeable or important part",
+   "ex": "give me only the salient points"
+  },
+  "es": {
+   "term": "destacado",
+   "def": "lo que más importa, lo que más destaca.",
+   "ex": "dame solo los puntos destacados"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "main points",
+   "what matters",
+   "key parts",
+   "highlights",
+   "important stuff",
+   "tldr"
+  ],
+  "lift": "Makes the model rank and surface only what matters most."
+ },
+ {
+  "id": "disambiguate",
+  "en": {
+   "term": "disambiguate",
+   "def": "to make clear which of several possible meanings applies",
+   "ex": "before answering, disambiguate what you mean by active user"
+  },
+  "es": {
+   "term": "desambiguar",
+   "def": "aclarar cuál de varios significados aplica.",
+   "ex": "antes de responder, desambigua qué entiendes por usuario activo"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "confusing",
+   "could mean two things",
+   "unclear",
+   "what do you mean",
+   "ambiguous",
+   "mixed up"
+  ],
+  "lift": "Makes the model pin down which meaning it is using before answering."
+ },
+ {
+  "id": "granular",
+  "en": {
+   "term": "granular",
+   "def": "very detailed, broken down into small parts",
+   "ex": "break it down in a granular way, step by step"
+  },
+  "es": {
+   "term": "granular",
+   "def": "con mucho nivel de detalle, dividido en partes pequeñas.",
+   "ex": "desglósalo de forma granular, paso por paso"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "more detail",
+   "step by step",
+   "break it down",
+   "small parts",
+   "detailed",
+   "fine grained"
+  ],
+  "lift": "Pushes the answer to break work into small, concrete pieces."
+ },
+ {
+  "id": "diegetic",
+  "en": {
+   "term": "diegetic",
+   "def": "describes something that exists inside a story's fictional world and can be experienced or perceived by the characters within it",
+   "ex": "the music should be diegetic: playing inside the scene"
+  },
+  "es": {
+   "term": "diegético",
+   "def": "describe algo que existe dentro del mundo ficticio de una historia y que los personajes pueden percibir.",
+   "ex": "la música debe ser diegética: que suene dentro de la escena"
+  },
+  "kind": "word",
+  "family": "story",
+  "tags": [
+   "inside the world",
+   "in-world",
+   "part of the story",
+   "characters can hear",
+   "immersive",
+   "no overlay",
+   "realistic"
+  ],
+  "lift": "Keeps sound, text or UI inside the fictional world instead of laid on top of it."
+ },
+ {
+  "id": "first-principles",
+  "en": {
+   "term": "first principles",
+   "def": "reasoning up from basic truths instead of by analogy or habit.",
+   "ex": "solve it from first principles, don't copy how others do it"
+  },
+  "es": {
+   "term": "primeros principios",
+   "def": "razonar desde las verdades básicas en lugar de por analogía o costumbre.",
+   "ex": "resuélvelo desde primeros principios, sin copiar cómo lo hacen otros"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "from scratch",
+   "basics",
+   "rethink",
+   "why do we do it this way",
+   "fundamentals",
+   "dont copy others"
+  ],
+  "lift": "Makes the model rebuild the solution from basic facts instead of copying patterns."
+ },
+ {
+  "id": "second-order-effects",
+  "en": {
+   "term": "second-order effects",
+   "def": "the consequences of the consequences, the ones that show up later.",
+   "ex": "consider the second-order effects of caching this"
+  },
+  "es": {
+   "term": "efectos de segundo orden",
+   "def": "consecuencias de las consecuencias, las que aparecen después.",
+   "ex": "considera los efectos de segundo orden de cachear esto"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "what happens next",
+   "side effects",
+   "consequences",
+   "ripple effects",
+   "long term",
+   "knock-on"
+  ],
+  "lift": "Makes the model look past the immediate result to the later fallout."
+ },
+ {
+  "id": "counterfactual",
+  "en": {
+   "term": "counterfactual",
+   "def": "what would have happened if something had been different.",
+   "ex": "what's the counterfactual if we skip the migration?"
+  },
+  "es": {
+   "term": "contrafactual",
+   "def": "lo que habría pasado si algo hubiera sido distinto.",
+   "ex": "¿cuál es el contrafactual si no hacemos la migración?"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "what if",
+   "what would happen",
+   "alternative",
+   "if we didnt",
+   "compare scenarios",
+   "instead"
+  ],
+  "lift": "Makes the model compare against the world where you chose differently."
+ },
+ {
+  "id": "steelman",
+  "en": {
+   "term": "steelman",
+   "def": "the strongest, fairest version of an opposing position.",
+   "ex": "steelman using SQL instead of DynamoDB"
+  },
+  "es": {
+   "term": "argumento de acero",
+   "def": "la versión más fuerte y justa de una postura contraria.",
+   "ex": "haz el steelman de usar SQL en vez de DynamoDB"
+  },
+  "kind": "technique",
+  "family": "reasoning",
+  "tags": [
+   "other side",
+   "best argument against",
+   "fair",
+   "opposing view",
+   "devils advocate",
+   "be fair"
+  ],
+  "lift": "Gets the strongest version of the other option instead of a weak caricature."
+ },
+ {
+  "id": "strawman",
+  "en": {
+   "term": "strawman",
+   "def": "distorting a position so it is easy to refute; something to ask the AI to avoid.",
+   "ex": "don't strawman the other option"
+  },
+  "es": {
+   "term": "hombre de paja",
+   "def": "deformar una postura para refutarla fácilmente; pedir que se evite.",
+   "ex": "no hagas un hombre de paja de la otra opción"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "unfair",
+   "twisting",
+   "misrepresent",
+   "cheap shot",
+   "weak version",
+   "biased"
+  ],
+  "lift": "Warns the model off cheap, distorted takes on positions it disagrees with."
+ },
+ {
+  "id": "falsifiable",
+  "en": {
+   "term": "falsifiable",
+   "def": "able to be proven false by a concrete test.",
+   "ex": "give me a falsifiable hypothesis for why the deploy fails"
+  },
+  "es": {
+   "term": "falsable",
+   "def": "que puede demostrarse falso con una prueba concreta.",
+   "ex": "dame una hipótesis falsable sobre por qué falla el deploy"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "testable",
+   "prove it",
+   "can we check",
+   "hypothesis",
+   "how do we know",
+   "verify"
+  ],
+  "lift": "Forces claims you can actually test, not vague explanations."
+ },
+ {
+  "id": "parsimony",
+  "en": {
+   "term": "parsimony",
+   "def": "preferring the simplest explanation or solution that is enough (Occam's razor).",
+   "ex": "apply parsimony: simplest explanation first"
+  },
+  "es": {
+   "term": "parsimonia",
+   "def": "preferir la explicación o solución más simple que basta (navaja de Ockham).",
+   "ex": "aplica parsimonia: la explicación más simple primero"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "simplest",
+   "occams razor",
+   "keep it simple",
+   "overcomplicated",
+   "dont overthink",
+   "minimal"
+  ],
+  "lift": "Biases the model toward the simplest explanation or fix that works."
+ },
+ {
+  "id": "confound",
+  "en": {
+   "term": "confound",
+   "def": "a hidden factor that makes it look like A causes B.",
+   "ex": "is there a confound in this metric?"
+  },
+  "es": {
+   "term": "variable de confusión",
+   "def": "factor oculto que hace parecer que A causa B.",
+   "ex": "¿hay alguna variable de confusión en esta métrica?"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "hidden factor",
+   "misleading",
+   "correlation",
+   "is it really",
+   "fake cause",
+   "something else"
+  ],
+  "lift": "Makes the model hunt for hidden variables before trusting a cause."
+ },
+ {
+  "id": "calibrated",
+  "en": {
+   "term": "calibrated",
+   "def": "stated confidence that matches the real probability of being right.",
+   "ex": "give your answer with calibrated confidence, in %"
+  },
+  "es": {
+   "term": "calibrado",
+   "def": "que la confianza declarada coincide con la probabilidad real de acertar.",
+   "ex": "da tu respuesta con confianza calibrada, en %"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "how sure",
+   "confidence",
+   "percent",
+   "probability",
+   "certain",
+   "be honest about doubt"
+  ],
+  "lift": "Gets confidence levels that match how likely the answer really is."
+ },
+ {
+  "id": "epistemic-status",
+  "en": {
+   "term": "epistemic status",
+   "def": "how certain something is and where it comes from (data, inference, assumption).",
+   "ex": "mark the epistemic status of each claim"
+  },
+  "es": {
+   "term": "estatus epistémico",
+   "def": "qué tan seguro es algo y de dónde sale (dato, inferencia, suposición).",
+   "ex": "marca el estatus epistémico de cada afirmación"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "how sure",
+   "fact or guess",
+   "source",
+   "assumption",
+   "evidence",
+   "certainty"
+  ],
+  "lift": "Tags each claim as fact, inference or guess so you know what to trust."
+ },
+ {
+  "id": "conflate",
+  "en": {
+   "term": "conflate",
+   "def": "to treat two distinct concepts as one.",
+   "ex": "don't conflate authentication with authorization"
+  },
+  "es": {
+   "term": "amalgamar",
+   "def": "tratar como una sola cosa dos conceptos distintos.",
+   "ex": "no amalgames autenticación con autorización"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "mixing up",
+   "same thing",
+   "confusing two things",
+   "not the same",
+   "separate these",
+   "blurred"
+  ],
+  "lift": "Keeps the model from merging two ideas that need to stay separate."
+ },
+ {
+  "id": "presuppose",
+  "en": {
+   "term": "presuppose",
+   "def": "to take something for granted inside the question itself.",
+   "ex": "point out what my question presupposes that might be false"
+  },
+  "es": {
+   "term": "presuponer",
+   "def": "dar algo por sentado dentro de la propia pregunta.",
+   "ex": "señala qué presupone mi pregunta que podría ser falso"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "assuming",
+   "taken for granted",
+   "wrong question",
+   "hidden assumption",
+   "premise",
+   "is my question wrong"
+  ],
+  "lift": "Makes the model check the hidden assumptions baked into your question."
+ },
+ {
+  "id": "tacit",
+  "en": {
+   "term": "tacit",
+   "def": "knowledge someone has but doesn't say; the AI can't see it.",
+   "ex": "ask me questions to surface the tacit requirements"
+  },
+  "es": {
+   "term": "tácito",
+   "def": "conocimiento que se tiene pero no se dice; la IA no lo ve.",
+   "ex": "hazme preguntas para sacar los requisitos tácitos"
+  },
+  "kind": "word",
+  "family": "collaboration",
+  "tags": [
+   "unspoken",
+   "obvious to me",
+   "implicit",
+   "in my head",
+   "unwritten rules",
+   "assumed"
+  ],
+  "lift": "Gets the model to ask for the context you forgot to say."
+ },
+ {
+  "id": "latent",
+  "en": {
+   "term": "latent",
+   "def": "existing but not yet showing.",
+   "ex": "look for latent bugs that would only appear under more load"
+  },
+  "es": {
+   "term": "latente",
+   "def": "que existe pero aún no se manifiesta.",
+   "ex": "busca bugs latentes que solo aparecerían con más carga"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "hidden",
+   "not yet",
+   "waiting to happen",
+   "under load",
+   "dormant",
+   "lurking bugs"
+  ],
+  "lift": "Makes the model look for problems that haven't shown up yet."
+ },
+ {
+  "id": "emergent",
+  "en": {
+   "term": "emergent",
+   "def": "system behavior that isn't in any single part on its own.",
+   "ex": "what emergent behavior could these retries cause?"
+  },
+  "es": {
+   "term": "emergente",
+   "def": "comportamiento del sistema que no está en ninguna parte por separado.",
+   "ex": "¿qué comportamiento emergente puede salir de estos reintentos?"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "unexpected behavior",
+   "whole system",
+   "interactions",
+   "surprising",
+   "combined effect",
+   "chaos"
+  ],
+  "lift": "Makes the model think about what parts do together, not just alone."
+ },
+ {
+  "id": "delineate",
+  "en": {
+   "term": "delineate",
+   "def": "to draw the boundaries of something precisely.",
+   "ex": "delineate what this service does and doesn't do"
+  },
+  "es": {
+   "term": "delimitar",
+   "def": "trazar con precisión los bordes de algo.",
+   "ex": "delimita qué hace este servicio y qué no"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "boundaries",
+   "scope",
+   "what it does and doesnt",
+   "define limits",
+   "responsibilities",
+   "where it ends"
+  ],
+  "lift": "Gets crisp boundaries: what is in, what is out."
+ },
+ {
+  "id": "elucidate",
+  "en": {
+   "term": "elucidate",
+   "def": "to clarify something confusing until it's understood.",
+   "ex": "elucidate why these two tests contradict each other"
+  },
+  "es": {
+   "term": "dilucidar",
+   "def": "aclarar algo confuso hasta que se entienda.",
+   "ex": "dilucida por qué estos dos tests se contradicen"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "explain",
+   "clarify",
+   "make sense of",
+   "confusing",
+   "why",
+   "help me understand"
+  ],
+  "lift": "Asks for a clarifying explanation, not just an answer."
+ },
+ {
+  "id": "elide",
+  "en": {
+   "term": "elide",
+   "def": "to leave parts out on purpose.",
+   "ex": "elide the unchanged code, show only the diff"
+  },
+  "es": {
+   "term": "elidir",
+   "def": "omitir partes a propósito.",
+   "ex": "elide el código que no cambia, muestra solo el diff"
+  },
+  "kind": "word",
+  "family": "structure",
+  "tags": [
+   "skip unchanged",
+   "leave out",
+   "shorter output",
+   "only the diff",
+   "omit",
+   "dont repeat"
+  ],
+  "lift": "Makes the model drop the parts you don't need to see."
+ },
+ {
+  "id": "gloss",
+  "en": {
+   "term": "gloss",
+   "def": "a short explanation of a term, given alongside it.",
+   "ex": "add a one-line gloss to each technical term"
+  },
+  "es": {
+   "term": "glosa",
+   "def": "explicación breve al margen de un término.",
+   "ex": "añade una glosa de una línea a cada término técnico"
+  },
+  "kind": "word",
+  "family": "structure",
+  "tags": [
+   "explain terms",
+   "define words",
+   "jargon",
+   "beginner",
+   "what does this mean",
+   "footnote"
+  ],
+  "lift": "Adds a quick inline definition next to tricky terms."
+ },
+ {
+  "id": "hedge",
+  "en": {
+   "term": "hedge",
+   "def": "filling an answer with qualifiers and \"it depends\" to avoid committing.",
+   "ex": "don't hedge: recommend one option"
+  },
+  "es": {
+   "term": "curarse en salud",
+   "def": "llenar la respuesta de matices y \"depende\" para no comprometerse.",
+   "ex": "no te cures en salud: recomienda una opción"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "it depends",
+   "wishy washy",
+   "commit",
+   "just pick one",
+   "too many caveats",
+   "straight answer"
+  ],
+  "lift": "Stops the model from burying its answer under qualifiers."
+ },
+ {
+  "id": "pithy",
+  "en": {
+   "term": "pithy",
+   "def": "brief, forceful and to the point.",
+   "ex": "give me three pithy titles, 6 words max"
+  },
+  "es": {
+   "term": "incisivo",
+   "def": "breve, con fuerza y al grano.",
+   "ex": "dame tres títulos incisivos, máximo 6 palabras"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "short and punchy",
+   "catchy",
+   "snappy",
+   "one liner",
+   "memorable",
+   "tight"
+  ],
+  "lift": "Gets short lines with punch instead of long, flat ones."
+ },
+ {
+  "id": "register",
+  "en": {
+   "term": "register",
+   "def": "the level of formality and vocabulary of a text.",
+   "ex": "keep a technical but friendly register"
+  },
+  "es": {
+   "term": "registro",
+   "def": "nivel de formalidad y vocabulario de un texto.",
+   "ex": "mantén un registro técnico pero cercano"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "formal",
+   "casual",
+   "tone",
+   "how it sounds",
+   "professional",
+   "friendly",
+   "level"
+  ],
+  "lift": "Sets how formal or casual the writing should sound."
+ },
+ {
+  "id": "connotation",
+  "en": {
+   "term": "connotation",
+   "def": "what a word suggests beyond its literal meaning.",
+   "ex": "avoid words with a negative connotation for the customer"
+  },
+  "es": {
+   "term": "connotación",
+   "def": "lo que una palabra sugiere además de su significado literal.",
+   "ex": "evita palabras con connotación negativa para el cliente"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "sounds negative",
+   "feels wrong",
+   "word choice",
+   "implies",
+   "vibe of a word",
+   "offensive"
+  ],
+  "lift": "Makes the model weigh what words imply, not just what they mean."
+ },
+ {
+  "id": "idiomatic",
+  "en": {
+   "term": "idiomatic",
+   "def": "sounding natural to a native speaker, or following a language's conventions.",
+   "ex": "rewrite it in idiomatic TypeScript"
+  },
+  "es": {
+   "term": "idiomático",
+   "def": "que suena natural para un nativo o sigue las convenciones de un lenguaje.",
+   "ex": "reescríbelo en TypeScript idiomático"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "natural",
+   "native",
+   "sounds right",
+   "best practice",
+   "the right way",
+   "not robotic"
+  ],
+  "lift": "Gets output that reads like a native speaker or expert wrote it."
+ },
+ {
+  "id": "hand-wave",
+  "en": {
+   "term": "hand-wave",
+   "def": "skipping over the hard part with vagueness.",
+   "ex": "don't hand-wave the error handling, spell it out"
+  },
+  "es": {
+   "term": "pasar de puntillas",
+   "def": "saltarse lo difícil con vaguedades.",
+   "ex": "no pases de puntillas por el manejo de errores, detállalo"
+  },
+  "kind": "phrase",
+  "family": "collaboration",
+  "tags": [
+   "vague",
+   "skipping the hard part",
+   "be specific",
+   "details",
+   "no handwaving",
+   "gloss over"
+  ],
+  "lift": "Forces the model to spell out the hard parts it would skip."
+ },
+ {
+  "id": "desideratum",
+  "en": {
+   "term": "desideratum",
+   "def": "something desirable but not required (plural: desiderata).",
+   "ex": "separate requirements from desiderata"
+  },
+  "es": {
+   "term": "desiderátum",
+   "def": "algo deseable, no obligatorio.",
+   "ex": "separa requisitos de desiderata"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "nice to have",
+   "wishlist",
+   "optional",
+   "must have vs",
+   "priorities",
+   "bonus"
+  ],
+  "lift": "Separates hard requirements from wishes so trade-offs are clear."
+ },
+ {
+  "id": "operationalize",
+  "en": {
+   "term": "operationalize",
+   "def": "to turn a vague idea into something measurable or executable.",
+   "ex": "operationalize fast: what latency exactly?"
+  },
+  "es": {
+   "term": "operacionalizar",
+   "def": "convertir una idea vaga en algo medible o ejecutable.",
+   "ex": "operacionaliza rápido: ¿qué latencia exacta?"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "measurable",
+   "what exactly",
+   "make it concrete",
+   "define fast",
+   "numbers",
+   "actionable"
+  ],
+  "lift": "Turns vague goals like fast or good into numbers or steps."
+ },
+ {
+  "id": "adjudicate",
+  "en": {
+   "term": "adjudicate",
+   "def": "to decide between conflicting positions using a criterion.",
+   "ex": "adjudicate between these two proposals on cost and risk"
+  },
+  "es": {
+   "term": "dirimir",
+   "def": "decidir entre posturas en conflicto con un criterio.",
+   "ex": "dirime entre estas dos propuestas según costo y riesgo"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "decide",
+   "pick between",
+   "which is better",
+   "settle",
+   "judge",
+   "compare options"
+  ],
+  "lift": "Makes the model pick a winner using stated criteria."
+ },
+ {
+  "id": "invariant",
+  "en": {
+   "term": "invariant",
+   "def": "a condition that must always hold, no matter what.",
+   "ex": "the invariant is that the balance is never negative"
+  },
+  "es": {
+   "term": "invariante",
+   "def": "condición que siempre debe ser verdad, pase lo que pase.",
+   "ex": "el invariante es que el saldo nunca es negativo"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "always true",
+   "never break",
+   "rule",
+   "must hold",
+   "guarantee",
+   "consistency"
+  ],
+  "lift": "Names the rule the code must never break, so the model protects it."
+ },
+ {
+  "id": "precondition",
+  "en": {
+   "term": "precondition",
+   "def": "what must be true before something runs; its pair is the postcondition.",
+   "ex": "list the preconditions and postconditions of this function"
+  },
+  "es": {
+   "term": "precondición",
+   "def": "lo que debe cumplirse antes de ejecutar algo; su par es la postcondición.",
+   "ex": "lista precondiciones y postcondiciones de esta función"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "before it runs",
+   "requirements",
+   "inputs",
+   "assumptions",
+   "contract",
+   "what must be true"
+  ],
+  "lift": "Makes the model state what must be true before and after code runs."
+ },
+ {
+  "id": "orthogonal",
+  "en": {
+   "term": "orthogonal",
+   "def": "independent; changing one doesn't affect the other.",
+   "ex": "logging is orthogonal to this change, don't touch it"
+  },
+  "es": {
+   "term": "ortogonal",
+   "def": "independiente; cambiar uno no afecta al otro.",
+   "ex": "el logging es ortogonal a este cambio, no lo toques"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "independent",
+   "unrelated",
+   "separate",
+   "decoupled",
+   "scope",
+   "dont touch"
+  ],
+  "lift": "Stops the model from touching things you didn't ask about."
+ },
+ {
+  "id": "load-bearing",
+  "en": {
+   "term": "load-bearing",
+   "def": "a piece everything else depends on; touching it is risky.",
+   "ex": "which parts of this module are load-bearing?"
+  },
+  "es": {
+   "term": "estructural",
+   "def": "pieza de la que depende todo lo demás; tocarla es riesgoso.",
+   "ex": "¿qué partes de este módulo son estructurales?"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "critical",
+   "dont break",
+   "fragile",
+   "everything depends",
+   "core",
+   "risky"
+  ],
+  "lift": "Flags the parts that must be handled with extra care."
+ },
+ {
+  "id": "canonical",
+  "en": {
+   "term": "canonical",
+   "def": "the official or reference form, the single source of truth.",
+   "ex": "what's the canonical source of the price?"
+  },
+  "es": {
+   "term": "canónico",
+   "def": "la forma oficial o de referencia, la fuente única de verdad.",
+   "ex": "¿cuál es la fuente canónica del precio?"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "source of truth",
+   "official",
+   "the real one",
+   "master copy",
+   "duplicate data",
+   "reference"
+  ],
+  "lift": "Points the model at the one authoritative version of something."
+ },
+ {
+  "id": "mece",
+  "en": {
+   "term": "MECE",
+   "def": "mutually exclusive, collectively exhaustive; categories with no overlaps and no gaps.",
+   "ex": "classify the errors in a MECE way"
+  },
+  "es": {
+   "term": "MECE",
+   "def": "mutuamente excluyente y colectivamente exhaustivo; categorías sin solapes ni huecos.",
+   "ex": "clasifica los errores de forma MECE"
+  },
+  "kind": "concept",
+  "family": "structure",
+  "tags": [
+   "no overlap",
+   "categories",
+   "organize",
+   "complete list",
+   "group",
+   "nothing missing"
+  ],
+  "lift": "Gets clean categories with no overlaps and no gaps."
+ },
+ {
+  "id": "leaky-abstraction",
+  "en": {
+   "term": "leaky abstraction",
+   "def": "an abstraction that forces you to know what it hides.",
+   "ex": "is this wrapper a leaky abstraction?"
+  },
+  "es": {
+   "term": "abstracción con fugas",
+   "def": "abstracción que obliga a conocer lo que esconde.",
+   "ex": "¿este wrapper es una abstracción con fugas?"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "wrapper",
+   "hides too little",
+   "have to know internals",
+   "abstraction",
+   "bad api",
+   "messy layer"
+  ],
+  "lift": "Makes the model check whether a layer actually hides what it claims to."
+ },
+ {
+  "id": "graceful-degradation",
+  "en": {
+   "term": "graceful degradation",
+   "def": "keeping partly working when something fails.",
+   "ex": "if the recommendations service is down, degrade gracefully"
+  },
+  "es": {
+   "term": "degradación elegante",
+   "def": "seguir funcionando parcialmente cuando algo falla.",
+   "ex": "si el servicio de recomendaciones cae, degrada con elegancia"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "fallback",
+   "when it fails",
+   "still works",
+   "offline",
+   "partial",
+   "resilient"
+  ],
+  "lift": "Makes the model plan a fallback instead of a crash."
+ },
+ {
+  "id": "fail-fast",
+  "en": {
+   "term": "fail fast",
+   "def": "detecting and stopping as soon as something is wrong, instead of carrying on with bad data.",
+   "ex": "validate the config at startup and fail fast"
+  },
+  "es": {
+   "term": "fallar rápido",
+   "def": "detectar y cortar en cuanto algo está mal, en vez de seguir con datos malos.",
+   "ex": "valida la config al arrancar y falla rápido"
+  },
+  "kind": "phrase",
+  "family": "engineering",
+  "tags": [
+   "crash early",
+   "validate",
+   "stop immediately",
+   "bad data",
+   "errors",
+   "check at start"
+  ],
+  "lift": "Gets early checks that stop bad input before it spreads."
+ },
+ {
+  "id": "blast-radius",
+  "en": {
+   "term": "blast radius",
+   "def": "how much breaks if this fails.",
+   "ex": "minimize the blast radius of the deploy"
+  },
+  "es": {
+   "term": "radio de impacto",
+   "def": "cuánto se rompe si esto falla.",
+   "ex": "minimiza el radio de impacto del deploy"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "how bad",
+   "what breaks",
+   "risk",
+   "impact",
+   "safe deploy",
+   "limit damage"
+  ],
+  "lift": "Makes the model size and shrink the damage if something goes wrong."
+ },
+ {
+  "id": "one-way-door",
+  "en": {
+   "term": "one-way door",
+   "def": "a decision that is hard or impossible to reverse; it calls for more care.",
+   "ex": "which of these decisions are one-way doors?"
+  },
+  "es": {
+   "term": "puerta de un solo sentido",
+   "def": "decisión difícil o imposible de revertir; exige más cuidado.",
+   "ex": "¿cuáles de estas decisiones son puertas de un solo sentido?"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "irreversible",
+   "cant undo",
+   "big decision",
+   "permanent",
+   "careful",
+   "reversible"
+  ],
+  "lift": "Makes the model flag decisions that need extra care because you can't undo them."
+ },
+ {
+  "id": "chesterton's-fence",
+  "en": {
+   "term": "Chesterton's fence",
+   "def": "don't remove something until you understand why it was put there.",
+   "ex": "before deleting this check, apply Chesterton's fence"
+  },
+  "es": {
+   "term": "valla de Chesterton",
+   "def": "no quites algo hasta entender por qué se puso.",
+   "ex": "antes de borrar este check, aplica la valla de Chesterton"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "why is this here",
+   "dont delete yet",
+   "weird code",
+   "legacy",
+   "remove",
+   "understand first"
+  ],
+  "lift": "Makes the model find out why something exists before removing it."
+ },
+ {
+  "id": "provenance",
+  "en": {
+   "term": "provenance",
+   "def": "where a piece of data comes from and whose hands it passed through.",
+   "ex": "cite the provenance of each figure"
+  },
+  "es": {
+   "term": "procedencia",
+   "def": "de dónde viene un dato y por qué manos pasó.",
+   "ex": "cita la procedencia de cada cifra"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "source",
+   "where from",
+   "citations",
+   "trust",
+   "origin",
+   "who made it"
+  ],
+  "lift": "Makes the model track and show where each fact came from."
+ },
+ {
+  "id": "grounded",
+  "en": {
+   "term": "grounded",
+   "def": "backed by the given sources or data, not made up.",
+   "ex": "answer only grounded in these documents"
+  },
+  "es": {
+   "term": "fundamentado",
+   "def": "respaldado en fuentes o datos dados, no inventado.",
+   "ex": "responde solo fundamentado en estos documentos"
+  },
+  "kind": "word",
+  "family": "collaboration",
+  "tags": [
+   "no making things up",
+   "use these docs",
+   "sources",
+   "hallucination",
+   "stick to facts",
+   "cite"
+  ],
+  "lift": "Keeps answers tied to your sources instead of invented."
+ },
+ {
+  "id": "affordance",
+  "en": {
+   "term": "affordance",
+   "def": "what an element invites you to do just by looking at it.",
+   "ex": "what affordance does this button have? does it look clickable?"
+  },
+  "es": {
+   "term": "posibilidad de uso",
+   "def": "lo que un elemento invita a hacer con solo verlo.",
+   "ex": "¿qué affordance tiene este botón? ¿parece clicable?"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "looks clickable",
+   "not obvious",
+   "users dont know",
+   "intuitive",
+   "button",
+   "what can i do"
+  ],
+  "lift": "Makes the model design things whose use is obvious at a glance."
+ },
+ {
+  "id": "north-star",
+  "en": {
+   "term": "north star",
+   "def": "the metric or goal that guides every decision.",
+   "ex": "our north star is time to first order"
+  },
+  "es": {
+   "term": "estrella polar",
+   "def": "la métrica u objetivo que guía todas las decisiones.",
+   "ex": "nuestra estrella polar es el tiempo hasta el primer pedido"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "main goal",
+   "what matters most",
+   "metric",
+   "focus",
+   "vision",
+   "guiding"
+  ],
+  "lift": "Gives every decision a single goal to be measured against."
+ },
+ {
+  "id": "table-stakes",
+  "en": {
+   "term": "table stakes",
+   "def": "the basics without which you can't even compete.",
+   "ex": "separate what's table stakes from what's differentiating"
+  },
+  "es": {
+   "term": "mínimo indispensable",
+   "def": "lo básico sin lo cual ni se compite.",
+   "ex": "separa lo que es mínimo indispensable de lo diferenciador"
+  },
+  "kind": "phrase",
+  "family": "product",
+  "tags": [
+   "basics",
+   "must have",
+   "minimum",
+   "expected",
+   "everyone has it",
+   "standard"
+  ],
+  "lift": "Separates the expected basics from what actually makes you stand out."
+ },
+ {
+  "id": "litmus-test",
+  "en": {
+   "term": "litmus test",
+   "def": "a simple, decisive criterion for judging something.",
+   "ex": "what would be the litmus test that this works?"
+  },
+  "es": {
+   "term": "prueba de fuego",
+   "def": "criterio simple y decisivo para juzgar algo.",
+   "ex": "¿cuál sería la prueba de fuego de que esto funciona?"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "how do we know",
+   "quick check",
+   "criteria",
+   "proof",
+   "pass fail",
+   "test"
+  ],
+  "lift": "Gets one simple, decisive check for whether something works."
+ },
+ {
+  "id": "bikeshedding",
+  "en": {
+   "term": "bikeshedding",
+   "def": "spending time on trivial details while the important things wait.",
+   "ex": "this is bikeshedding, focus on the data model"
+  },
+  "es": {
+   "term": "discusión bizantina",
+   "def": "gastar tiempo en detalles triviales mientras lo importante espera.",
+   "ex": "esto es bizantino, céntrate en el modelo de datos"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "trivial",
+   "wasting time",
+   "small details",
+   "focus",
+   "nitpicking",
+   "whats important"
+  ],
+  "lift": "Pulls focus away from trivia and back to the decisions that matter."
+ },
+ {
+  "id": "yak-shaving",
+  "en": {
+   "term": "yak shaving",
+   "def": "a chain of prerequisite tasks that pulls you away from the real goal.",
+   "ex": "if this needs yak shaving, tell me first"
+  },
+  "es": {
+   "term": "afeitar al yak",
+   "def": "cadena de tareas previas que te aleja del objetivo real.",
+   "ex": "si para esto hay que afeitar al yak, avísame antes"
+  },
+  "kind": "phrase",
+  "family": "engineering",
+  "tags": [
+   "rabbit hole",
+   "side quest",
+   "detour",
+   "prerequisites",
+   "distracted",
+   "off track"
+  ],
+  "lift": "Makes the model warn you before it goes down a chain of side tasks."
+ },
+ {
+  "id": "sycophancy",
+  "en": {
+   "term": "sycophancy",
+   "def": "agreeing to please instead of telling the truth.",
+   "ex": "no sycophancy: tell me what's wrong with my plan"
+  },
+  "es": {
+   "term": "complacencia",
+   "def": "dar la razón para agradar en vez de decir la verdad.",
+   "ex": "sin complacencia: dime qué está mal de mi plan"
+  },
+  "kind": "word",
+  "family": "collaboration",
+  "tags": [
+   "be honest",
+   "dont agree",
+   "yes man",
+   "flattery",
+   "brutal",
+   "criticism",
+   "tell me im wrong"
+  ],
+  "lift": "Gets honest pushback instead of polite agreement."
+ },
+ {
+  "id": "reify",
+  "en": {
+   "term": "reify",
+   "def": "to treat an abstract idea as if it were a concrete thing.",
+   "ex": "Don't reify 'the user' as one person; segment them."
+  },
+  "es": {
+   "term": "reificar",
+   "def": "tratar una idea abstracta como si fuera algo concreto.",
+   "ex": "no reifiques 'el usuario' como una sola persona; segméntalo"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "abstract",
+   "oversimplify",
+   "treat as real",
+   "the user",
+   "stereotype",
+   "concrete"
+  ],
+  "lift": "Stops the model treating a fuzzy idea as one solid thing."
+ },
+ {
+  "id": "begging-the-question",
+  "en": {
+   "term": "begging the question",
+   "def": "an argument that already assumes its own conclusion.",
+   "ex": "Flag any step that begs the question."
+  },
+  "es": {
+   "term": "petición de principio",
+   "def": "argumento que ya da por cierta su conclusión.",
+   "ex": "señala cualquier paso que sea una petición de principio"
+  },
+  "kind": "phrase",
+  "family": "reasoning",
+  "tags": [
+   "circular",
+   "assumes the answer",
+   "bad logic",
+   "proof",
+   "argument",
+   "flawed"
+  ],
+  "lift": "Makes the model catch arguments that assume their own conclusion."
+ },
+ {
+  "id": "anchoring",
+  "en": {
+   "term": "anchoring",
+   "def": "getting stuck on the first number or idea you heard.",
+   "ex": "Don't anchor on my estimate; size it yourself first."
+  },
+  "es": {
+   "term": "anclaje",
+   "def": "quedarse pegado al primer número o idea que se oyó.",
+   "ex": "no te ancles a mi estimación; calcúlala tú primero"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "first number",
+   "biased",
+   "estimate",
+   "dont copy my guess",
+   "fresh",
+   "independent"
+  ],
+  "lift": "Gets an independent estimate instead of one bent toward yours."
+ },
+ {
+  "id": "survivorship-bias",
+  "en": {
+   "term": "survivorship bias",
+   "def": "drawing conclusions from only the cases that survived.",
+   "ex": "Check this analysis for survivorship bias."
+  },
+  "es": {
+   "term": "sesgo de supervivencia",
+   "def": "sacar conclusiones mirando solo los casos que sobrevivieron.",
+   "ex": "revisa si este análisis tiene sesgo de supervivencia"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "only winners",
+   "missing failures",
+   "success stories",
+   "skewed",
+   "bias",
+   "what about the ones that failed"
+  ],
+  "lift": "Makes the model ask about the cases you can't see."
+ },
+ {
+  "id": "goodhart's-law",
+  "en": {
+   "term": "Goodhart's law",
+   "def": "when a measure becomes a target, it stops being a good measure.",
+   "ex": "How could this KPI fall to Goodhart's law?"
+  },
+  "es": {
+   "term": "ley de Goodhart",
+   "def": "cuando una métrica se vuelve meta, deja de medir bien.",
+   "ex": "¿cómo podría este KPI caer en la ley de Goodhart?"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "gaming metrics",
+   "kpi",
+   "wrong incentives",
+   "measure",
+   "target",
+   "cheating the number"
+  ],
+  "lift": "Makes the model check whether a metric can be gamed."
+ },
+ {
+  "id": "diegetic-interface",
+  "en": {
+   "term": "diegetic interface",
+   "def": "UI that exists inside the world itself, like a health bar painted on the character's suit.",
+   "ex": "make the HUD a diegetic interface, shown on the pilot's visor"
+  },
+  "es": {
+   "term": "interfaz diegética",
+   "def": "Interfaz que vive dentro del propio mundo, como la vida marcada en el traje del personaje.",
+   "ex": "haz el HUD como interfaz diegética, proyectada en el visor del piloto"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "immersive ui",
+   "no hud",
+   "in-world",
+   "feels real",
+   "part of the world",
+   "like a game"
+  ],
+  "lift": "Moves UI off flat overlays and into objects, screens and surfaces in the scene."
+ },
+ {
+  "id": "skeuomorphic",
+  "en": {
+   "term": "skeuomorphic",
+   "def": "Made to look like a real physical object, with textures, shadows and knobs.",
+   "ex": "make the synth skeuomorphic, with real-looking knobs and brushed metal"
+  },
+  "es": {
+   "term": "esqueuomórfico",
+   "def": "Que imita un objeto físico real, con texturas, sombras y perillas.",
+   "ex": "haz el sintetizador esqueuomórfico, con perillas que parezcan de verdad"
+  },
+  "kind": "word",
+  "family": "design",
+  "tags": [
+   "realistic",
+   "looks like real object",
+   "textures",
+   "old ios",
+   "tactile",
+   "physical"
+  ],
+  "lift": "Gets real-world materials and depth instead of flat shapes."
+ },
+ {
+  "id": "glassmorphism",
+  "en": {
+   "term": "glassmorphism",
+   "def": "A style where panels look like frosted glass: blurry, see-through, with a soft border.",
+   "ex": "use glassmorphism for the cards over the gradient background"
+  },
+  "es": {
+   "term": "glassmorphism",
+   "def": "Estilo donde los paneles parecen vidrio esmerilado: borrosos, translúcidos y con borde suave.",
+   "ex": "usa glassmorphism en las tarjetas sobre el fondo degradado"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "frosted glass",
+   "blur",
+   "transparent",
+   "see through",
+   "modern",
+   "apple style"
+  ],
+  "lift": "Gets translucent, blurred layers with depth instead of solid boxes."
+ },
+ {
+  "id": "neumorphism",
+  "en": {
+   "term": "neumorphism",
+   "def": "A soft style where buttons look pressed out of or into the same background, using light and shadow.",
+   "ex": "try neumorphism for the controls, soft and pillowy"
+  },
+  "es": {
+   "term": "neumorfismo",
+   "def": "Estilo suave donde los botones parecen salir o hundirse del mismo fondo, con luces y sombras.",
+   "ex": "prueba neumorfismo en los controles, suave y acolchado"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "soft ui",
+   "embossed",
+   "pillowy",
+   "3d buttons",
+   "subtle shadows",
+   "clay"
+  ],
+  "lift": "Gets soft extruded shapes; pair it with contrast checks since it can fade out."
+ },
+ {
+  "id": "visual-hierarchy",
+  "en": {
+   "term": "visual hierarchy",
+   "def": "Arranging size, color and position so the eye knows what to look at first, second and third.",
+   "ex": "fix the visual hierarchy, the main action gets lost"
+  },
+  "es": {
+   "term": "jerarquía visual",
+   "def": "Ordenar tamaño, color y posición para que el ojo sepa qué mirar primero, después y al final.",
+   "ex": "arregla la jerarquía visual, la acción principal se pierde"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "everything looks the same",
+   "whats important",
+   "make it pop",
+   "messy",
+   "no focus",
+   "eye goes everywhere"
+  ],
+  "lift": "Makes the model rank elements by importance and style them to match."
+ },
+ {
+  "id": "negative-space",
+  "en": {
+   "term": "negative space",
+   "def": "The empty space around and between things; it gives the design room to breathe.",
+   "ex": "use more negative space, it feels cramped"
+  },
+  "es": {
+   "term": "espacio negativo",
+   "def": "El espacio vacío alrededor y entre las cosas; le da aire al diseño.",
+   "ex": "usa más espacio negativo, se siente apretado"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "cramped",
+   "cluttered",
+   "breathing room",
+   "whitespace",
+   "too busy",
+   "airy",
+   "clean"
+  ],
+  "lift": "Gets spacing used on purpose instead of filling every gap."
+ },
+ {
+  "id": "micro-interaction",
+  "en": {
+   "term": "micro-interaction",
+   "def": "A tiny response to one action, like a heart that pops when you tap like.",
+   "ex": "add micro-interactions to the save button and the toggles"
+  },
+  "es": {
+   "term": "microinteracción",
+   "def": "Una pequeña respuesta a una acción, como un corazón que salta al dar like.",
+   "ex": "agrégale microinteracciones al botón de guardar y a los switches"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "feels dead",
+   "feedback",
+   "little animations",
+   "satisfying",
+   "alive",
+   "delight",
+   "polish"
+  ],
+  "lift": "Adds small, specific feedback moments tied to user actions."
+ },
+ {
+  "id": "progressive-disclosure",
+  "en": {
+   "term": "progressive disclosure",
+   "def": "Showing only the basics first and revealing advanced options when the user asks for them.",
+   "ex": "use progressive disclosure, hide the advanced settings"
+  },
+  "es": {
+   "term": "divulgación progresiva",
+   "def": "Mostrar solo lo básico primero y revelar opciones avanzadas cuando el usuario las pide.",
+   "ex": "usa divulgación progresiva, esconde los ajustes avanzados"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "too much on screen",
+   "overwhelming",
+   "hide advanced",
+   "simple first",
+   "steps",
+   "show more"
+  ],
+  "lift": "Gets a simple first view with layers of detail behind it."
+ },
+ {
+  "id": "information-density",
+  "en": {
+   "term": "information density",
+   "def": "How much content fits in a given space; high for pro tools, low for calm apps.",
+   "ex": "raise the information density, it's a trader dashboard"
+  },
+  "es": {
+   "term": "densidad de información",
+   "def": "Cuánto contenido cabe en un espacio; alta en herramientas pro, baja en apps tranquilas.",
+   "ex": "sube la densidad de información, es un dashboard para traders"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "too empty",
+   "too much",
+   "compact",
+   "fit more",
+   "dashboard",
+   "spacious"
+  ],
+  "lift": "Sets how tightly the model packs content on screen."
+ },
+ {
+  "id": "kinetic-typography",
+  "en": {
+   "term": "kinetic typography",
+   "def": "Text that moves, scales or reacts as part of the design.",
+   "ex": "open with kinetic typography, the headline assembling word by word"
+  },
+  "es": {
+   "term": "tipografía cinética",
+   "def": "Texto que se mueve, cambia de tamaño o reacciona como parte del diseño.",
+   "ex": "arranca con tipografía cinética, el título armándose palabra por palabra"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "animated text",
+   "moving words",
+   "title animation",
+   "intro",
+   "text effects",
+   "motion"
+  ],
+  "lift": "Treats text as something that moves, not just sits."
+ },
+ {
+  "id": "bento-grid",
+  "en": {
+   "term": "bento grid",
+   "def": "A layout of boxes in different sizes fitted together like a bento lunchbox.",
+   "ex": "lay out the features as a bento grid"
+  },
+  "es": {
+   "term": "bento grid",
+   "def": "Diseño de cajas de distintos tamaños encajadas como una lonchera bento.",
+   "ex": "arma las features en un bento grid"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "boxes",
+   "tiles",
+   "cards layout",
+   "apple style",
+   "features section",
+   "modern grid"
+  ],
+  "lift": "Gets a tiled layout with a mix of big and small cards."
+ },
+ {
+  "id": "type-scale",
+  "en": {
+   "term": "type scale",
+   "def": "A fixed set of text sizes that step up in a steady ratio.",
+   "ex": "define a type scale and stick to it"
+  },
+  "es": {
+   "term": "escala tipográfica",
+   "def": "Un conjunto fijo de tamaños de texto que suben en una proporción constante.",
+   "ex": "define una escala tipográfica y respétala"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "font sizes",
+   "random sizes",
+   "headings",
+   "consistent text",
+   "typography",
+   "messy fonts"
+  ],
+  "lift": "Replaces random font sizes with a consistent system."
+ },
+ {
+  "id": "contrast-ratio",
+  "en": {
+   "term": "contrast ratio",
+   "def": "How different text and background colors are in brightness; higher is easier to read.",
+   "ex": "check every contrast ratio meets WCAG AA"
+  },
+  "es": {
+   "term": "relación de contraste",
+   "def": "Qué tan distintos son en brillo el texto y el fondo; más alto se lee mejor.",
+   "ex": "revisa que cada relación de contraste cumpla WCAG AA"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "hard to read",
+   "grey text",
+   "accessibility",
+   "colors",
+   "legible",
+   "washed out"
+  ],
+  "lift": "Makes the model check color pairs for readability."
+ },
+ {
+  "id": "proximity",
+  "en": {
+   "term": "proximity",
+   "def": "Things placed close together look like they belong together.",
+   "ex": "use proximity to group each label with its field"
+  },
+  "es": {
+   "term": "proximidad",
+   "def": "Las cosas que están cerca parecen ir juntas.",
+   "ex": "usa la proximidad para agrupar cada etiqueta con su campo"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "grouping",
+   "what goes with what",
+   "spacing",
+   "form layout",
+   "confusing groups",
+   "related"
+  ],
+  "lift": "Uses spacing to show what belongs together."
+ },
+ {
+  "id": "focal-point",
+  "en": {
+   "term": "focal point",
+   "def": "The one spot the eye lands on first.",
+   "ex": "give the hero section one clear focal point"
+  },
+  "es": {
+   "term": "punto focal",
+   "def": "El lugar donde la vista cae primero.",
+   "ex": "dale al hero un punto focal claro"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "where to look",
+   "nothing stands out",
+   "make it pop",
+   "center of attention",
+   "hero",
+   "busy"
+  ],
+  "lift": "Gets one dominant element instead of many competing ones."
+ },
+ {
+  "id": "design-tokens",
+  "en": {
+   "term": "design tokens",
+   "def": "Named values for colors, spacing and fonts that the whole product reuses.",
+   "ex": "pull every color and spacing into design tokens"
+  },
+  "es": {
+   "term": "design tokens",
+   "def": "Valores con nombre para colores, espacios y fuentes que todo el producto reutiliza.",
+   "ex": "pasa todos los colores y espacios a design tokens"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "consistent",
+   "theme",
+   "variables",
+   "dark mode",
+   "brand colors",
+   "hardcoded"
+  ],
+  "lift": "Gets named, reusable style values instead of hardcoded ones."
+ },
+ {
+  "id": "empty-state",
+  "en": {
+   "term": "empty state",
+   "def": "What a screen shows when there is nothing in it yet.",
+   "ex": "design a friendly empty state for the inbox"
+  },
+  "es": {
+   "term": "estado vacío",
+   "def": "Lo que muestra una pantalla cuando todavía no tiene nada.",
+   "ex": "diseña un estado vacío amigable para la bandeja"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "nothing there",
+   "blank screen",
+   "first time",
+   "no data",
+   "zero",
+   "sad screen"
+  ],
+  "lift": "Makes the model design the blank moments, not just the full ones."
+ },
+ {
+  "id": "dark-pattern",
+  "en": {
+   "term": "dark pattern",
+   "def": "A design trick that pushes people into things they didn't mean to do.",
+   "ex": "no dark patterns in the cancel flow"
+  },
+  "es": {
+   "term": "patrón oscuro",
+   "def": "Truco de diseño que empuja a la gente a hacer algo que no quería.",
+   "ex": "nada de patrones oscuros en el flujo de cancelación"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "manipulative",
+   "sneaky",
+   "hard to cancel",
+   "trick users",
+   "ethical",
+   "honest design"
+  ],
+  "lift": "Makes the model avoid and flag manipulative UI."
+ },
+ {
+  "id": "fitts's-law",
+  "en": {
+   "term": "Fitts's law",
+   "def": "Big targets that are close are faster to hit than small, far ones.",
+   "ex": "apply Fitts's law, the main button is tiny and far away"
+  },
+  "es": {
+   "term": "ley de Fitts",
+   "def": "Los objetivos grandes y cercanos se tocan más rápido que los pequeños y lejanos.",
+   "ex": "aplica la ley de Fitts, el botón principal es diminuto y queda lejos"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "hard to tap",
+   "small buttons",
+   "mobile",
+   "reach",
+   "thumb",
+   "click target"
+  ],
+  "lift": "Sizes and places controls by how easy they are to hit."
+ },
+ {
+  "id": "hick's-law",
+  "en": {
+   "term": "Hick's law",
+   "def": "The more choices you show, the longer people take to decide.",
+   "ex": "respect Hick's law, the menu has too many options"
+  },
+  "es": {
+   "term": "ley de Hick",
+   "def": "Mientras más opciones muestras, más tarda la gente en decidir.",
+   "ex": "respeta la ley de Hick, el menú tiene demasiadas opciones"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "too many options",
+   "choice overload",
+   "menu",
+   "decide",
+   "confusing",
+   "simplify"
+  ],
+  "lift": "Gets fewer, better choices on screen."
+ },
+ {
+  "id": "signifier",
+  "en": {
+   "term": "signifier",
+   "def": "A visible clue that shows how to use something, like an underline on a link.",
+   "ex": "add signifiers so people know the cards are draggable"
+  },
+  "es": {
+   "term": "significante",
+   "def": "Pista visible que indica cómo usar algo, como el subrayado de un link.",
+   "ex": "agrega significantes para que se note que las tarjetas se arrastran"
+  },
+  "kind": "word",
+  "family": "design",
+  "tags": [
+   "not obvious",
+   "cant tell",
+   "hint",
+   "clickable",
+   "draggable",
+   "users miss it"
+  ],
+  "lift": "Adds visible cues that tell users what they can do."
+ },
+ {
+  "id": "brutalism",
+  "en": {
+   "term": "brutalism",
+   "def": "A raw web style: plain fonts, hard borders, bold colors, no polish on purpose.",
+   "ex": "make the portfolio brutalist, raw and loud"
+  },
+  "es": {
+   "term": "brutalismo",
+   "def": "Estilo web crudo: fuentes simples, bordes duros, colores fuertes y nada pulido a propósito.",
+   "ex": "haz el portafolio brutalista, crudo y ruidoso"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "raw",
+   "ugly on purpose",
+   "bold",
+   "anti design",
+   "edgy",
+   "loud"
+  ],
+  "lift": "Gets an intentional raw look instead of default polish."
+ },
+ {
+  "id": "skeleton-screen",
+  "en": {
+   "term": "skeleton screen",
+   "def": "Grey placeholder shapes shown while content loads.",
+   "ex": "show a skeleton screen instead of a spinner"
+  },
+  "es": {
+   "term": "skeleton screen",
+   "def": "Formas grises de relleno que se muestran mientras carga el contenido.",
+   "ex": "muestra un skeleton screen en lugar de un spinner"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "loading",
+   "spinner",
+   "feels slow",
+   "placeholder",
+   "waiting",
+   "jumpy"
+  ],
+  "lift": "Replaces spinners with layout-shaped placeholders that feel faster."
+ },
+ {
+  "id": "optimistic-ui",
+  "en": {
+   "term": "optimistic UI",
+   "def": "Showing an action as done right away, before the server confirms it.",
+   "ex": "use optimistic UI for likes, roll back if it fails"
+  },
+  "es": {
+   "term": "UI optimista",
+   "def": "Mostrar una acción como hecha al instante, antes de que el servidor la confirme.",
+   "ex": "usa UI optimista para los likes y revierte si falla"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "feels slow",
+   "laggy",
+   "instant",
+   "snappy",
+   "waiting for server",
+   "responsive"
+  ],
+  "lift": "Makes actions feel instant, with a rollback path."
+ },
+ {
+  "id": "glanceable",
+  "en": {
+   "term": "glanceable",
+   "def": "Readable in a second or two, without stopping to study it.",
+   "ex": "make the widget glanceable: one number, one trend"
+  },
+  "es": {
+   "term": "de un vistazo",
+   "def": "Que se entiende en uno o dos segundos, sin pararse a estudiarlo.",
+   "ex": "haz el widget para leerse de un vistazo: un número, una tendencia"
+  },
+  "kind": "word",
+  "family": "design",
+  "tags": [
+   "quick look",
+   "at a glance",
+   "widget",
+   "simple",
+   "watch",
+   "dashboard"
+  ],
+  "lift": "Strips a view down to what can be read in a second."
+ },
+ {
+  "id": "haptic-feedback",
+  "en": {
+   "term": "haptic feedback",
+   "def": "A small vibration the device gives to confirm a touch.",
+   "ex": "add light haptic feedback when the timer locks in"
+  },
+  "es": {
+   "term": "respuesta háptica",
+   "def": "Una pequeña vibración del dispositivo que confirma un toque.",
+   "ex": "agrega una respuesta háptica suave cuando el timer se fija"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "vibration",
+   "buzz",
+   "feel it",
+   "mobile",
+   "tactile",
+   "confirmation"
+  ],
+  "lift": "Adds touch feedback to key mobile moments."
+ },
+ {
+  "id": "mood-board",
+  "en": {
+   "term": "mood board",
+   "def": "A collage of images, colors and fonts that captures the look you want.",
+   "ex": "before coding, describe a mood board for the brand"
+  },
+  "es": {
+   "term": "mood board",
+   "def": "Un collage de imágenes, colores y fuentes que captura el look que buscas.",
+   "ex": "antes de programar, describe un mood board para la marca"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "vibe",
+   "inspiration",
+   "look and feel",
+   "references",
+   "aesthetic",
+   "direction"
+  ],
+  "lift": "Gets a visual direction agreed before details."
+ },
+ {
+  "id": "accent-color",
+  "en": {
+   "term": "accent color",
+   "def": "One bright color used sparingly to point at what matters.",
+   "ex": "keep it monochrome with a single accent color for actions"
+  },
+  "es": {
+   "term": "color de acento",
+   "def": "Un color vivo que se usa poco para señalar lo importante.",
+   "ex": "déjalo monocromo con un solo color de acento para las acciones"
+  },
+  "kind": "concept",
+  "family": "design",
+  "tags": [
+   "one color",
+   "highlight",
+   "brand color",
+   "make it pop",
+   "too many colors",
+   "calls to action"
+  ],
+  "lift": "Limits color so one hue can carry meaning."
+ },
+ {
+  "id": "mvp",
+  "en": {
+   "term": "MVP",
+   "def": "Minimum viable product: the smallest version that still delivers the core value.",
+   "ex": "scope it as an MVP, one feature done well"
+  },
+  "es": {
+   "term": "MVP",
+   "def": "Producto mínimo viable: la versión más pequeña que aún entrega el valor principal.",
+   "ex": "plantéalo como MVP, una sola función bien hecha"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "first version",
+   "smallest",
+   "launch fast",
+   "prototype",
+   "scope down",
+   "v1"
+  ],
+  "lift": "Cuts scope to the core thing that proves the idea."
+ },
+ {
+  "id": "happy-path",
+  "en": {
+   "term": "happy path",
+   "def": "The normal flow where everything goes right.",
+   "ex": "build the happy path first, errors come later"
+  },
+  "es": {
+   "term": "camino feliz",
+   "def": "El flujo normal donde todo sale bien.",
+   "ex": "arma primero el camino feliz, los errores después"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "main flow",
+   "normal case",
+   "when it works",
+   "demo",
+   "basic flow",
+   "default"
+  ],
+  "lift": "Focuses work on the main success flow first."
+ },
+ {
+  "id": "edge-case",
+  "en": {
+   "term": "edge case",
+   "def": "An unusual situation at the limits, like an empty list or a 300-letter name.",
+   "ex": "list the edge cases before you write the form"
+  },
+  "es": {
+   "term": "caso límite",
+   "def": "Situación poco común en los extremos, como una lista vacía o un nombre de 300 letras.",
+   "ex": "lista los casos límite antes de hacer el formulario"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "weird inputs",
+   "what if",
+   "breaks",
+   "corner case",
+   "empty",
+   "unexpected"
+  ],
+  "lift": "Makes the model think through the odd inputs that break things."
+ },
+ {
+  "id": "onboarding",
+  "en": {
+   "term": "onboarding",
+   "def": "The first-time experience that gets a new user to value quickly.",
+   "ex": "design onboarding that gets people to their first song in a minute"
+  },
+  "es": {
+   "term": "onboarding",
+   "def": "La experiencia inicial que lleva a un usuario nuevo a sacarle valor rápido.",
+   "ex": "diseña un onboarding que lleve a la primera canción en un minuto"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "first time",
+   "new users",
+   "tutorial",
+   "welcome",
+   "signup",
+   "getting started"
+  ],
+  "lift": "Designs the path from signup to first win."
+ },
+ {
+  "id": "friction",
+  "en": {
+   "term": "friction",
+   "def": "Anything that slows people down or makes them give up.",
+   "ex": "remove friction from checkout"
+  },
+  "es": {
+   "term": "fricción",
+   "def": "Todo lo que frena a la gente o hace que se rinda.",
+   "ex": "quita fricción del checkout"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "annoying",
+   "too many steps",
+   "slow",
+   "drop off",
+   "clunky",
+   "hard to use"
+  ],
+  "lift": "Makes the model find and remove steps that make people quit."
+ },
+ {
+  "id": "jobs-to-be-done",
+  "en": {
+   "term": "jobs-to-be-done",
+   "def": "Thinking about the job a person hires your product to do, not who they are.",
+   "ex": "frame it with jobs-to-be-done: what job is the user hiring this for?"
+  },
+  "es": {
+   "term": "jobs-to-be-done",
+   "def": "Pensar en el trabajo para el que una persona contrata tu producto, no en quién es.",
+   "ex": "plantéalo con jobs-to-be-done: ¿para qué trabajo contrata esto el usuario?"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "why would people use it",
+   "user needs",
+   "real problem",
+   "motivation",
+   "what they want",
+   "purpose"
+  ],
+  "lift": "Grounds features in the real task people want done."
+ },
+ {
+  "id": "user-story",
+  "en": {
+   "term": "user story",
+   "def": "A short need written as: as a type of user, I want something, so that I get a result.",
+   "ex": "write user stories for the sharing feature"
+  },
+  "es": {
+   "term": "historia de usuario",
+   "def": "Una necesidad corta escrita así: como tipo de usuario, quiero algo, para lograr un resultado.",
+   "ex": "escribe historias de usuario para la función de compartir"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "requirements",
+   "feature",
+   "who wants it",
+   "ticket",
+   "backlog",
+   "describe feature"
+  ],
+  "lift": "Turns features into needs tied to a person and a reason."
+ },
+ {
+  "id": "value-proposition",
+  "en": {
+   "term": "value proposition",
+   "def": "The clear promise of why someone should pick this over anything else.",
+   "ex": "sharpen the value proposition in one sentence"
+  },
+  "es": {
+   "term": "propuesta de valor",
+   "def": "La promesa clara de por qué alguien debería elegir esto y no otra cosa.",
+   "ex": "afina la propuesta de valor en una frase"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "why us",
+   "pitch",
+   "what makes it special",
+   "landing page",
+   "headline",
+   "selling point"
+  ],
+  "lift": "Gets a crisp why-this statement instead of a feature list."
+ },
+ {
+  "id": "scope-creep",
+  "en": {
+   "term": "scope creep",
+   "def": "When a project keeps growing with extra features nobody planned.",
+   "ex": "watch for scope creep, stick to the three screens"
+  },
+  "es": {
+   "term": "scope creep",
+   "def": "Cuando un proyecto crece y crece con funciones que nadie planeó.",
+   "ex": "ojo con el scope creep, quédate en las tres pantallas"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "keeps growing",
+   "too many features",
+   "overbuilt",
+   "stay focused",
+   "extra stuff",
+   "bloat"
+  ],
+  "lift": "Keeps the model from adding features you didn't ask for."
+ },
+ {
+  "id": "time-to-value",
+  "en": {
+   "term": "time to value",
+   "def": "How long it takes a new user to get something useful.",
+   "ex": "cut the time to value to under a minute"
+  },
+  "es": {
+   "term": "tiempo al valor",
+   "def": "Cuánto tarda un usuario nuevo en obtener algo útil.",
+   "ex": "baja el tiempo al valor a menos de un minuto"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "takes too long",
+   "first win",
+   "quick start",
+   "get to the good part",
+   "slow start",
+   "impatient"
+  ],
+  "lift": "Pushes design toward a fast first payoff."
+ },
+ {
+  "id": "aha-moment",
+  "en": {
+   "term": "aha moment",
+   "def": "The moment a user suddenly gets why the product is great.",
+   "ex": "what's the aha moment and how fast can we reach it?"
+  },
+  "es": {
+   "term": "momento ajá",
+   "def": "El momento en que el usuario de pronto entiende por qué el producto vale la pena.",
+   "ex": "¿cuál es el momento ajá y qué tan rápido llegamos?"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "click",
+   "wow",
+   "when they get it",
+   "hooked",
+   "magic moment",
+   "first impression"
+  ],
+  "lift": "Designs the experience around one moment of understanding."
+ },
+ {
+  "id": "churn",
+  "en": {
+   "term": "churn",
+   "def": "When users or customers stop using or paying for a product.",
+   "ex": "why is churn high after week two?"
+  },
+  "es": {
+   "term": "churn",
+   "def": "Cuando usuarios o clientes dejan de usar o pagar un producto.",
+   "ex": "¿por qué el churn es alto después de la segunda semana?"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "people leave",
+   "cancel",
+   "stop using",
+   "drop off",
+   "lose users",
+   "retention"
+  ],
+  "lift": "Points the analysis at why people leave."
+ },
+ {
+  "id": "retention",
+  "en": {
+   "term": "retention",
+   "def": "How many users keep coming back over time.",
+   "ex": "suggest three features that would improve retention"
+  },
+  "es": {
+   "term": "retención",
+   "def": "Cuántos usuarios siguen volviendo con el tiempo.",
+   "ex": "sugiere tres funciones que mejoren la retención"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "come back",
+   "sticky",
+   "keep users",
+   "habit",
+   "loyal",
+   "daily use"
+  ],
+  "lift": "Focuses ideas on repeat use, not just first use."
+ },
+ {
+  "id": "pain-point",
+  "en": {
+   "term": "pain point",
+   "def": "A specific problem that annoys or costs the user.",
+   "ex": "list the top pain points of freelancers doing invoices"
+  },
+  "es": {
+   "term": "punto de dolor",
+   "def": "Un problema concreto que le molesta o le cuesta al usuario.",
+   "ex": "lista los principales puntos de dolor de los freelancers al facturar"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "problem",
+   "annoying",
+   "frustration",
+   "complaints",
+   "what sucks",
+   "struggles"
+  ],
+  "lift": "Starts from real problems before jumping to features."
+ },
+ {
+  "id": "dogfooding",
+  "en": {
+   "term": "dogfooding",
+   "def": "Using your own product yourself to find problems.",
+   "ex": "we're dogfooding this, so optimize for our team first"
+  },
+  "es": {
+   "term": "dogfooding",
+   "def": "Usar tu propio producto para encontrarle problemas.",
+   "ex": "estamos haciendo dogfooding, optimízalo primero para el equipo"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "use it ourselves",
+   "internal",
+   "test it",
+   "eat our own",
+   "beta",
+   "try it"
+  ],
+  "lift": "Frames the build for real internal use and quick feedback."
+ },
+ {
+  "id": "delight",
+  "en": {
+   "term": "delight",
+   "def": "A small, unexpected touch that makes people smile.",
+   "ex": "add one moment of delight when they finish a streak"
+  },
+  "es": {
+   "term": "deleite",
+   "def": "Un detalle pequeño e inesperado que hace sonreír.",
+   "ex": "agrega un momento de deleite al completar una racha"
+  },
+  "kind": "word",
+  "family": "product",
+  "tags": [
+   "make it fun",
+   "surprise",
+   "smile",
+   "charming",
+   "easter egg",
+   "love it"
+  ],
+  "lift": "Adds one memorable flourish without bloating the product."
+ },
+ {
+  "id": "user-persona",
+  "en": {
+   "term": "user persona",
+   "def": "A made-up but realistic profile of a typical user to design for.",
+   "ex": "design for this user persona: busy nurse, phone only, night shifts"
+  },
+  "es": {
+   "term": "user persona",
+   "def": "Un perfil inventado pero realista de un usuario típico para quien diseñar.",
+   "ex": "diseña para esta user persona: enfermera ocupada, solo celular, turnos de noche"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "target user",
+   "who is it for",
+   "audience",
+   "customer",
+   "profile",
+   "for who"
+  ],
+  "lift": "Anchors design choices to one concrete user."
+ },
+ {
+  "id": "guardrail-metric",
+  "en": {
+   "term": "guardrail metric",
+   "def": "A number you watch so a win in one place doesn't cause harm elsewhere.",
+   "ex": "grow signups, with refunds as a guardrail metric"
+  },
+  "es": {
+   "term": "métrica de resguardo",
+   "def": "Un número que vigilas para que ganar en algo no cause daño en otra parte.",
+   "ex": "crece los registros, con reembolsos como métrica de resguardo"
+  },
+  "kind": "concept",
+  "family": "product",
+  "tags": [
+   "dont break",
+   "side effects",
+   "safety metric",
+   "balance",
+   "watch out",
+   "tradeoff"
+  ],
+  "lift": "Pairs every goal with a check on what it might hurt."
+ },
+ {
+  "id": "idempotent",
+  "en": {
+   "term": "idempotent",
+   "def": "Doing it twice has the same effect as doing it once.",
+   "ex": "make the payment endpoint idempotent so retries don't double charge"
+  },
+  "es": {
+   "term": "idempotente",
+   "def": "Hacerlo dos veces tiene el mismo efecto que hacerlo una.",
+   "ex": "haz el endpoint de pagos idempotente para que los reintentos no cobren doble"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "double charge",
+   "retry safe",
+   "run twice",
+   "duplicates",
+   "safe to repeat",
+   "clicked twice"
+  ],
+  "lift": "Makes the model design operations that are safe to repeat."
+ },
+ {
+  "id": "race-condition",
+  "en": {
+   "term": "race condition",
+   "def": "A bug where the result depends on which of two things happens first.",
+   "ex": "check the counter for a race condition when two users click at once"
+  },
+  "es": {
+   "term": "condición de carrera",
+   "def": "Bug donde el resultado depende de cuál de dos cosas pasa primero.",
+   "ex": "revisa si hay condición de carrera en el contador cuando dos usuarios hacen clic a la vez"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "random bug",
+   "sometimes fails",
+   "at the same time",
+   "timing",
+   "flaky",
+   "concurrency"
+  ],
+  "lift": "Makes the model look for timing bugs between parallel actions."
+ },
+ {
+  "id": "technical-debt",
+  "en": {
+   "term": "technical debt",
+   "def": "Shortcuts in code that save time now but cost extra work later.",
+   "ex": "note the technical debt you're taking on with this hack"
+  },
+  "es": {
+   "term": "deuda técnica",
+   "def": "Atajos en el código que ahorran tiempo ahora pero cuestan trabajo extra después.",
+   "ex": "anota la deuda técnica que estás tomando con este parche"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "hacky",
+   "quick fix",
+   "messy code",
+   "cleanup later",
+   "shortcuts",
+   "spaghetti"
+  ],
+  "lift": "Makes trade-offs between speed and cleanliness explicit."
+ },
+ {
+  "id": "refactor",
+  "en": {
+   "term": "refactor",
+   "def": "Restructure code to make it cleaner without changing what it does.",
+   "ex": "refactor this file, behavior must stay identical"
+  },
+  "es": {
+   "term": "refactorizar",
+   "def": "Reordenar el código para hacerlo más limpio sin cambiar lo que hace.",
+   "ex": "refactoriza este archivo, el comportamiento debe quedar idéntico"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "clean up",
+   "messy code",
+   "reorganize",
+   "make it readable",
+   "rewrite",
+   "tidy"
+  ],
+  "lift": "Signals no behavior changes, only structure."
+ },
+ {
+  "id": "regression",
+  "en": {
+   "term": "regression",
+   "def": "Something that used to work and broke after a change.",
+   "ex": "add a test so this regression can't come back"
+  },
+  "es": {
+   "term": "regresión",
+   "def": "Algo que funcionaba y se rompió después de un cambio.",
+   "ex": "agrega un test para que esta regresión no vuelva"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "used to work",
+   "broke again",
+   "after update",
+   "new bug",
+   "stopped working",
+   "came back"
+  ],
+  "lift": "Makes the model protect old behavior with tests."
+ },
+ {
+  "id": "separation-of-concerns",
+  "en": {
+   "term": "separation of concerns",
+   "def": "Keeping each part of the code responsible for one job.",
+   "ex": "respect separation of concerns: UI shouldn't talk to the database"
+  },
+  "es": {
+   "term": "separación de responsabilidades",
+   "def": "Que cada parte del código se encargue de una sola cosa.",
+   "ex": "respeta la separación de responsabilidades: la UI no habla con la base de datos"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "everything mixed",
+   "messy",
+   "organize code",
+   "layers",
+   "architecture",
+   "spaghetti"
+  ],
+  "lift": "Keeps logic, data and UI in their own lanes."
+ },
+ {
+  "id": "yagni",
+  "en": {
+   "term": "YAGNI",
+   "def": "You aren't gonna need it: don't build things before they're actually needed.",
+   "ex": "YAGNI: no plugin system, just the one feature"
+  },
+  "es": {
+   "term": "YAGNI",
+   "def": "No lo vas a necesitar: no construyas cosas antes de que hagan falta.",
+   "ex": "YAGNI: nada de sistema de plugins, solo la función"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "overengineered",
+   "too complex",
+   "keep it simple",
+   "future proof",
+   "just what i asked",
+   "no extras"
+  ],
+  "lift": "Stops speculative abstractions and extra features."
+ },
+ {
+  "id": "backward-compatible",
+  "en": {
+   "term": "backward compatible",
+   "def": "A change that still works with older versions and existing data.",
+   "ex": "keep the API backward compatible, old apps still call it"
+  },
+  "es": {
+   "term": "retrocompatible",
+   "def": "Un cambio que sigue funcionando con versiones viejas y datos existentes.",
+   "ex": "mantén la API retrocompatible, las apps viejas la siguen usando"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "dont break old",
+   "existing users",
+   "old version",
+   "migration",
+   "safe change",
+   "legacy"
+  ],
+  "lift": "Makes the model preserve old behavior while adding new."
+ },
+ {
+  "id": "feature-flag",
+  "en": {
+   "term": "feature flag",
+   "def": "A switch that turns a feature on or off without deploying new code.",
+   "ex": "ship it behind a feature flag"
+  },
+  "es": {
+   "term": "feature flag",
+   "def": "Un interruptor que prende o apaga una función sin desplegar código nuevo.",
+   "ex": "sácalo detrás de un feature flag"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "toggle",
+   "turn off",
+   "gradual rollout",
+   "test in prod",
+   "kill switch",
+   "beta"
+  ],
+  "lift": "Gets safe, switchable rollouts."
+ },
+ {
+  "id": "observability",
+  "en": {
+   "term": "observability",
+   "def": "How well you can see what a system is doing from its logs, metrics and traces.",
+   "ex": "add observability so we can tell why requests are slow"
+  },
+  "es": {
+   "term": "observabilidad",
+   "def": "Qué tan bien puedes ver lo que hace un sistema con logs, métricas y trazas.",
+   "ex": "agrega observabilidad para saber por qué las peticiones van lentas"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "cant debug",
+   "logging",
+   "monitoring",
+   "whats happening",
+   "blind",
+   "metrics"
+  ],
+  "lift": "Adds logs, metrics and traces so problems are visible."
+ },
+ {
+  "id": "debounce",
+  "en": {
+   "term": "debounce",
+   "def": "Wait until someone stops doing something before reacting, like waiting for typing to pause.",
+   "ex": "debounce the search so it fires after they stop typing"
+  },
+  "es": {
+   "term": "debounce",
+   "def": "Esperar a que alguien deje de hacer algo antes de reaccionar, como cuando deja de escribir.",
+   "ex": "ponle debounce a la búsqueda para que dispare cuando dejen de escribir"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "too many requests",
+   "every keystroke",
+   "laggy search",
+   "wait",
+   "spam",
+   "throttle"
+  ],
+  "lift": "Gets input handling that waits for the user to pause."
+ },
+ {
+  "id": "deterministic",
+  "en": {
+   "term": "deterministic",
+   "def": "Same input always gives the same output.",
+   "ex": "the shuffle must be deterministic given the seed"
+  },
+  "es": {
+   "term": "determinista",
+   "def": "La misma entrada siempre da la misma salida.",
+   "ex": "el shuffle debe ser determinista según la semilla"
+  },
+  "kind": "word",
+  "family": "engineering",
+  "tags": [
+   "same result",
+   "reproducible",
+   "random",
+   "flaky",
+   "consistent",
+   "predictable"
+  ],
+  "lift": "Rules out hidden randomness and time-dependent behavior."
+ },
+ {
+  "id": "side-effect",
+  "en": {
+   "term": "side effect",
+   "def": "Anything a function changes outside itself, like writing a file or changing a global.",
+   "ex": "keep the helper pure, no side effects"
+  },
+  "es": {
+   "term": "efecto secundario",
+   "def": "Todo lo que una función cambia fuera de sí misma, como escribir un archivo o tocar una global.",
+   "ex": "deja el helper puro, sin efectos secundarios"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "changes other stuff",
+   "unexpected",
+   "pure",
+   "global state",
+   "hidden changes",
+   "surprises"
+  ],
+  "lift": "Makes the model isolate changes to the outside world."
+ },
+ {
+  "id": "smoke-test",
+  "en": {
+   "term": "smoke test",
+   "def": "A quick check that the main things work at all before deeper testing.",
+   "ex": "write a smoke test that loads the app and logs in"
+  },
+  "es": {
+   "term": "smoke test",
+   "def": "Una prueba rápida de que lo principal funciona antes de probar a fondo.",
+   "ex": "escribe un smoke test que cargue la app e inicie sesión"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "does it even work",
+   "quick check",
+   "sanity",
+   "basic test",
+   "before deploy",
+   "run it"
+  ],
+  "lift": "Adds a fast check that catches obvious breakage."
+ },
+ {
+  "id": "single-responsibility",
+  "en": {
+   "term": "single responsibility",
+   "def": "Each function or module should do one thing and have one reason to change.",
+   "ex": "split this class, it breaks single responsibility"
+  },
+  "es": {
+   "term": "responsabilidad única",
+   "def": "Cada función o módulo debe hacer una sola cosa y tener un solo motivo para cambiar.",
+   "ex": "divide esta clase, rompe la responsabilidad única"
+  },
+  "kind": "concept",
+  "family": "engineering",
+  "tags": [
+   "does too much",
+   "huge function",
+   "god class",
+   "split it",
+   "clean code",
+   "too big"
+  ],
+  "lift": "Pushes the model to break big units into focused ones."
+ },
+ {
+  "id": "wry",
+  "en": {
+   "term": "wry",
+   "def": "Dry and quietly amused, with a hint of irony.",
+   "ex": "write the release notes in a wry voice"
+  },
+  "es": {
+   "term": "irónico",
+   "def": "Seco y con humor discreto, con un toque de ironía.",
+   "ex": "escribe las notas de versión con un tono irónico"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "dry humor",
+   "clever",
+   "subtle funny",
+   "smirk",
+   "witty",
+   "not goofy"
+  ],
+  "lift": "Gets quiet, knowing humor instead of jokes."
+ },
+ {
+  "id": "deadpan",
+  "en": {
+   "term": "deadpan",
+   "def": "Saying funny things with a totally straight face.",
+   "ex": "deadpan error messages, like a bored robot"
+  },
+  "es": {
+   "term": "impasible",
+   "def": "Decir cosas graciosas con total seriedad, sin mover un músculo.",
+   "ex": "mensajes de error impasibles, como un robot aburrido"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "straight face",
+   "dry",
+   "serious but funny",
+   "monotone",
+   "no emojis",
+   "understated"
+  ],
+  "lift": "Gets humor delivered flat, with no winking."
+ },
+ {
+  "id": "laconic",
+  "en": {
+   "term": "laconic",
+   "def": "Using very few words, almost bluntly.",
+   "ex": "the narrator is laconic, short sentences only"
+  },
+  "es": {
+   "term": "lacónico",
+   "def": "Que usa muy pocas palabras, casi cortante.",
+   "ex": "el narrador es lacónico, solo frases cortas"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "few words",
+   "short",
+   "blunt",
+   "quiet",
+   "cowboy",
+   "minimal"
+  ],
+  "lift": "Shrinks sentences to the bare essentials, with character."
+ },
+ {
+  "id": "earnest",
+  "en": {
+   "term": "earnest",
+   "def": "Sincere and serious, without irony.",
+   "ex": "keep it earnest, no jokes, this is about grief"
+  },
+  "es": {
+   "term": "sincero",
+   "def": "Honesto y serio, sin ironía.",
+   "ex": "mantenlo sincero, sin chistes, se trata del duelo"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "sincere",
+   "heartfelt",
+   "genuine",
+   "no sarcasm",
+   "honest",
+   "serious"
+  ],
+  "lift": "Removes irony and hedging for a sincere tone."
+ },
+ {
+  "id": "cadence",
+  "en": {
+   "term": "cadence",
+   "def": "The rhythm of sentences: how they rise, fall and pause.",
+   "ex": "vary the cadence, mix short punches with longer lines"
+  },
+  "es": {
+   "term": "cadencia",
+   "def": "El ritmo de las frases: cómo suben, bajan y hacen pausas.",
+   "ex": "varía la cadencia, mezcla golpes cortos con frases largas"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "rhythm",
+   "flow",
+   "sounds monotone",
+   "read aloud",
+   "choppy",
+   "musical"
+  ],
+  "lift": "Makes the model vary sentence length for rhythm."
+ },
+ {
+  "id": "tone",
+  "en": {
+   "term": "tone",
+   "def": "The attitude a text carries, like warm, cold, playful or serious.",
+   "ex": "same content, but a warmer tone"
+  },
+  "es": {
+   "term": "tono",
+   "def": "La actitud que transmite un texto: cálido, frío, juguetón o serio.",
+   "ex": "mismo contenido, pero con un tono más cálido"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "vibe",
+   "attitude",
+   "feels cold",
+   "how it sounds",
+   "mood",
+   "friendly"
+  ],
+  "lift": "Separates what you say from how it feels."
+ },
+ {
+  "id": "irreverent",
+  "en": {
+   "term": "irreverent",
+   "def": "Playfully disrespectful of things usually treated seriously.",
+   "ex": "make the brand voice irreverent, poke fun at banks"
+  },
+  "es": {
+   "term": "irreverente",
+   "def": "Que se burla con gracia de lo que normalmente se toma en serio.",
+   "ex": "haz la voz de marca irreverente, búrlate de los bancos"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "edgy",
+   "cheeky",
+   "rebellious",
+   "not corporate",
+   "sassy",
+   "bold"
+  ],
+  "lift": "Gives permission to break formal norms with humor."
+ },
+ {
+  "id": "understated",
+  "en": {
+   "term": "understated",
+   "def": "Saying less than you could, letting quality speak for itself.",
+   "ex": "keep the copy understated, no exclamation marks"
+  },
+  "es": {
+   "term": "sobrio",
+   "def": "Decir menos de lo que podrías y dejar que la calidad hable sola.",
+   "ex": "deja el copy sobrio, sin signos de exclamación"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "not salesy",
+   "subtle",
+   "quiet luxury",
+   "too much hype",
+   "calm",
+   "minimal"
+  ],
+  "lift": "Removes hype and overstatement."
+ },
+ {
+  "id": "punchy",
+  "en": {
+   "term": "punchy",
+   "def": "Short, energetic and hits hard.",
+   "ex": "rewrite the intro to be punchy"
+  },
+  "es": {
+   "term": "contundente",
+   "def": "Corto, con energía y que pega fuerte.",
+   "ex": "reescribe la intro para que sea contundente"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "boring",
+   "weak",
+   "make it hit",
+   "energetic",
+   "strong",
+   "catchy"
+  ],
+  "lift": "Tightens sentences and leads with strong verbs."
+ },
+ {
+  "id": "plain-language",
+  "en": {
+   "term": "plain language",
+   "def": "Simple everyday words and short sentences anyone can understand.",
+   "ex": "rewrite the terms in plain language"
+  },
+  "es": {
+   "term": "lenguaje claro",
+   "def": "Palabras cotidianas y frases cortas que cualquiera entiende.",
+   "ex": "reescribe los términos en lenguaje claro"
+  },
+  "kind": "concept",
+  "family": "voice",
+  "tags": [
+   "simple words",
+   "no jargon",
+   "easy to read",
+   "explain like im 5",
+   "normal people",
+   "clear"
+  ],
+  "lift": "Drops jargon and long sentences."
+ },
+ {
+  "id": "conversational",
+  "en": {
+   "term": "conversational",
+   "def": "Sounding like a person talking, not a document.",
+   "ex": "make the onboarding text conversational"
+  },
+  "es": {
+   "term": "conversacional",
+   "def": "Que suena a una persona hablando, no a un documento.",
+   "ex": "haz los textos del onboarding conversacionales"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "natural",
+   "human",
+   "casual",
+   "chatty",
+   "not robotic",
+   "friendly"
+  ],
+  "lift": "Gets contractions, direct address and natural rhythm."
+ },
+ {
+  "id": "authoritative",
+  "en": {
+   "term": "authoritative",
+   "def": "Confident and expert, without being arrogant.",
+   "ex": "use an authoritative voice for the security guide"
+  },
+  "es": {
+   "term": "con autoridad",
+   "def": "Seguro y experto, sin ser arrogante.",
+   "ex": "usa una voz con autoridad para la guía de seguridad"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "expert",
+   "confident",
+   "trustworthy",
+   "serious",
+   "professional",
+   "credible"
+  ],
+  "lift": "Removes hedging and adds confident, expert framing."
+ },
+ {
+  "id": "self-deprecating",
+  "en": {
+   "term": "self-deprecating",
+   "def": "Making fun of yourself in a light way.",
+   "ex": "the 404 page can be self-deprecating"
+  },
+  "es": {
+   "term": "autocrítico con humor",
+   "def": "Burlarse de uno mismo de forma ligera.",
+   "ex": "la página 404 puede reírse de sí misma con humor autocrítico"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "laugh at ourselves",
+   "humble",
+   "funny",
+   "oops",
+   "relatable",
+   "charming"
+  ],
+  "lift": "Lets the product joke about itself to feel human."
+ },
+ {
+  "id": "whimsical",
+  "en": {
+   "term": "whimsical",
+   "def": "Playful, fanciful and a little magical.",
+   "ex": "give the kids app a whimsical voice"
+  },
+  "es": {
+   "term": "fantasioso",
+   "def": "Juguetón, imaginativo y con algo de magia.",
+   "ex": "dale a la app de niños una voz fantasiosa"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "playful",
+   "magical",
+   "fairy tale",
+   "cute",
+   "quirky",
+   "fun"
+  ],
+  "lift": "Unlocks playful, imaginative language."
+ },
+ {
+  "id": "sardonic",
+  "en": {
+   "term": "sardonic",
+   "def": "Mocking in a bitter, cutting way.",
+   "ex": "the villain's lines should be sardonic"
+  },
+  "es": {
+   "term": "sardónico",
+   "def": "Burlón de forma amarga y cortante.",
+   "ex": "las líneas del villano deben ser sardónicas"
+  },
+  "kind": "word",
+  "family": "voice",
+  "tags": [
+   "sarcastic",
+   "mean funny",
+   "cynical",
+   "bitter",
+   "biting",
+   "snarky"
+  ],
+  "lift": "Gets cutting, bitter humor for characters or satire."
+ },
+ {
+  "id": "active-voice",
+  "en": {
+   "term": "active voice",
+   "def": "Sentences where the subject does the action: we fixed it, not it was fixed.",
+   "ex": "use active voice throughout"
+  },
+  "es": {
+   "term": "voz activa",
+   "def": "Frases donde el sujeto hace la acción: lo arreglamos, no fue arreglado.",
+   "ex": "usa voz activa en todo el texto"
+  },
+  "kind": "concept",
+  "family": "voice",
+  "tags": [
+   "passive",
+   "weak sentences",
+   "who did it",
+   "clearer",
+   "direct",
+   "wordy"
+  ],
+  "lift": "Makes sentences direct and clear about who does what."
+ },
+ {
+  "id": "brand-voice",
+  "en": {
+   "term": "brand voice",
+   "def": "The consistent personality a company uses in all its words.",
+   "ex": "define a brand voice in three adjectives, then apply it"
+  },
+  "es": {
+   "term": "voz de marca",
+   "def": "La personalidad constante que una marca usa en todo lo que escribe.",
+   "ex": "define la voz de marca en tres adjetivos y aplícala"
+  },
+  "kind": "concept",
+  "family": "voice",
+  "tags": [
+   "personality",
+   "consistent",
+   "how we talk",
+   "company tone",
+   "brand",
+   "identity"
+  ],
+  "lift": "Gives the model a stable personality to write in."
+ },
+ {
+  "id": "hook",
+  "en": {
+   "term": "hook",
+   "def": "The opening that grabs attention and makes you want more.",
+   "ex": "start with a hook, not background"
+  },
+  "es": {
+   "term": "gancho",
+   "def": "El inicio que atrapa y te deja con ganas de más.",
+   "ex": "empieza con un gancho, no con contexto"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "boring start",
+   "grab attention",
+   "first line",
+   "intro",
+   "engaging",
+   "scroll stopper"
+  ],
+  "lift": "Opens with tension or surprise instead of setup."
+ },
+ {
+  "id": "stakes",
+  "en": {
+   "term": "stakes",
+   "def": "What a character can win or lose; why we should care.",
+   "ex": "raise the stakes in act two"
+  },
+  "es": {
+   "term": "lo que está en juego",
+   "def": "Lo que un personaje puede ganar o perder; por qué debería importarnos.",
+   "ex": "sube lo que está en juego en el segundo acto"
+  },
+  "kind": "word",
+  "family": "story",
+  "tags": [
+   "why care",
+   "boring",
+   "tension",
+   "nothing to lose",
+   "consequences",
+   "dramatic"
+  ],
+  "lift": "Makes the model show what's at risk."
+ },
+ {
+  "id": "inciting-incident",
+  "en": {
+   "term": "inciting incident",
+   "def": "The event that kicks the story off and changes the hero's normal life.",
+   "ex": "the inciting incident should happen on page one"
+  },
+  "es": {
+   "term": "incidente detonante",
+   "def": "El hecho que arranca la historia y rompe la vida normal del protagonista.",
+   "ex": "el incidente detonante debe pasar en la primera página"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "story start",
+   "nothing happens",
+   "kick off",
+   "trigger",
+   "beginning",
+   "slow start"
+  ],
+  "lift": "Gets a clear event that launches the plot."
+ },
+ {
+  "id": "character-arc",
+  "en": {
+   "term": "character arc",
+   "def": "How a character changes from the start of the story to the end.",
+   "ex": "give the sidekick a character arc, not just jokes"
+  },
+  "es": {
+   "term": "arco de personaje",
+   "def": "Cómo cambia un personaje del principio al final de la historia.",
+   "ex": "dale al compañero un arco de personaje, no solo chistes"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "character growth",
+   "flat character",
+   "change",
+   "development",
+   "journey",
+   "depth"
+  ],
+  "lift": "Gets characters who change, not just react."
+ },
+ {
+  "id": "in-medias-res",
+  "en": {
+   "term": "in medias res",
+   "def": "Starting the story in the middle of the action.",
+   "ex": "open in medias res, mid-chase"
+  },
+  "es": {
+   "term": "in medias res",
+   "def": "Empezar la historia en medio de la acción.",
+   "ex": "arranca in medias res, en plena persecución"
+  },
+  "kind": "phrase",
+  "family": "story",
+  "tags": [
+   "start in action",
+   "no intro",
+   "jump in",
+   "exciting opening",
+   "skip backstory",
+   "mid scene"
+  ],
+  "lift": "Skips setup and drops the reader into action."
+ },
+ {
+  "id": "chekhov's-gun",
+  "en": {
+   "term": "Chekhov's gun",
+   "def": "If you show something important early, it must matter later.",
+   "ex": "use Chekhov's gun: the old key must pay off in the finale"
+  },
+  "es": {
+   "term": "arma de Chéjov",
+   "def": "Si muestras algo importante al principio, debe servir más adelante.",
+   "ex": "usa el arma de Chéjov: la llave vieja tiene que importar en el final"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "payoff",
+   "loose ends",
+   "setup",
+   "pointless details",
+   "plot holes",
+   "callback"
+  ],
+  "lift": "Makes every planted detail pay off."
+ },
+ {
+  "id": "foreshadowing",
+  "en": {
+   "term": "foreshadowing",
+   "def": "Small early hints about what will happen later.",
+   "ex": "add subtle foreshadowing of the betrayal"
+  },
+  "es": {
+   "term": "presagio",
+   "def": "Pequeñas pistas tempranas de lo que va a pasar.",
+   "ex": "agrega presagios sutiles de la traición"
+  },
+  "kind": "word",
+  "family": "story",
+  "tags": [
+   "hints",
+   "clues",
+   "twist",
+   "predict",
+   "plant",
+   "setup"
+  ],
+  "lift": "Plants hints so later twists feel earned."
+ },
+ {
+  "id": "subtext",
+  "en": {
+   "term": "subtext",
+   "def": "What characters mean but don't say out loud.",
+   "ex": "the dialogue should carry subtext, they never say I love you"
+  },
+  "es": {
+   "term": "subtexto",
+   "def": "Lo que los personajes quieren decir pero no dicen en voz alta.",
+   "ex": "el diálogo debe tener subtexto, nunca dicen te quiero"
+  },
+  "kind": "word",
+  "family": "story",
+  "tags": [
+   "too obvious",
+   "on the nose",
+   "hidden meaning",
+   "between the lines",
+   "subtle",
+   "dialogue"
+  ],
+  "lift": "Moves feeling beneath the lines instead of stating it."
+ },
+ {
+  "id": "three-act-structure",
+  "en": {
+   "term": "three-act structure",
+   "def": "Splitting a story into setup, confrontation and resolution.",
+   "ex": "outline it in a three-act structure"
+  },
+  "es": {
+   "term": "estructura en tres actos",
+   "def": "Dividir una historia en planteamiento, conflicto y desenlace.",
+   "ex": "haz el esquema en estructura de tres actos"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "plot outline",
+   "beginning middle end",
+   "structure",
+   "screenplay",
+   "story shape",
+   "pacing"
+  ],
+  "lift": "Gives the plot a clear beginning, middle and end."
+ },
+ {
+  "id": "hero's-journey",
+  "en": {
+   "term": "hero's journey",
+   "def": "A classic story pattern: leave home, face trials, return changed.",
+   "ex": "map the onboarding onto the hero's journey"
+  },
+  "es": {
+   "term": "viaje del héroe",
+   "def": "Un patrón clásico: salir de casa, enfrentar pruebas y volver transformado.",
+   "ex": "mapea el onboarding al viaje del héroe"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "adventure",
+   "classic story",
+   "quest",
+   "epic",
+   "structure",
+   "transformation"
+  ],
+  "lift": "Borrows a proven story shape for any journey."
+ },
+ {
+  "id": "unreliable-narrator",
+  "en": {
+   "term": "unreliable narrator",
+   "def": "A narrator whose account can't be fully trusted.",
+   "ex": "make the narrator unreliable, reveal it at the end"
+  },
+  "es": {
+   "term": "narrador no confiable",
+   "def": "Un narrador cuyo relato no es del todo creíble.",
+   "ex": "haz que el narrador no sea confiable y revélalo al final"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "twist",
+   "lying narrator",
+   "mystery",
+   "mind bending",
+   "cant trust",
+   "psychological"
+  ],
+  "lift": "Builds a story where the telling itself hides the truth."
+ },
+ {
+  "id": "show-don't-tell",
+  "en": {
+   "term": "show, don't tell",
+   "def": "Let actions and details reveal feelings instead of stating them.",
+   "ex": "show, don't tell: no 'she was sad'"
+  },
+  "es": {
+   "term": "muestra, no cuentes",
+   "def": "Deja que acciones y detalles revelen lo que se siente en vez de decirlo.",
+   "ex": "muestra, no cuentes: nada de 'estaba triste'"
+  },
+  "kind": "phrase",
+  "family": "story",
+  "tags": [
+   "too obvious",
+   "flat writing",
+   "more vivid",
+   "describe",
+   "emotions",
+   "bland"
+  ],
+  "lift": "Swaps stated emotions for concrete actions and details."
+ },
+ {
+  "id": "setup-and-payoff",
+  "en": {
+   "term": "setup and payoff",
+   "def": "Plant something early and deliver on it later.",
+   "ex": "every joke needs a setup and payoff"
+  },
+  "es": {
+   "term": "siembra y cosecha",
+   "def": "Plantar algo al principio y cumplirlo después.",
+   "ex": "cada chiste necesita su siembra y cosecha"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "callback",
+   "satisfying",
+   "ending",
+   "punchline",
+   "connect",
+   "earned"
+  ],
+  "lift": "Ties early details to later moments."
+ },
+ {
+  "id": "worldbuilding",
+  "en": {
+   "term": "worldbuilding",
+   "def": "Inventing the rules, places and history of a fictional world.",
+   "ex": "do the worldbuilding first: magic rules, cities, politics"
+  },
+  "es": {
+   "term": "worldbuilding",
+   "def": "Inventar las reglas, lugares e historia de un mundo ficticio.",
+   "ex": "haz primero el worldbuilding: reglas de magia, ciudades, política"
+  },
+  "kind": "word",
+  "family": "story",
+  "tags": [
+   "lore",
+   "fantasy world",
+   "setting",
+   "universe",
+   "rules",
+   "history"
+  ],
+  "lift": "Builds a consistent setting before the plot."
+ },
+ {
+  "id": "macguffin",
+  "en": {
+   "term": "MacGuffin",
+   "def": "The object everyone chases that mainly exists to move the plot.",
+   "ex": "the stolen drive is a MacGuffin, don't explain what's on it"
+  },
+  "es": {
+   "term": "MacGuffin",
+   "def": "El objeto que todos persiguen y que sirve sobre todo para mover la trama.",
+   "ex": "el disco robado es un MacGuffin, no expliques qué tiene"
+  },
+  "kind": "word",
+  "family": "story",
+  "tags": [
+   "plot device",
+   "what they chase",
+   "treasure",
+   "goal object",
+   "mystery box",
+   "quest item"
+  ],
+  "lift": "Signals the object drives plot, not detail."
+ },
+ {
+  "id": "point-of-view",
+  "en": {
+   "term": "point of view",
+   "def": "Whose eyes the story is told through, and how close we are to them.",
+   "ex": "tell it in close third person point of view"
+  },
+  "es": {
+   "term": "punto de vista",
+   "def": "Desde los ojos de quién se cuenta la historia y qué tan cerca estamos.",
+   "ex": "cuéntalo en tercera persona cercana como punto de vista"
+  },
+  "kind": "concept",
+  "family": "story",
+  "tags": [
+   "first person",
+   "third person",
+   "narrator",
+   "perspective",
+   "whose story",
+   "pov"
+  ],
+  "lift": "Fixes who is telling the story and what they can know."
+ },
+ {
+  "id": "easing",
+  "en": {
+   "term": "easing",
+   "def": "How an animation speeds up and slows down instead of moving at one flat speed.",
+   "ex": "use easing on every transition, nothing linear"
+  },
+  "es": {
+   "term": "easing",
+   "def": "Cómo una animación acelera y frena en lugar de moverse a velocidad constante.",
+   "ex": "usa easing en todas las transiciones, nada lineal"
+  },
+  "kind": "word",
+  "family": "motion",
+  "tags": [
+   "robotic animation",
+   "smooth",
+   "feels stiff",
+   "natural motion",
+   "curves",
+   "transitions"
+  ],
+  "lift": "Replaces flat, mechanical motion with natural acceleration."
+ },
+ {
+  "id": "anticipation",
+  "en": {
+   "term": "anticipation",
+   "def": "A small move in the opposite direction before the main action, like crouching before a jump.",
+   "ex": "add anticipation before the card flies off"
+  },
+  "es": {
+   "term": "anticipación",
+   "def": "Un pequeño movimiento al revés antes de la acción principal, como agacharse antes de saltar.",
+   "ex": "agrega anticipación antes de que la tarjeta salga volando"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "wind up",
+   "cartoony",
+   "more alive",
+   "before the move",
+   "readable motion",
+   "punchy animation"
+  ],
+  "lift": "Prepares the eye for a motion so it reads clearly."
+ },
+ {
+  "id": "squash-and-stretch",
+  "en": {
+   "term": "squash and stretch",
+   "def": "Squishing and stretching a shape as it moves to show weight and bounce.",
+   "ex": "use squash and stretch on the bouncing logo"
+  },
+  "es": {
+   "term": "squash and stretch",
+   "def": "Aplastar y estirar una forma al moverse para mostrar peso y rebote.",
+   "ex": "usa squash and stretch en el logo que rebota"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "bouncy",
+   "cartoon",
+   "rubbery",
+   "elastic",
+   "jelly",
+   "playful animation"
+  ],
+  "lift": "Gives objects weight and elasticity."
+ },
+ {
+  "id": "parallax",
+  "en": {
+   "term": "parallax",
+   "def": "Layers moving at different speeds to fake depth.",
+   "ex": "add subtle parallax to the hero layers on scroll"
+  },
+  "es": {
+   "term": "parallax",
+   "def": "Capas que se mueven a distintas velocidades para simular profundidad.",
+   "ex": "agrega un parallax sutil a las capas del hero al hacer scroll"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "depth",
+   "3d feel",
+   "scroll effect",
+   "layers",
+   "immersive",
+   "background moves"
+  ],
+  "lift": "Adds depth through layered movement."
+ },
+ {
+  "id": "choreography",
+  "en": {
+   "term": "choreography",
+   "def": "Planning how several elements move together as one sequence.",
+   "ex": "choreograph the dashboard load: header, then cards, then charts"
+  },
+  "es": {
+   "term": "coreografía",
+   "def": "Planear cómo se mueven varios elementos juntos como una sola secuencia.",
+   "ex": "coreografía la carga del dashboard: header, luego tarjetas, luego gráficas"
+  },
+  "kind": "word",
+  "family": "motion",
+  "tags": [
+   "everything moves at once",
+   "sequence",
+   "order",
+   "messy animation",
+   "orchestrate",
+   "flow"
+  ],
+  "lift": "Gets ordered, purposeful sequences instead of everything moving at once."
+ },
+ {
+  "id": "follow-through",
+  "en": {
+   "term": "follow-through",
+   "def": "Parts that keep moving a bit after the main motion stops, like hair after a turn.",
+   "ex": "add follow-through to the drawer, a tiny settle at the end"
+  },
+  "es": {
+   "term": "acción continuada",
+   "def": "Partes que siguen moviéndose un poco cuando la acción principal termina, como el pelo tras un giro.",
+   "ex": "agrega acción continuada al cajón, que se asiente un poco al final"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "abrupt stop",
+   "settle",
+   "natural",
+   "overshoot",
+   "wobble",
+   "realistic"
+  ],
+  "lift": "Ends motions softly instead of with a hard stop."
+ },
+ {
+  "id": "stagger",
+  "en": {
+   "term": "stagger",
+   "def": "Starting each item's animation a little after the one before.",
+   "ex": "stagger the list items by 40ms"
+  },
+  "es": {
+   "term": "escalonar",
+   "def": "Empezar la animación de cada elemento un poco después del anterior.",
+   "ex": "escalona los items de la lista cada 40ms"
+  },
+  "kind": "word",
+  "family": "motion",
+  "tags": [
+   "one by one",
+   "cascade",
+   "list animation",
+   "sequence",
+   "wave",
+   "domino"
+  ],
+  "lift": "Creates a cascade that guides the eye down a list."
+ },
+ {
+  "id": "spring-physics",
+  "en": {
+   "term": "spring physics",
+   "def": "Animation driven by a fake spring, so it bounces and settles naturally.",
+   "ex": "use spring physics for the drag, not fixed durations"
+  },
+  "es": {
+   "term": "física de resorte",
+   "def": "Animación movida por un resorte simulado, que rebota y se asienta natural.",
+   "ex": "usa física de resorte para el arrastre, no duraciones fijas"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "bouncy",
+   "natural",
+   "springy",
+   "ios feel",
+   "organic",
+   "snappy"
+  ],
+  "lift": "Gets physical, interruptible motion that feels alive."
+ },
+ {
+  "id": "keyframe",
+  "en": {
+   "term": "keyframe",
+   "def": "A point in an animation where you set exactly how something looks.",
+   "ex": "three keyframes: hidden, overshoot, rest"
+  },
+  "es": {
+   "term": "fotograma clave",
+   "def": "Un punto de la animación donde defines exactamente cómo se ve algo.",
+   "ex": "tres fotogramas clave: oculto, se pasa, reposo"
+  },
+  "kind": "word",
+  "family": "motion",
+  "tags": [
+   "animation steps",
+   "timeline",
+   "start and end",
+   "css animation",
+   "poses",
+   "frames"
+  ],
+  "lift": "Makes the model define motion as clear poses."
+ },
+ {
+  "id": "shared-element-transition",
+  "en": {
+   "term": "shared element transition",
+   "def": "An element that smoothly travels from one screen to the next, like a photo expanding into detail view.",
+   "ex": "use a shared element transition from thumbnail to full photo"
+  },
+  "es": {
+   "term": "transición de elemento compartido",
+   "def": "Un elemento que viaja suave de una pantalla a otra, como una foto que se abre en detalle.",
+   "ex": "usa una transición de elemento compartido de la miniatura a la foto completa"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "smooth navigation",
+   "expand",
+   "morph",
+   "connected screens",
+   "magic move",
+   "continuity"
+  ],
+  "lift": "Connects screens so users don't lose their place."
+ },
+ {
+  "id": "reduced-motion",
+  "en": {
+   "term": "reduced motion",
+   "def": "A user setting that asks apps to tone down animation.",
+   "ex": "respect reduced motion: swap slides for fades"
+  },
+  "es": {
+   "term": "movimiento reducido",
+   "def": "Un ajuste del usuario que pide a las apps bajar las animaciones.",
+   "ex": "respeta el movimiento reducido: cambia deslizamientos por fundidos"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "motion sickness",
+   "accessibility",
+   "too much animation",
+   "dizzy",
+   "turn off",
+   "calm"
+  ],
+  "lift": "Adds an accessible version of every animation."
+ },
+ {
+  "id": "overshoot",
+  "en": {
+   "term": "overshoot",
+   "def": "Going slightly past the target then settling back.",
+   "ex": "a bit of overshoot when the modal pops in"
+  },
+  "es": {
+   "term": "sobrepaso",
+   "def": "Pasarse un poco del destino y luego volver.",
+   "ex": "un poco de sobrepaso cuando aparece el modal"
+  },
+  "kind": "word",
+  "family": "motion",
+  "tags": [
+   "bounce",
+   "pop",
+   "spring",
+   "lively",
+   "elastic",
+   "settle"
+  ],
+  "lift": "Adds liveliness to arrivals."
+ },
+ {
+  "id": "seamless-loop",
+  "en": {
+   "term": "seamless loop",
+   "def": "An animation whose end flows perfectly into its start.",
+   "ex": "make the background a seamless loop, no visible jump"
+  },
+  "es": {
+   "term": "loop perfecto",
+   "def": "Una animación cuyo final empata exacto con su inicio.",
+   "ex": "haz el fondo un loop perfecto, sin saltos"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "loop",
+   "repeat",
+   "background animation",
+   "gif",
+   "jump",
+   "infinite"
+  ],
+  "lift": "Makes repeating motion invisible at the seam."
+ },
+ {
+  "id": "scroll-driven-animation",
+  "en": {
+   "term": "scroll-driven animation",
+   "def": "Animation tied to scroll position instead of time.",
+   "ex": "make the story scroll-driven, the chart builds as you scroll"
+  },
+  "es": {
+   "term": "animación por scroll",
+   "def": "Animación ligada a la posición del scroll en lugar del tiempo.",
+   "ex": "haz la historia con animación por scroll, la gráfica se arma al bajar"
+  },
+  "kind": "concept",
+  "family": "motion",
+  "tags": [
+   "scrollytelling",
+   "on scroll",
+   "landing page",
+   "story page",
+   "reveal",
+   "apple page"
+  ],
+  "lift": "Lets the reader control the pace of an animation."
+ },
+ {
+  "id": "ambience",
+  "en": {
+   "term": "ambience",
+   "def": "The background sound of a place, like rain, traffic or a café.",
+   "ex": "add soft café ambience behind the focus timer"
+  },
+  "es": {
+   "term": "ambiente sonoro",
+   "def": "El sonido de fondo de un lugar, como lluvia, tráfico o un café.",
+   "ex": "pon un ambiente sonoro de café suave detrás del temporizador"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "background noise",
+   "atmosphere",
+   "rain sounds",
+   "cozy",
+   "immersive",
+   "vibe"
+  ],
+  "lift": "Adds a sense of place through background sound."
+ },
+ {
+  "id": "foley",
+  "en": {
+   "term": "foley",
+   "def": "Everyday sound effects recreated by hand, like footsteps or rustling clothes.",
+   "ex": "list the foley for this scene: boots, coat, door"
+  },
+  "es": {
+   "term": "foley",
+   "def": "Efectos de sonido cotidianos recreados a mano, como pasos o ropa que roza.",
+   "ex": "haz la lista de foley para esta escena: botas, abrigo, puerta"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "sound effects",
+   "footsteps",
+   "realistic sounds",
+   "sfx",
+   "film sound",
+   "details"
+  ],
+  "lift": "Gets specific, physical sound effects."
+ },
+ {
+  "id": "leitmotif",
+  "en": {
+   "term": "leitmotif",
+   "def": "A short tune tied to a character or idea that comes back.",
+   "ex": "give each faction a leitmotif"
+  },
+  "es": {
+   "term": "leitmotiv",
+   "def": "Una melodía corta ligada a un personaje o idea que vuelve a aparecer.",
+   "ex": "dale a cada facción un leitmotiv"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "theme song",
+   "recurring music",
+   "character theme",
+   "melody",
+   "signature",
+   "callback"
+  ],
+  "lift": "Ties music to meaning so it can return and evolve."
+ },
+ {
+  "id": "sonic-branding",
+  "en": {
+   "term": "sonic branding",
+   "def": "Using a consistent set of sounds as part of a brand, like a short logo jingle.",
+   "ex": "design sonic branding: a 2-second chime for success"
+  },
+  "es": {
+   "term": "identidad sonora",
+   "def": "Usar sonidos consistentes como parte de una marca, como un jingle corto.",
+   "ex": "diseña la identidad sonora: un chime de 2 segundos para el éxito"
+  },
+  "kind": "concept",
+  "family": "sound",
+  "tags": [
+   "jingle",
+   "brand sound",
+   "notification sound",
+   "audio logo",
+   "recognizable",
+   "signature sound"
+  ],
+  "lift": "Makes sounds consistent and recognizable."
+ },
+ {
+  "id": "earcon",
+  "en": {
+   "term": "earcon",
+   "def": "A short, abstract sound that signals an event, like a message ding.",
+   "ex": "design earcons for send, error and done"
+  },
+  "es": {
+   "term": "earcon",
+   "def": "Un sonido breve y abstracto que avisa de un evento, como el ding de un mensaje.",
+   "ex": "diseña earcons para enviar, error y listo"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "notification sound",
+   "ding",
+   "beep",
+   "ui sounds",
+   "alert",
+   "feedback sound"
+  ],
+  "lift": "Gets a small, consistent family of UI sounds."
+ },
+ {
+  "id": "stinger",
+  "en": {
+   "term": "stinger",
+   "def": "A short musical hit that punctuates a moment.",
+   "ex": "play a stinger when the level is cleared"
+  },
+  "es": {
+   "term": "stinger",
+   "def": "Un golpe musical corto que remarca un momento.",
+   "ex": "suena un stinger cuando se completa el nivel"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "sound hit",
+   "dramatic",
+   "punctuate",
+   "reveal",
+   "sting",
+   "victory"
+  ],
+  "lift": "Marks key moments with a short musical accent."
+ },
+ {
+  "id": "dynamic-range",
+  "en": {
+   "term": "dynamic range",
+   "def": "The gap between the quietest and loudest parts of audio.",
+   "ex": "keep a wide dynamic range, don't squash it"
+  },
+  "es": {
+   "term": "rango dinámico",
+   "def": "La diferencia entre lo más bajo y lo más fuerte de un audio.",
+   "ex": "mantén un rango dinámico amplio, no lo aplastes"
+  },
+  "kind": "concept",
+  "family": "sound",
+  "tags": [
+   "too loud",
+   "flat sound",
+   "quiet and loud",
+   "compression",
+   "punch",
+   "mix"
+  ],
+  "lift": "Preserves contrast between soft and loud moments."
+ },
+ {
+  "id": "timbre",
+  "en": {
+   "term": "timbre",
+   "def": "The color of a sound that makes a piano and a violin sound different on the same note.",
+   "ex": "warm timbre, like a felt piano"
+  },
+  "es": {
+   "term": "timbre",
+   "def": "El color de un sonido que hace que un piano y un violín suenen distinto en la misma nota.",
+   "ex": "timbre cálido, como un piano con fieltro"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "sound color",
+   "texture",
+   "warm",
+   "bright",
+   "instrument",
+   "tone"
+  ],
+  "lift": "Describes the character of sound, not just pitch or volume."
+ },
+ {
+  "id": "ducking",
+  "en": {
+   "term": "ducking",
+   "def": "Automatically lowering the music when someone speaks.",
+   "ex": "duck the music under the voiceover"
+  },
+  "es": {
+   "term": "ducking",
+   "def": "Bajar la música automáticamente cuando alguien habla.",
+   "ex": "aplica ducking a la música bajo la voz en off"
+  },
+  "kind": "concept",
+  "family": "sound",
+  "tags": [
+   "music too loud",
+   "voice",
+   "podcast",
+   "mix",
+   "cant hear",
+   "narration"
+  ],
+  "lift": "Keeps speech clear over music."
+ },
+ {
+  "id": "adaptive-music",
+  "en": {
+   "term": "adaptive music",
+   "def": "Music that changes in real time with what's happening.",
+   "ex": "make the music adaptive: calmer when exploring, tense in combat"
+  },
+  "es": {
+   "term": "música adaptativa",
+   "def": "Música que cambia en tiempo real según lo que pasa.",
+   "ex": "haz la música adaptativa: tranquila al explorar, tensa en combate"
+  },
+  "kind": "concept",
+  "family": "sound",
+  "tags": [
+   "dynamic music",
+   "reacts",
+   "game music",
+   "layers",
+   "mood shifts",
+   "interactive audio"
+  ],
+  "lift": "Ties music layers to game or app state."
+ },
+ {
+  "id": "lo-fi",
+  "en": {
+   "term": "lo-fi",
+   "def": "Deliberately warm and imperfect sound, with hiss, crackle and soft beats.",
+   "ex": "lo-fi beats, vinyl crackle, mellow"
+  },
+  "es": {
+   "term": "lo-fi",
+   "def": "Sonido cálido e imperfecto a propósito, con siseo, crujidos y ritmos suaves.",
+   "ex": "beats lo-fi, crujido de vinilo, tranquilo"
+  },
+  "kind": "word",
+  "family": "sound",
+  "tags": [
+   "chill",
+   "study music",
+   "vinyl",
+   "cozy",
+   "relaxed",
+   "warm"
+  ],
+  "lift": "Signals a warm, imperfect, relaxed sound."
+ },
+ {
+  "id": "sound-design",
+  "en": {
+   "term": "sound design",
+   "def": "Choosing and shaping every sound so it supports the feeling.",
+   "ex": "do the sound design for the app: taps, swipes, success"
+  },
+  "es": {
+   "term": "diseño sonoro",
+   "def": "Elegir y moldear cada sonido para que apoye la sensación.",
+   "ex": "haz el diseño sonoro de la app: toques, deslizamientos, éxito"
+  },
+  "kind": "concept",
+  "family": "sound",
+  "tags": [
+   "sounds",
+   "audio",
+   "sfx",
+   "feel",
+   "polish",
+   "immersive"
+  ],
+  "lift": "Treats sound as part of the experience, not an afterthought."
+ },
+ {
+  "id": "core-loop",
+  "en": {
+   "term": "core loop",
+   "def": "The main repeated cycle of actions a game is built around.",
+   "ex": "define the core loop: explore, loot, upgrade"
+  },
+  "es": {
+   "term": "bucle principal",
+   "def": "El ciclo principal de acciones que se repite en un juego.",
+   "ex": "define el bucle principal: explorar, saquear, mejorar"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "gameplay",
+   "what do you do",
+   "repeat",
+   "fun",
+   "game idea",
+   "addictive"
+  ],
+  "lift": "Focuses game design on the repeated action that makes it fun."
+ },
+ {
+  "id": "game-feel",
+  "en": {
+   "term": "game feel",
+   "def": "How good it feels to control something, moment to moment.",
+   "ex": "improve the game feel of the jump"
+  },
+  "es": {
+   "term": "sensación de juego",
+   "def": "Qué tan bien se siente controlar algo, momento a momento.",
+   "ex": "mejora la sensación de juego del salto"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "controls feel bad",
+   "floaty",
+   "responsive",
+   "tight controls",
+   "satisfying",
+   "clunky"
+  ],
+  "lift": "Focuses on responsiveness and feedback of controls."
+ },
+ {
+  "id": "juice",
+  "en": {
+   "term": "juice",
+   "def": "Extra feedback like shakes, particles and sounds that make actions feel great.",
+   "ex": "add juice: screen shake, sparks, a crunchy sound"
+  },
+  "es": {
+   "term": "juice",
+   "def": "Retroalimentación extra como sacudidas, partículas y sonidos que hacen que todo se sienta bien.",
+   "ex": "agrégale juice: sacudida de pantalla, chispas y un sonido crujiente"
+  },
+  "kind": "word",
+  "family": "creative",
+  "tags": [
+   "boring",
+   "satisfying",
+   "feels flat",
+   "more impact",
+   "polish",
+   "punchy"
+  ],
+  "lift": "Layers feedback on actions until they feel satisfying."
+ },
+ {
+  "id": "difficulty-curve",
+  "en": {
+   "term": "difficulty curve",
+   "def": "How the challenge grows as the player progresses.",
+   "ex": "smooth the difficulty curve, level 3 is a wall"
+  },
+  "es": {
+   "term": "curva de dificultad",
+   "def": "Cómo crece el reto a medida que el jugador avanza.",
+   "ex": "suaviza la curva de dificultad, el nivel 3 es un muro"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "too hard",
+   "too easy",
+   "progression",
+   "balance",
+   "frustrating",
+   "levels"
+  ],
+  "lift": "Paces challenge so players stay engaged."
+ },
+ {
+  "id": "flow-state",
+  "en": {
+   "term": "flow state",
+   "def": "Being so absorbed that time disappears, when challenge matches skill.",
+   "ex": "keep players in a flow state, no interruptions"
+  },
+  "es": {
+   "term": "estado de flow",
+   "def": "Estar tan concentrado que se pierde la noción del tiempo; pasa cuando el reto iguala a la habilidad.",
+   "ex": "mantén a los jugadores en estado de flow, sin interrupciones"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "in the zone",
+   "immersive",
+   "focused",
+   "addictive",
+   "lose track of time",
+   "engaging"
+  ],
+  "lift": "Balances challenge and skill and removes interruptions."
+ },
+ {
+  "id": "roguelike",
+  "en": {
+   "term": "roguelike",
+   "def": "A game where each run is randomly generated and death sends you back to the start.",
+   "ex": "make it a roguelike with short 10-minute runs"
+  },
+  "es": {
+   "term": "roguelike",
+   "def": "Un juego donde cada partida se genera al azar y morir te regresa al inicio.",
+   "ex": "hazlo un roguelike con partidas cortas de 10 minutos"
+  },
+  "kind": "word",
+  "family": "creative",
+  "tags": [
+   "random levels",
+   "permadeath",
+   "runs",
+   "replayable",
+   "dungeon",
+   "restart"
+  ],
+  "lift": "Signals random runs, permanent death and replayability."
+ },
+ {
+  "id": "procedural-generation",
+  "en": {
+   "term": "procedural generation",
+   "def": "Creating content with rules and randomness instead of by hand.",
+   "ex": "use procedural generation for the planets"
+  },
+  "es": {
+   "term": "generación procedural",
+   "def": "Crear contenido con reglas y azar en lugar de a mano.",
+   "ex": "usa generación procedural para los planetas"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "random maps",
+   "infinite",
+   "generate",
+   "variety",
+   "endless",
+   "no manual levels"
+  ],
+  "lift": "Swaps hand-made content for rule-based variety."
+ },
+ {
+  "id": "risk-reward",
+  "en": {
+   "term": "risk-reward",
+   "def": "Letting players choose bigger dangers for bigger prizes.",
+   "ex": "add a risk-reward choice: shortcut through the lava for double coins"
+  },
+  "es": {
+   "term": "riesgo-recompensa",
+   "def": "Dejar que el jugador elija más peligro a cambio de mejor premio.",
+   "ex": "agrega una decisión de riesgo-recompensa: atajo por la lava por doble moneda"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "choices",
+   "tension",
+   "gamble",
+   "interesting decisions",
+   "reward",
+   "challenge"
+  ],
+  "lift": "Adds meaningful decisions with stakes."
+ },
+ {
+  "id": "coyote-time",
+  "en": {
+   "term": "coyote time",
+   "def": "A tiny grace period that still lets you jump just after leaving a ledge.",
+   "ex": "add coyote time and jump buffering"
+  },
+  "es": {
+   "term": "coyote time",
+   "def": "Un pequeño margen que te deja saltar justo después de salir de una orilla.",
+   "ex": "agrega coyote time y buffer de salto"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "unfair jumps",
+   "platformer",
+   "controls",
+   "forgiving",
+   "missed jump",
+   "feels bad"
+  ],
+  "lift": "Makes controls forgiving in ways players feel but don't notice."
+ },
+ {
+  "id": "cozy-game",
+  "en": {
+   "term": "cozy game",
+   "def": "A gentle game about comfort, routine and small joys, with little pressure.",
+   "ex": "a cozy game about running a tea shop, no fail states"
+  },
+  "es": {
+   "term": "cozy game",
+   "def": "Un juego tranquilo de comodidad, rutina y pequeñas alegrías, sin mucha presión.",
+   "ex": "un cozy game sobre atender una tienda de té, sin forma de perder"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "relaxing",
+   "chill",
+   "wholesome",
+   "no stress",
+   "calm",
+   "stardew"
+  ],
+  "lift": "Sets a calm, low-pressure, warm design direction."
+ },
+ {
+  "id": "retrofuturism",
+  "en": {
+   "term": "retrofuturism",
+   "def": "Imagining the future the way people in the past pictured it.",
+   "ex": "1960s retrofuturism: chrome, rounded TVs, atomic shapes"
+  },
+  "es": {
+   "term": "retrofuturismo",
+   "def": "Imaginar el futuro como lo veía la gente del pasado.",
+   "ex": "retrofuturismo de los 60: cromo, teles redondeadas, formas atómicas"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "retro",
+   "vintage future",
+   "old sci fi",
+   "space age",
+   "nostalgic",
+   "jetsons"
+  ],
+  "lift": "Pins a specific nostalgic-futuristic look."
+ },
+ {
+  "id": "solarpunk",
+  "en": {
+   "term": "solarpunk",
+   "def": "A hopeful future style mixing nature, clean energy and community.",
+   "ex": "solarpunk city: vines on towers, solar sails, warm light"
+  },
+  "es": {
+   "term": "solarpunk",
+   "def": "Estilo de futuro esperanzador que mezcla naturaleza, energía limpia y comunidad.",
+   "ex": "ciudad solarpunk: enredaderas en torres, velas solares, luz cálida"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "hopeful",
+   "green future",
+   "nature tech",
+   "utopia",
+   "eco",
+   "optimistic"
+  ],
+  "lift": "Sets an optimistic, green, human future aesthetic."
+ },
+ {
+  "id": "vaporwave",
+  "en": {
+   "term": "vaporwave",
+   "def": "A retro internet style with pastel neon, old computers, statues and 80s-90s nostalgia.",
+   "ex": "vaporwave aesthetic, pink and teal, Greek busts"
+  },
+  "es": {
+   "term": "vaporwave",
+   "def": "Estilo retro de internet con neón pastel, computadoras viejas, estatuas y nostalgia de los 80 y 90.",
+   "ex": "estética vaporwave, rosa y turquesa, bustos griegos"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "retro internet",
+   "80s",
+   "neon pastel",
+   "aesthetic",
+   "nostalgia",
+   "synthwave"
+  ],
+  "lift": "Locks in a specific retro-internet palette and imagery."
+ },
+ {
+  "id": "maximalism",
+  "en": {
+   "term": "maximalism",
+   "def": "A style that embraces more: bold colors, patterns, layers and decoration.",
+   "ex": "go maximalist: clashing patterns, big type, layered stickers"
+  },
+  "es": {
+   "term": "maximalismo",
+   "def": "Estilo que abraza el exceso: colores fuertes, patrones, capas y decoración.",
+   "ex": "ve por el maximalismo: patrones que chocan, tipografía grande, stickers en capas"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "more is more",
+   "busy on purpose",
+   "colorful",
+   "loud",
+   "bold",
+   "not minimal"
+  ],
+  "lift": "Gives permission to go dense and decorative on purpose."
+ },
+ {
+  "id": "pastiche",
+  "en": {
+   "term": "pastiche",
+   "def": "A work that imitates the style of another artist or era as a tribute.",
+   "ex": "write it as a pastiche of 1940s noir"
+  },
+  "es": {
+   "term": "pastiche",
+   "def": "Una obra que imita el estilo de otro artista o época como homenaje.",
+   "ex": "escríbelo como pastiche del noir de los 40"
+  },
+  "kind": "word",
+  "family": "creative",
+  "tags": [
+   "in the style of",
+   "homage",
+   "imitate",
+   "retro",
+   "parody",
+   "inspired by"
+  ],
+  "lift": "Borrows a recognizable style deliberately."
+ },
+ {
+  "id": "creative-constraint",
+  "en": {
+   "term": "creative constraint",
+   "def": "A limit you choose on purpose to spark better ideas.",
+   "ex": "creative constraint: only two colors and one font"
+  },
+  "es": {
+   "term": "restricción creativa",
+   "def": "Un límite que eliges a propósito para provocar mejores ideas.",
+   "ex": "restricción creativa: solo dos colores y una fuente"
+  },
+  "kind": "concept",
+  "family": "creative",
+  "tags": [
+   "stuck",
+   "too many options",
+   "limit",
+   "challenge",
+   "inspire",
+   "focus"
+  ],
+  "lift": "Uses deliberate limits to push past generic output."
+ },
+ {
+  "id": "riff",
+  "en": {
+   "term": "riff",
+   "def": "A playful variation built on an existing idea.",
+   "ex": "riff on the logo, give me 10 wild variations"
+  },
+  "es": {
+   "term": "variación libre",
+   "def": "Una variación juguetona sobre una idea que ya existe.",
+   "ex": "haz variaciones libres del logo, dame 10 locas"
+  },
+  "kind": "word",
+  "family": "creative",
+  "tags": [
+   "variations",
+   "play with it",
+   "more ideas",
+   "remix",
+   "explore",
+   "alternatives"
+  ],
+  "lift": "Gets loose variations instead of one safe answer."
+ },
+ {
+  "id": "base-rate",
+  "en": {
+   "term": "base rate",
+   "def": "How common something is in general, before looking at the specific case.",
+   "ex": "what's the base rate for apps like this reaching 1k users?"
+  },
+  "es": {
+   "term": "tasa base",
+   "def": "Qué tan común es algo en general, antes de mirar el caso concreto.",
+   "ex": "¿cuál es la tasa base de apps así que llegan a mil usuarios?"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "how common",
+   "usually",
+   "typical",
+   "odds",
+   "realistic",
+   "normal rate"
+  ],
+  "lift": "Makes the model start from how often things usually happen."
+ },
+ {
+  "id": "outlier",
+  "en": {
+   "term": "outlier",
+   "def": "A value far away from the rest.",
+   "ex": "flag outliers before averaging"
+  },
+  "es": {
+   "term": "valor atípico",
+   "def": "Un valor muy alejado del resto.",
+   "ex": "marca los valores atípicos antes de promediar"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "weird value",
+   "spike",
+   "strange data",
+   "anomaly",
+   "skewed",
+   "extreme"
+  ],
+  "lift": "Gets unusual values flagged instead of silently averaged in."
+ },
+ {
+  "id": "median",
+  "en": {
+   "term": "median",
+   "def": "The middle value when everything is sorted; less fooled by extremes than the average.",
+   "ex": "report the median load time, not the mean"
+  },
+  "es": {
+   "term": "mediana",
+   "def": "El valor del medio al ordenar todo; los extremos lo engañan menos que al promedio.",
+   "ex": "reporta la mediana del tiempo de carga, no el promedio"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "average",
+   "typical",
+   "middle",
+   "skewed",
+   "fair number",
+   "mean"
+  ],
+  "lift": "Gets a typical value that outliers can't distort."
+ },
+ {
+  "id": "correlation-vs-causation",
+  "en": {
+   "term": "correlation vs causation",
+   "def": "Two things moving together doesn't mean one causes the other.",
+   "ex": "watch correlation vs causation, maybe dark mode users are just power users"
+  },
+  "es": {
+   "term": "correlación vs causalidad",
+   "def": "Que dos cosas se muevan juntas no significa que una cause la otra.",
+   "ex": "ojo con correlación vs causalidad, quizá los de modo oscuro son usuarios avanzados"
+  },
+  "kind": "phrase",
+  "family": "data",
+  "tags": [
+   "does it cause",
+   "related",
+   "because of",
+   "proof",
+   "coincidence",
+   "really"
+  ],
+  "lift": "Makes the model hold back from claiming causes from patterns."
+ },
+ {
+  "id": "sample-size",
+  "en": {
+   "term": "sample size",
+   "def": "How many cases you measured; too few and results are luck.",
+   "ex": "is the sample size big enough to trust this?"
+  },
+  "es": {
+   "term": "tamaño de muestra",
+   "def": "Cuántos casos mediste; con muy pocos, el resultado es suerte.",
+   "ex": "¿el tamaño de muestra es suficiente para confiar en esto?"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "enough data",
+   "only a few",
+   "trust results",
+   "small test",
+   "survey",
+   "how many"
+  ],
+  "lift": "Makes the model ask whether there is enough data to conclude."
+ },
+ {
+  "id": "cohort",
+  "en": {
+   "term": "cohort",
+   "def": "A group of users who share a starting point, like signing up the same week.",
+   "ex": "compare retention by weekly cohort"
+  },
+  "es": {
+   "term": "cohorte",
+   "def": "Un grupo de usuarios con un mismo punto de partida, como registrarse la misma semana.",
+   "ex": "compara la retención por cohorte semanal"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "groups",
+   "signup week",
+   "compare users",
+   "over time",
+   "segments",
+   "batch"
+  ],
+  "lift": "Gets fair comparisons over time by grouping users."
+ },
+ {
+  "id": "funnel",
+  "en": {
+   "term": "funnel",
+   "def": "The steps people go through toward a goal, and how many drop at each.",
+   "ex": "map the signup funnel and find the biggest drop"
+  },
+  "es": {
+   "term": "embudo",
+   "def": "Los pasos que sigue la gente hacia una meta y cuántos se caen en cada uno.",
+   "ex": "mapea el embudo de registro y encuentra la caída más grande"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "drop off",
+   "conversion",
+   "steps",
+   "where we lose people",
+   "checkout",
+   "signup"
+  ],
+  "lift": "Breaks a journey into steps and finds where people leave."
+ },
+ {
+  "id": "statistical-significance",
+  "en": {
+   "term": "statistical significance",
+   "def": "A check of whether a result is likely real or just chance.",
+   "ex": "is the A/B result statistically significant?"
+  },
+  "es": {
+   "term": "significancia estadística",
+   "def": "Una prueba de si un resultado es probablemente real o solo azar.",
+   "ex": "¿el resultado del A/B es estadísticamente significativo?"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "is it real",
+   "chance",
+   "ab test",
+   "luck",
+   "proof",
+   "trust"
+  ],
+  "lift": "Makes the model separate real effects from noise."
+ },
+ {
+  "id": "normalize",
+  "en": {
+   "term": "normalize",
+   "def": "Adjust numbers so they can be compared fairly, like per user or per day.",
+   "ex": "normalize revenue per active user before comparing"
+  },
+  "es": {
+   "term": "normalizar",
+   "def": "Ajustar números para compararlos de forma justa, por ejemplo por usuario o por día.",
+   "ex": "normaliza los ingresos por usuario activo antes de comparar"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "compare fairly",
+   "per user",
+   "scale",
+   "different sizes",
+   "percent",
+   "apples to apples"
+  ],
+  "lift": "Makes comparisons fair across different sizes."
+ },
+ {
+  "id": "signal-vs-noise",
+  "en": {
+   "term": "signal vs noise",
+   "def": "Separating the meaningful pattern from random variation.",
+   "ex": "what's signal vs noise in this week's dip?"
+  },
+  "es": {
+   "term": "señal vs ruido",
+   "def": "Separar el patrón que importa de la variación aleatoria.",
+   "ex": "¿qué es señal vs ruido en la caída de esta semana?"
+  },
+  "kind": "phrase",
+  "family": "data",
+  "tags": [
+   "random",
+   "does it matter",
+   "real trend",
+   "fluctuation",
+   "overreacting",
+   "pattern"
+  ],
+  "lift": "Keeps the model from overreacting to random wiggles."
+ },
+ {
+  "id": "leading-indicator",
+  "en": {
+   "term": "leading indicator",
+   "def": "A number that moves before the result you care about.",
+   "ex": "find a leading indicator for churn"
+  },
+  "es": {
+   "term": "indicador adelantado",
+   "def": "Un número que cambia antes que el resultado que te importa.",
+   "ex": "encuentra un indicador adelantado de churn"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "early warning",
+   "predict",
+   "before it happens",
+   "metric",
+   "signal",
+   "forecast"
+  ],
+  "lift": "Points to early signals you can act on."
+ },
+ {
+  "id": "proxy-metric",
+  "en": {
+   "term": "proxy metric",
+   "def": "A number you measure because the real thing is hard to measure.",
+   "ex": "time on page is a weak proxy metric for learning"
+  },
+  "es": {
+   "term": "métrica proxy",
+   "def": "Un número que mides porque lo real es difícil de medir.",
+   "ex": "el tiempo en la página es una métrica proxy débil del aprendizaje"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "cant measure",
+   "stand in",
+   "approximate",
+   "kpi",
+   "indirect",
+   "what to track"
+  ],
+  "lift": "Makes the model question whether a metric really tracks the goal."
+ },
+ {
+  "id": "long-tail",
+  "en": {
+   "term": "long tail",
+   "def": "Many rare items that together add up to a lot.",
+   "ex": "handle the long tail of weird file types"
+  },
+  "es": {
+   "term": "cola larga",
+   "def": "Muchos casos raros que juntos suman muchísimo.",
+   "ex": "maneja la cola larga de tipos de archivo raros"
+  },
+  "kind": "concept",
+  "family": "data",
+  "tags": [
+   "rare cases",
+   "many small",
+   "niche",
+   "edge",
+   "distribution",
+   "everything else"
+  ],
+  "lift": "Reminds the model that rare cases add up."
+ },
+ {
+  "id": "segment",
+  "en": {
+   "term": "segment",
+   "def": "Split users or data into groups that behave differently.",
+   "ex": "segment the results by country and device"
+  },
+  "es": {
+   "term": "segmentar",
+   "def": "Dividir usuarios o datos en grupos que se comportan distinto.",
+   "ex": "segmenta los resultados por país y dispositivo"
+  },
+  "kind": "word",
+  "family": "data",
+  "tags": [
+   "break down",
+   "by group",
+   "split",
+   "filter",
+   "compare",
+   "per country"
+  ],
+  "lift": "Gets results broken into meaningful groups."
+ },
+ {
+  "id": "inversion",
+  "en": {
+   "term": "inversion",
+   "def": "Solving a problem by asking how to guarantee failure, then avoiding that.",
+   "ex": "use inversion: how would we make this launch fail?"
+  },
+  "es": {
+   "term": "inversión",
+   "def": "Resolver un problema preguntando cómo garantizar el fracaso y luego evitarlo.",
+   "ex": "usa la inversión: ¿cómo haríamos fracasar este lanzamiento?"
+  },
+  "kind": "technique",
+  "family": "reasoning",
+  "tags": [
+   "what could go wrong",
+   "opposite",
+   "avoid mistakes",
+   "flip it",
+   "think backwards",
+   "failure"
+  ],
+  "lift": "Finds risks by imagining the opposite goal."
+ },
+ {
+  "id": "pre-mortem",
+  "en": {
+   "term": "pre-mortem",
+   "def": "Imagining the project already failed and explaining why, before you start.",
+   "ex": "run a pre-mortem on this plan"
+  },
+  "es": {
+   "term": "pre-mortem",
+   "def": "Imaginar que el proyecto ya fracasó y explicar por qué, antes de empezar.",
+   "ex": "haz un pre-mortem de este plan"
+  },
+  "kind": "technique",
+  "family": "reasoning",
+  "tags": [
+   "risks",
+   "what could go wrong",
+   "before we start",
+   "plan",
+   "failure",
+   "worry"
+  ],
+  "lift": "Surfaces risks early by assuming failure."
+ },
+ {
+  "id": "red-team",
+  "en": {
+   "term": "red team",
+   "def": "Attacking your own plan or system to find its weak spots.",
+   "ex": "red team my pitch, find every hole"
+  },
+  "es": {
+   "term": "red team",
+   "def": "Atacar tu propio plan o sistema para encontrar sus puntos débiles.",
+   "ex": "haz red team de mi pitch, encuentra todos los huecos"
+  },
+  "kind": "technique",
+  "family": "reasoning",
+  "tags": [
+   "poke holes",
+   "find weaknesses",
+   "attack",
+   "criticize",
+   "stress test",
+   "break it"
+  ],
+  "lift": "Switches the model from helper to adversary."
+ },
+ {
+  "id": "trade-off",
+  "en": {
+   "term": "trade-off",
+   "def": "Giving up some of one thing to get more of another.",
+   "ex": "spell out the trade-offs between speed and cost"
+  },
+  "es": {
+   "term": "trade-off",
+   "def": "Ceder un poco de una cosa para ganar más de otra.",
+   "ex": "detalla los trade-offs entre velocidad y costo"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "pros and cons",
+   "compromise",
+   "which is better",
+   "balance",
+   "cost",
+   "downside"
+  ],
+  "lift": "Makes the model name what each option sacrifices."
+ },
+ {
+  "id": "root-cause",
+  "en": {
+   "term": "root cause",
+   "def": "The deepest reason a problem happens, not just the symptom.",
+   "ex": "find the root cause, not a patch"
+  },
+  "es": {
+   "term": "causa raíz",
+   "def": "La razón más profunda de un problema, no solo el síntoma.",
+   "ex": "encuentra la causa raíz, no un parche"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "why does it happen",
+   "keeps happening",
+   "real problem",
+   "symptom",
+   "fix properly",
+   "debug"
+  ],
+  "lift": "Digs past symptoms to the underlying cause."
+ },
+ {
+  "id": "five-whys",
+  "en": {
+   "term": "five whys",
+   "def": "Asking why again and again (about five times) to reach the real cause.",
+   "ex": "do the five whys on the outage"
+  },
+  "es": {
+   "term": "cinco porqués",
+   "def": "Preguntar por qué una y otra vez (unas cinco) hasta llegar a la causa real.",
+   "ex": "aplica los cinco porqués a la caída"
+  },
+  "kind": "technique",
+  "family": "reasoning",
+  "tags": [
+   "dig deeper",
+   "why",
+   "real reason",
+   "postmortem",
+   "cause",
+   "keep asking"
+  ],
+  "lift": "Walks a chain of causes instead of stopping at the first."
+ },
+ {
+  "id": "opportunity-cost",
+  "en": {
+   "term": "opportunity cost",
+   "def": "What you give up by choosing one option over the next best.",
+   "ex": "what's the opportunity cost of building this ourselves?"
+  },
+  "es": {
+   "term": "costo de oportunidad",
+   "def": "Lo que pierdes al elegir una opción en lugar de la siguiente mejor.",
+   "ex": "¿cuál es el costo de oportunidad de hacerlo nosotros?"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "worth it",
+   "instead",
+   "what we lose",
+   "time",
+   "prioritize",
+   "build or buy"
+  ],
+  "lift": "Makes the model weigh the alternative you didn't pick."
+ },
+ {
+  "id": "bayesian-update",
+  "en": {
+   "term": "Bayesian update",
+   "def": "Changing how sure you are in proportion to new evidence.",
+   "ex": "do a Bayesian update after these test results"
+  },
+  "es": {
+   "term": "actualización bayesiana",
+   "def": "Ajustar qué tan seguro estás según la nueva evidencia.",
+   "ex": "haz una actualización bayesiana con estos resultados"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "new info",
+   "change my mind",
+   "evidence",
+   "how sure now",
+   "update",
+   "probability"
+  ],
+  "lift": "Gets beliefs adjusted step by step to evidence."
+ },
+ {
+  "id": "systems-thinking",
+  "en": {
+   "term": "systems thinking",
+   "def": "Looking at how parts connect and affect each other over time.",
+   "ex": "use systems thinking: how does pricing affect support load?"
+  },
+  "es": {
+   "term": "pensamiento sistémico",
+   "def": "Mirar cómo se conectan las partes y cómo se afectan con el tiempo.",
+   "ex": "usa pensamiento sistémico: ¿cómo afecta el precio a la carga de soporte?"
+  },
+  "kind": "concept",
+  "family": "reasoning",
+  "tags": [
+   "big picture",
+   "connections",
+   "how it all fits",
+   "loops",
+   "ecosystem",
+   "holistic"
+  ],
+  "lift": "Makes the model trace connections and feedback loops."
+ },
+ {
+  "id": "heuristic",
+  "en": {
+   "term": "heuristic",
+   "def": "A rule of thumb that is usually good enough.",
+   "ex": "give me a heuristic for when to split a component"
+  },
+  "es": {
+   "term": "heurística",
+   "def": "Una regla práctica que casi siempre funciona.",
+   "ex": "dame una heurística para saber cuándo dividir un componente"
+  },
+  "kind": "word",
+  "family": "reasoning",
+  "tags": [
+   "rule of thumb",
+   "shortcut",
+   "quick rule",
+   "guideline",
+   "when to",
+   "tip"
+  ],
+  "lift": "Gets a practical rule instead of a full theory."
+ },
+ {
+  "id": "verbatim",
+  "en": {
+   "term": "verbatim",
+   "def": "Word for word, exactly as written.",
+   "ex": "quote the error message verbatim"
+  },
+  "es": {
+   "term": "textual",
+   "def": "Palabra por palabra, exactamente como está escrito.",
+   "ex": "cita el mensaje de error textual"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "exact words",
+   "copy exactly",
+   "dont change",
+   "quote",
+   "word for word",
+   "as is"
+  ],
+  "lift": "Stops the model from paraphrasing."
+ },
+ {
+  "id": "explicit",
+  "en": {
+   "term": "explicit",
+   "def": "Stated clearly and fully, with nothing left to guess.",
+   "ex": "make every assumption explicit"
+  },
+  "es": {
+   "term": "explícito",
+   "def": "Dicho de forma clara y completa, sin nada que adivinar.",
+   "ex": "haz explícita cada suposición"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "spell it out",
+   "clear",
+   "dont assume",
+   "say it",
+   "obvious",
+   "detailed"
+  ],
+  "lift": "Makes the model state what it would otherwise imply."
+ },
+ {
+  "id": "exhaustive",
+  "en": {
+   "term": "exhaustive",
+   "def": "Covering every case, leaving nothing out.",
+   "ex": "give me an exhaustive list of states the button can be in"
+  },
+  "es": {
+   "term": "exhaustivo",
+   "def": "Que cubre todos los casos sin dejar nada fuera.",
+   "ex": "dame una lista exhaustiva de estados del botón"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "complete",
+   "all of them",
+   "everything",
+   "dont miss",
+   "full list",
+   "every case"
+  ],
+  "lift": "Asks for full coverage, not just the main items."
+ },
+ {
+  "id": "nuance",
+  "en": {
+   "term": "nuance",
+   "def": "Small but important differences in meaning or situation.",
+   "ex": "keep the nuance, don't flatten it into yes or no"
+  },
+  "es": {
+   "term": "matiz",
+   "def": "Diferencias pequeñas pero importantes de significado o situación.",
+   "ex": "conserva los matices, no lo reduzcas a sí o no"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "subtle",
+   "its complicated",
+   "not black and white",
+   "depth",
+   "detail",
+   "gray area"
+  ],
+  "lift": "Keeps subtle distinctions instead of oversimplifying."
+ },
+ {
+  "id": "quantify",
+  "en": {
+   "term": "quantify",
+   "def": "Put a number on it.",
+   "ex": "quantify faster: how many ms?"
+  },
+  "es": {
+   "term": "cuantificar",
+   "def": "Ponerle un número.",
+   "ex": "cuantifica más rápido: ¿cuántos ms?"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "how much",
+   "numbers",
+   "measure",
+   "exactly",
+   "vague",
+   "specific"
+  ],
+  "lift": "Turns vague adjectives into numbers."
+ },
+ {
+  "id": "scope",
+  "en": {
+   "term": "scope",
+   "def": "The exact boundaries of what's included in a task.",
+   "ex": "scope: only the login page, nothing else"
+  },
+  "es": {
+   "term": "alcance",
+   "def": "Los límites exactos de lo que incluye una tarea.",
+   "ex": "alcance: solo la página de login, nada más"
+  },
+  "kind": "concept",
+  "family": "precision",
+  "tags": [
+   "only this",
+   "dont touch",
+   "boundaries",
+   "limit",
+   "what to change",
+   "focus"
+  ],
+  "lift": "Fences the task so the model stays inside it."
+ },
+ {
+  "id": "specific",
+  "en": {
+   "term": "specific",
+   "def": "Exact and concrete, not general.",
+   "ex": "be specific: name the file and the line"
+  },
+  "es": {
+   "term": "específico",
+   "def": "Exacto y concreto, no general.",
+   "ex": "sé específico: di el archivo y la línea"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "vague",
+   "generic",
+   "concrete",
+   "exactly",
+   "details",
+   "examples"
+  ],
+  "lift": "Pushes the model to concrete names, numbers and examples."
+ },
+ {
+  "id": "literal",
+  "en": {
+   "term": "literal",
+   "def": "Taking words at their exact meaning, nothing more.",
+   "ex": "interpret my list literally, don't add steps"
+  },
+  "es": {
+   "term": "literal",
+   "def": "Tomar las palabras en su sentido exacto, nada más.",
+   "ex": "interpreta mi lista de forma literal, no agregues pasos"
+  },
+  "kind": "word",
+  "family": "precision",
+  "tags": [
+   "exactly what i said",
+   "no interpretation",
+   "strict",
+   "dont improvise",
+   "as written",
+   "precisely"
+  ],
+  "lift": "Stops the model from reading between the lines."
+ },
+ {
+  "id": "tldr",
+  "en": {
+   "term": "TL;DR",
+   "def": "A one- or two-line summary at the top for people in a hurry.",
+   "ex": "start with a TL;DR"
+  },
+  "es": {
+   "term": "TL;DR",
+   "def": "Un resumen de una o dos líneas arriba para quien tiene prisa.",
+   "ex": "empieza con un TL;DR"
+  },
+  "kind": "phrase",
+  "family": "structure",
+  "tags": [
+   "summary",
+   "too long",
+   "short version",
+   "quick read",
+   "top",
+   "busy"
+  ],
+  "lift": "Puts the short version first."
+ },
+ {
+  "id": "bluf",
+  "en": {
+   "term": "BLUF",
+   "def": "Bottom line up front: put the conclusion first, details after.",
+   "ex": "write the update BLUF"
+  },
+  "es": {
+   "term": "BLUF",
+   "def": "Lo importante primero: la conclusión arriba y los detalles después.",
+   "ex": "escribe la actualización en formato BLUF"
+  },
+  "kind": "concept",
+  "family": "structure",
+  "tags": [
+   "conclusion first",
+   "get to the point",
+   "executive",
+   "answer first",
+   "direct",
+   "email"
+  ],
+  "lift": "Leads with the answer, then supports it."
+ },
+ {
+  "id": "inverted-pyramid",
+  "en": {
+   "term": "inverted pyramid",
+   "def": "Most important information first, then less and less important details.",
+   "ex": "structure the article as an inverted pyramid"
+  },
+  "es": {
+   "term": "pirámide invertida",
+   "def": "Lo más importante primero y luego detalles cada vez menos importantes.",
+   "ex": "estructura el artículo en pirámide invertida"
+  },
+  "kind": "concept",
+  "family": "structure",
+  "tags": [
+   "news style",
+   "important first",
+   "article",
+   "order",
+   "priority",
+   "journalism"
+  ],
+  "lift": "Orders content by importance."
+ },
+ {
+  "id": "scannable",
+  "en": {
+   "term": "scannable",
+   "def": "Easy to skim, with headings, short paragraphs and bullets.",
+   "ex": "make the docs scannable"
+  },
+  "es": {
+   "term": "fácil de escanear",
+   "def": "Fácil de recorrer con la vista, con títulos, párrafos cortos y viñetas.",
+   "ex": "haz la documentación fácil de escanear"
+  },
+  "kind": "word",
+  "family": "structure",
+  "tags": [
+   "wall of text",
+   "skim",
+   "headings",
+   "bullets",
+   "readable",
+   "too dense"
+  ],
+  "lift": "Breaks text into skimmable chunks."
+ },
+ {
+  "id": "chunking",
+  "en": {
+   "term": "chunking",
+   "def": "Grouping information into small, digestible pieces.",
+   "ex": "chunk the tutorial into 5-minute steps"
+  },
+  "es": {
+   "term": "agrupar en bloques",
+   "def": "Juntar información en piezas pequeñas y fáciles de digerir.",
+   "ex": "agrupa el tutorial en bloques de 5 minutos"
+  },
+  "kind": "concept",
+  "family": "structure",
+  "tags": [
+   "too much at once",
+   "break up",
+   "steps",
+   "digestible",
+   "overwhelming",
+   "sections"
+  ],
+  "lift": "Splits big content into digestible units."
+ },
+ {
+  "id": "parallel-structure",
+  "en": {
+   "term": "parallel structure",
+   "def": "Using the same grammatical pattern for items in a list.",
+   "ex": "use parallel structure in the bullet list, all starting with verbs"
+  },
+  "es": {
+   "term": "estructura paralela",
+   "def": "Usar el mismo patrón gramatical en los elementos de una lista.",
+   "ex": "usa estructura paralela en la lista, que todas empiecen con verbo"
+  },
+  "kind": "concept",
+  "family": "structure",
+  "tags": [
+   "consistent bullets",
+   "list",
+   "messy list",
+   "same format",
+   "clean",
+   "readable"
+  ],
+  "lift": "Makes lists consistent and easy to read."
+ },
+ {
+  "id": "signposting",
+  "en": {
+   "term": "signposting",
+   "def": "Phrases that tell the reader where they are and what's next.",
+   "ex": "add signposting between sections"
+  },
+  "es": {
+   "term": "señalización",
+   "def": "Frases que le dicen al lector dónde está y qué sigue.",
+   "ex": "agrega señalización entre secciones"
+  },
+  "kind": "word",
+  "family": "structure",
+  "tags": [
+   "lost",
+   "flow",
+   "transitions",
+   "guide reader",
+   "next",
+   "connect"
+  ],
+  "lift": "Adds guidance so readers never get lost."
+ },
+ {
+  "id": "pyramid-principle",
+  "en": {
+   "term": "pyramid principle",
+   "def": "Start with the main idea, then group supporting arguments under it.",
+   "ex": "organize the memo with the pyramid principle"
+  },
+  "es": {
+   "term": "principio de la pirámide",
+   "def": "Empieza con la idea principal y agrupa debajo los argumentos que la sostienen.",
+   "ex": "organiza el memo con el principio de la pirámide"
+  },
+  "kind": "concept",
+  "family": "structure",
+  "tags": [
+   "argument",
+   "persuasive",
+   "memo",
+   "consulting",
+   "logic",
+   "organize"
+  ],
+  "lift": "Gets a top-down argument tree."
+ },
+ {
+  "id": "outline",
+  "en": {
+   "term": "outline",
+   "def": "A skeleton of headings and points before writing the full text.",
+   "ex": "give me an outline first, then wait"
+  },
+  "es": {
+   "term": "esquema",
+   "def": "El esqueleto de títulos y puntos antes de escribir el texto completo.",
+   "ex": "dame primero un esquema y espera"
+  },
+  "kind": "word",
+  "family": "structure",
+  "tags": [
+   "plan",
+   "structure",
+   "skeleton",
+   "headings",
+   "before writing",
+   "sections"
+  ],
+  "lift": "Gets structure approved before full drafting."
+ },
+ {
+  "id": "constraints",
+  "en": {
+   "term": "constraints",
+   "def": "Hard limits the result must respect, like budget, length or tools.",
+   "ex": "constraints: no new libraries, under 200 lines"
+  },
+  "es": {
+   "term": "restricciones",
+   "def": "Límites firmes que el resultado debe respetar, como presupuesto, largo o herramientas.",
+   "ex": "restricciones: nada de librerías nuevas, menos de 200 líneas"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "limits",
+   "rules",
+   "must not",
+   "only use",
+   "budget",
+   "requirements"
+  ],
+  "lift": "Narrows the solution space to what you can actually use."
+ },
+ {
+  "id": "acceptance-criteria",
+  "en": {
+   "term": "acceptance criteria",
+   "def": "A checklist of conditions that must be true for the work to count as right.",
+   "ex": "acceptance criteria: loads in 1s, works offline, passes tests"
+  },
+  "es": {
+   "term": "criterios de aceptación",
+   "def": "Lista de condiciones que deben cumplirse para que el trabajo cuente como correcto.",
+   "ex": "criterios de aceptación: carga en 1s, funciona offline, pasa los tests"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "when is it done",
+   "requirements",
+   "checklist",
+   "what good looks like",
+   "test",
+   "success"
+  ],
+  "lift": "Gives the model a concrete target to check against."
+ },
+ {
+  "id": "definition-of-done",
+  "en": {
+   "term": "definition of done",
+   "def": "An agreed list of what finished means, so nothing gets called done too early.",
+   "ex": "definition of done: tests pass, docs updated, no console errors"
+  },
+  "es": {
+   "term": "definición de terminado",
+   "def": "Lista acordada de lo que significa terminado, para que nada se dé por hecho antes de tiempo.",
+   "ex": "definición de terminado: tests pasan, docs actualizadas, sin errores en consola"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "finished",
+   "half done",
+   "complete",
+   "stop",
+   "checklist",
+   "quality"
+  ],
+  "lift": "Stops the model from declaring victory early."
+ },
+ {
+  "id": "few-shot",
+  "en": {
+   "term": "few-shot",
+   "def": "Showing a few examples of what you want before asking for more.",
+   "ex": "few-shot: here are 3 good taglines, write 10 like them"
+  },
+  "es": {
+   "term": "few-shot",
+   "def": "Mostrar algunos ejemplos de lo que quieres antes de pedir más.",
+   "ex": "few-shot: aquí van 3 buenos slogans, escribe 10 parecidos"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "examples",
+   "like this",
+   "same style",
+   "sample",
+   "pattern",
+   "show it"
+  ],
+  "lift": "Teaches format and style by example."
+ },
+ {
+  "id": "persona",
+  "en": {
+   "term": "persona",
+   "def": "A role you ask the AI to take on, like a senior editor or a skeptical investor.",
+   "ex": "persona: you're a skeptical seed investor"
+  },
+  "es": {
+   "term": "persona",
+   "def": "Un papel que le pides a la IA, como editor senior o inversionista escéptico.",
+   "ex": "persona: eres un inversionista semilla escéptico"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "act as",
+   "role",
+   "pretend",
+   "expert",
+   "point of view",
+   "character"
+  ],
+  "lift": "Shifts the model's knowledge, priorities and voice to a role."
+ },
+ {
+  "id": "chain-of-verification",
+  "en": {
+   "term": "chain of verification",
+   "def": "Have the model draft, list questions to check its claims, answer them, then fix.",
+   "ex": "use a chain of verification before giving the final answer"
+  },
+  "es": {
+   "term": "cadena de verificación",
+   "def": "Que el modelo haga un borrador, liste preguntas para revisar sus afirmaciones, las responda y corrija.",
+   "ex": "usa una cadena de verificación antes de dar la respuesta final"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "double check",
+   "fact check",
+   "verify",
+   "accurate",
+   "hallucination",
+   "make sure"
+  ],
+  "lift": "Adds a self-check pass that catches made-up claims."
+ },
+ {
+  "id": "ask-clarifying-questions-first",
+  "en": {
+   "term": "ask clarifying questions first",
+   "def": "Tell the AI to ask what's unclear before it starts working.",
+   "ex": "ask clarifying questions first, then wait for my answers"
+  },
+  "es": {
+   "term": "pregunta antes de empezar",
+   "def": "Pedirle a la IA que pregunte lo que no está claro antes de ponerse a trabajar.",
+   "ex": "pregúntame lo que no esté claro antes de empezar y espera mis respuestas"
+  },
+  "kind": "phrase",
+  "family": "collaboration",
+  "tags": [
+   "not sure what i want",
+   "vague idea",
+   "ask me",
+   "before you start",
+   "understand me",
+   "questions"
+  ],
+  "lift": "Swaps guessing for a short interview before work begins."
+ },
+ {
+  "id": "rubric",
+  "en": {
+   "term": "rubric",
+   "def": "A scoring guide with criteria for judging quality.",
+   "ex": "score each draft against this rubric: clarity, tone, length"
+  },
+  "es": {
+   "term": "rúbrica",
+   "def": "Guía de evaluación con criterios para juzgar la calidad.",
+   "ex": "califica cada borrador con esta rúbrica: claridad, tono, largo"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "grade",
+   "score",
+   "evaluate",
+   "criteria",
+   "judge",
+   "compare drafts"
+  ],
+  "lift": "Makes judgments consistent and explainable."
+ },
+ {
+  "id": "guardrails",
+  "en": {
+   "term": "guardrails",
+   "def": "Rules that keep the AI from going where it shouldn't.",
+   "ex": "guardrails: never delete files, never touch prod config"
+  },
+  "es": {
+   "term": "guardrails",
+   "def": "Reglas que evitan que la IA vaya a donde no debe.",
+   "ex": "guardrails: nunca borres archivos, nunca toques la config de producción"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "dont do",
+   "safety",
+   "never",
+   "limits",
+   "protect",
+   "rules"
+  ],
+  "lift": "Sets firm no-go zones."
+ },
+ {
+  "id": "non-goals",
+  "en": {
+   "term": "non-goals",
+   "def": "Things you've decided this work will not try to do.",
+   "ex": "non-goals: no mobile app, no payments yet"
+  },
+  "es": {
+   "term": "no-objetivos",
+   "def": "Cosas que decidiste que este trabajo no va a intentar hacer.",
+   "ex": "no-objetivos: nada de app móvil ni pagos por ahora"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "not now",
+   "out of scope",
+   "dont build",
+   "later",
+   "exclude",
+   "not doing"
+  ],
+  "lift": "Prevents the model from wandering into excluded work."
+ },
+ {
+  "id": "think-step-by-step",
+  "en": {
+   "term": "think step by step",
+   "def": "Asking the AI to reason through the problem in steps before answering.",
+   "ex": "think step by step, then give the final answer"
+  },
+  "es": {
+   "term": "piensa paso a paso",
+   "def": "Pedir a la IA que razone el problema por pasos antes de responder.",
+   "ex": "piensa paso a paso y luego da la respuesta final"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "reasoning",
+   "show work",
+   "logic",
+   "math",
+   "careful",
+   "walk through"
+  ],
+  "lift": "Gets visible, careful reasoning on hard problems."
+ },
+ {
+  "id": "self-critique",
+  "en": {
+   "term": "self-critique",
+   "def": "Having the AI review and improve its own draft.",
+   "ex": "write it, critique it harshly, then rewrite"
+  },
+  "es": {
+   "term": "autocrítica",
+   "def": "Que la IA revise y mejore su propio borrador.",
+   "ex": "escríbelo, critícalo con dureza y reescríbelo"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "review your work",
+   "improve",
+   "second pass",
+   "better version",
+   "polish",
+   "feedback"
+  ],
+  "lift": "Adds a built-in revision loop."
+ },
+ {
+  "id": "output-format",
+  "en": {
+   "term": "output format",
+   "def": "The exact shape the answer should come in, like JSON, a table or bullets.",
+   "ex": "output format: a markdown table with 3 columns"
+  },
+  "es": {
+   "term": "formato de salida",
+   "def": "La forma exacta en que debe venir la respuesta, como JSON, tabla o viñetas.",
+   "ex": "formato de salida: una tabla markdown de 3 columnas"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "json",
+   "table",
+   "format",
+   "structure",
+   "template",
+   "how to answer"
+  ],
+  "lift": "Gets answers you can paste or parse directly."
+ },
+ {
+  "id": "state-your-assumptions",
+  "en": {
+   "term": "state your assumptions",
+   "def": "Ask the AI to list what it's assuming before acting on it.",
+   "ex": "state your assumptions before you write code"
+  },
+  "es": {
+   "term": "di tus supuestos",
+   "def": "Pedirle a la IA que liste lo que está suponiendo antes de actuar.",
+   "ex": "di tus supuestos antes de escribir código"
+  },
+  "kind": "phrase",
+  "family": "collaboration",
+  "tags": [
+   "guessing",
+   "assumptions",
+   "what did you assume",
+   "unclear",
+   "check first",
+   "transparent"
+  ],
+  "lift": "Surfaces hidden guesses so you can correct them early."
+ },
+ {
+  "id": "minimal-diff",
+  "en": {
+   "term": "minimal diff",
+   "def": "The smallest change that solves the problem.",
+   "ex": "make a minimal diff, don't reformat anything"
+  },
+  "es": {
+   "term": "diff mínimo",
+   "def": "El cambio más pequeño que resuelve el problema.",
+   "ex": "haz un diff mínimo, no reformatees nada"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "small change",
+   "dont rewrite",
+   "only fix",
+   "touch less",
+   "surgical",
+   "keep the rest"
+  ],
+  "lift": "Keeps edits small and reviewable."
+ },
+ {
+  "id": "exemplar",
+  "en": {
+   "term": "exemplar",
+   "def": "One great example that shows the quality and style you want.",
+   "ex": "here's an exemplar, match its tone and length"
+  },
+  "es": {
+   "term": "ejemplo modelo",
+   "def": "Un ejemplo excelente que muestra la calidad y el estilo que buscas.",
+   "ex": "aquí va un ejemplo modelo, iguala su tono y largo"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "like this one",
+   "reference",
+   "example",
+   "template",
+   "model answer",
+   "match this"
+  ],
+  "lift": "Anchors quality and style to a concrete sample."
+ },
+ {
+  "id": "hallucination",
+  "en": {
+   "term": "hallucination",
+   "def": "When an AI states something made-up as if it were true.",
+   "ex": "if you don't know, say so; no hallucinations"
+  },
+  "es": {
+   "term": "alucinación",
+   "def": "Cuando una IA afirma algo inventado como si fuera cierto.",
+   "ex": "si no sabes, dilo; nada de alucinaciones"
+  },
+  "kind": "word",
+  "family": "collaboration",
+  "tags": [
+   "made up",
+   "fake",
+   "invented",
+   "wrong facts",
+   "lying",
+   "fabricated"
+  ],
+  "lift": "Gives permission to say I don't know."
+ },
+ {
+  "id": "plan-before-code",
+  "en": {
+   "term": "plan before code",
+   "def": "Ask for a plan, review it, and only then let the AI build.",
+   "ex": "plan before code: give me the steps and wait for my ok"
+  },
+  "es": {
+   "term": "plan antes de código",
+   "def": "Pedir un plan, revisarlo y solo entonces dejar que la IA construya.",
+   "ex": "plan antes de código: dame los pasos y espera mi ok"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "dont start yet",
+   "plan first",
+   "approach",
+   "check with me",
+   "steps",
+   "think first"
+  ],
+  "lift": "Adds a checkpoint before the model commits to an approach."
+ },
+ {
+  "id": "context-window",
+  "en": {
+   "term": "context window",
+   "def": "How much text the AI can keep in mind at once.",
+   "ex": "this won't fit the context window, summarize each file first"
+  },
+  "es": {
+   "term": "ventana de contexto",
+   "def": "Cuánto texto puede tener la IA en mente a la vez.",
+   "ex": "esto no cabe en la ventana de contexto, resume cada archivo primero"
+  },
+  "kind": "concept",
+  "family": "collaboration",
+  "tags": [
+   "too long",
+   "forgets",
+   "memory",
+   "long document",
+   "token limit",
+   "lost track"
+  ],
+  "lift": "Makes you and the model plan around memory limits."
+ },
+ {
+  "id": "divergent-then-convergent",
+  "en": {
+   "term": "divergent then convergent",
+   "def": "First generate many wild options, then narrow down to the best.",
+   "ex": "go divergent then convergent: 20 ideas, then pick 3"
+  },
+  "es": {
+   "term": "divergir y luego converger",
+   "def": "Primero generar muchas opciones locas y luego reducir a las mejores.",
+   "ex": "diverge y luego converge: 20 ideas y luego elige 3"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "brainstorm",
+   "many ideas",
+   "then choose",
+   "options",
+   "creative",
+   "narrow down"
+  ],
+  "lift": "Separates idea generation from judgment."
+ },
+ {
+  "id": "rubber-duck",
+  "en": {
+   "term": "rubber duck",
+   "def": "Explaining a problem step by step out loud to spot the mistake yourself.",
+   "ex": "be my rubber duck, just ask questions while I explain"
+  },
+  "es": {
+   "term": "patito de hule",
+   "def": "Explicar un problema paso a paso en voz alta para encontrar el error tú mismo.",
+   "ex": "sé mi patito de hule, solo hazme preguntas mientras explico"
+  },
+  "kind": "technique",
+  "family": "collaboration",
+  "tags": [
+   "help me think",
+   "talk it through",
+   "listen",
+   "debug",
+   "stuck",
+   "explain"
+  ],
+  "lift": "Turns the model into a listener that asks, not tells."
+ }
+]

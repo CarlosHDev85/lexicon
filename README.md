@@ -42,6 +42,21 @@ The `language` option sets the language of the pane (buttons, hints, toasts) and
 
 `en-es` keeps both words with the Spanish definition: it's for Spanish speakers learning the English terms models know best. You pick the option when you install, and can change it later in the plugin's settings. Changing it switches the starter words you haven't edited; anything you edited or added stays as it is.
 
+## Lexicon in Claude: the shareable version
+
+There is also a version of Lexicon that runs as a Claude artifact, so anyone with the link can use it in claude.ai, on their own Claude plan, with nothing to install:
+
+1. **Vent.** Type or dictate what you want to make, as messy as it comes out.
+2. **Read me.** Lexicon reads your intent (what you want, the vibe, what you left unsaid) and hands you 12 to 14 words, concepts and techniques, each with a plain definition, why it fits *your* prompt, and an example inside *your* prompt. Words from the shelf (258 curated entries) show up while you type, before any model call.
+3. **Pick** the ones that resonate. They are kept in *My words*, so your vocabulary grows every time.
+4. **Weave.** Claude rewrites your prompt with the words you picked, keeping your voice, intent, language and length. See the changes, edit, undo, copy, or have it read aloud to your agent.
+
+English, Spanish, or Auto (follows the language you type in). The code is in `artifact/`.
+
+## One brain for both
+
+The mod and the artifact share `shared/`: the word corpus (`shared/brain/lexicon.json`), the intent-reading and rewrite prompts with their parsers (`shared/brain/prompts.js`), the playbook behind them (`shared/brain/PLAYBOOK.md`), eval cases, and the visual tokens (`shared/design/`). See `shared/brain/CONTRACT.md`.
+
 ## Install
 
 At the prompt of a terminal Claude Code session:
