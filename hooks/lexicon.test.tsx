@@ -297,6 +297,12 @@ test('picked words are marked where they sit, inflected or not', () => {
   const text = 'Keep it disambiguated, with zero regressions. Usa una jerarquía visual clara.'
   const found = marks(text, ['disambiguate', 'regression', 'jerarquía visual', 'bento grid'])
   expect(found.map(m => text.slice(m.start, m.end))).toEqual(['disambiguated', 'regressions', 'jerarquía visual'])
+  // Spanish verbs and plurals inside a term, accents or none
+  const es = 'quiero que refactorices esto y busques variables de confusion'
+  expect(marks(es, ['refactorizar', 'variable de confusión']).map(m => es.slice(m.start, m.end))).toEqual([
+    'refactorices',
+    'variables de confusion',
+  ])
   // a word inside another word is not a hit
   expect(marks('the hooked crowd', ['hook']).length).toBe(1)
   expect(marks('unhook it', ['hook'])).toEqual([])
@@ -435,7 +441,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     // 4. Weave: the careful model gets the spill and the picked words with their definitions
     await ui.press({ key: 'weave' })
     expect(seen.asked.length).toBe(2)
-    expect(seen.asked[1]!.model).toBe('sonnet')
+    expect(seen.asked[1]!.model).toBe('haiku')
     expect(seen.asked[1]!.prompt).toContain(SPILL)
     expect(seen.asked[1]!.prompt).toContain('visual hierarchy')
     expect(seen.asked[1]!.prompt).toContain('A change that breaks something that used to work.')

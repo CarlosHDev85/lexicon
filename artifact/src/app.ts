@@ -15,7 +15,7 @@ import { strings } from './strings'
 // Which model family answers each call. Reading is short structured work;
 // weaving has to keep a person's voice.
 const SUGGEST_TIER = 'quick'
-const WEAVE_TIER = 'default'
+const WEAVE_TIER = 'quick'
 const FIRST_COUNT = 12
 const MORE_COUNT = 6
 const SHELF_KEY = 'lexicon.shelf.v1'

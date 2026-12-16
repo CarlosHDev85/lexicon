@@ -34,10 +34,10 @@ const weave = atom({ plugin: 'lexicon', key: 'weave' } as const, null as Weave, 
 const weaving = atom({ plugin: 'lexicon', key: 'weaving' } as const, false, { shape: 'weaving-1' })
 const shelfOpen = atom({ plugin: 'lexicon', key: 'shelfOpen' } as const, false, { shape: 'shelfOpen-1' })
 
-// The models asked: the cheap, fast one reads the spill; the careful one
-// rewrites it. evals/ holds the runs these were chosen from.
+// The model asked, for both reading and weaving: the cheap, fast one. Against
+// the careful one it read as well and wove more cleanly; evals/ has the runs.
 export const SUGGEST_MODEL = 'haiku'
-export const WEAVE_MODEL = 'sonnet'
+export const WEAVE_MODEL = 'haiku'
 
 // The language the pane speaks: the mode, or in auto the language of the
 // spill (the last one heard while the spill is empty).

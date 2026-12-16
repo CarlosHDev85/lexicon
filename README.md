@@ -10,19 +10,26 @@ It is a dictionary that starts from what you mean instead of from a word you alr
 
 ```
 1. Spill it      ok so I want like a dashboard thing for my gym app, it should look sick
-                 and not boring, and dont break anything that already works
+                 and not boring, show the workouts and progress and stuff, make it fast
+                 and dont break anything that already works
 
-2. Your words    What I heard: You want a gym dashboard with a bold, striking look that
-                 feels alive, and everything that already works must keep working.
+2. Your words    What I heard: You want a gym dashboard that feels exciting rather than
+                 dull, shows your workouts and progress at a glance, loads fast, and
+                 leaves the parts of your app that already work untouched.
 
-                 Say it sharper       art direction · arresting
-                 Terms of the craft   micro-interactions · progressive disclosure
-                 Raise the bar        regression · backward compatibility
-                 Open it up           bento grid · sparkline · pre-mortem
+                 Say it sharper       kinetic · punchy
+                 Terms of the craft   sparkline · skeleton screen · progressive disclosure
+                 Raise the bar        regression test · performance budget · acceptance criteria
+                 Open it up           bento grid · heatmap
 
-3. Weave         ok so I want a dashboard for my gym app with real art direction, laid
-                 out as a bento grid, and zero regressions
+3. Weave         ok so I want like a dashboard thing for my gym app, it should look sick
+                 and kinetic, show the workouts and progress and stuff in a bento grid,
+                 make it fast and add a regression test for anything that already works
+
+                 left out: sparkline (would invent a chart you never asked for)
 ```
+
+That is a real run, unedited; `evals/proof-live.md` has it and three more (Spanish, Spanglish, a short story).
 
 Every word comes with a definition a 14-year-old would get, why it fits *your* prompt, and a phrase showing it in use. The four groups say what a word does for you:
 
@@ -83,7 +90,7 @@ In Spanish, a term the trade says in English (*bento grid*, *rollback*) stays in
 
 - Your shelf is stored locally, in Claude Code's plugin store (the artifact keeps it in your browser).
 - Typing, bank words, picking, retelling, copying and the shelf make **no model calls**.
-- *Find my words* is one Haiku call; *Weave them in* is one Sonnet call; *search by meaning* is one Haiku call. They run through your own Claude session and count toward your usage like any request. The instructions sent with each call are kept short on purpose. `evals/` has the runs these choices came from.
+- *Find my words* is one Haiku call; *Weave them in* is one Haiku call; *search by meaning* is one Haiku call. They run through your own Claude session and count toward your usage like any request. The instructions sent with each call are kept short on purpose. `evals/` has the runs these choices came from.
 
 ## What changed in 0.3
 

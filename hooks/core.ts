@@ -143,26 +143,30 @@ export const readWoven = (reply: string): Woven | null => {
   return { text, notes }
 }
 
+// Letters without their accents, one for one, so positions still line up.
+const fold = (s: string) =>
+  [...s.toLowerCase()].map(c => (c.length === 1 ? c.normalize('NFD')[0] ?? c : c)).join('')
+
 // Where each chosen word, or a form of it (weaving inflects), sits in a text:
-// ranges to mark, in order, never overlapping.
+// ranges to mark, in order, never overlapping. Each word of a term matches by
+// its stem, so "disambiguate" marks "disambiguating", "refactorizar" marks
+// "refactorices" and "variable de confusión" marks "variables de confusión".
 export const marks = (text: string, words: readonly string[]): { start: number; end: number; w: string }[] => {
-  const hay = text.toLowerCase()
+  const hay = fold(text)
+  if (hay.length !== text.length) return []
   const found: { start: number; end: number; w: string }[] = []
   for (const w of words) {
-    const needle = w.toLowerCase().trim()
-    if (!needle) continue
-    // A long single word also matches by its stem, so "disambiguate" marks
-    // "disambiguating" and "delinear" marks "delinea".
-    const stem = !/\s/.test(needle) && needle.length > 6 ? needle.slice(0, needle.length - 2) : needle
-    let at = 0
-    for (;;) {
-      const i = hay.indexOf(stem, at)
-      if (i < 0) break
-      let end = i + stem.length
-      while (end < hay.length && /[\p{L}\p{N}'’-]/u.test(hay[end]!)) end++
-      const startsWord = i === 0 || !/[\p{L}\p{N}]/u.test(hay[i - 1]!)
-      if (startsWord && !found.some(f => i < f.end && end > f.start)) found.push({ start: i, end, w })
-      at = end
+    const parts = fold(w).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    if (parts.length === 0) continue
+    const stems = parts.map(p => (p.length >= 8 ? p.slice(0, -3) : p.length >= 6 ? p.slice(0, -2) : p))
+    const re = new RegExp(
+      '(?<![\\p{L}\\p{N}])' + stems.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + "[\\p{L}\\p{N}'’]*").join('[^\\p{L}\\p{N}]+'),
+      'gu',
+    )
+    for (const m of hay.matchAll(re)) {
+      const start = m.index
+      const end = start + m[0].length
+      if (!found.some(f => start < f.end && end > f.start)) found.push({ start, end, w })
     }
   }
   return found.sort((a, b) => a.start - b.start)
