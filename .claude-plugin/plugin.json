@@ -1,7 +1,7 @@
 {
   "name": "lexicon",
-  "version": "0.2.0",
-  "description": "A personal prompting dictionary for Claude Code: precise words to make prompts clearer, more efficient and more rigorous. Search by word or meaning, review a draft, improve a pasted prompt.",
+  "version": "0.3.0",
+  "description": "The place to rage-prompt. Spill what you want, get the words that say it better (each with a plain definition), pick the ones that resonate, and weave them into your prompt without losing your voice. English, Spanish or auto.",
   "author": {
     "name": "CarlosHDev85",
     "url": "https://github.com/CarlosHDev85"
@@ -14,6 +14,8 @@
     "dictionary",
     "vocabulary",
     "prompt-engineering",
+    "rewrite",
+    "spanish",
     "mod"
   ],
   "types": "./types/index.d.ts",
@@ -21,11 +23,12 @@
     "language": {
       "type": "string",
       "title": "Language",
-      "description": "Language of the pane and the starter words: en (English), es (Spanish), or en-es (both words, Spanish definitions, Spanish pane). Changing it switches the starter words you haven't edited.",
+      "description": "Language Lexicon works in: en (English), es (Spanish), auto (the language you type in), or en-es (Spanish, with both the English and Spanish word on starter entries). You can also switch it in the pane.",
       "default": "en",
       "options": [
         "en",
         "es",
+        "auto",
         "en-es"
       ]
     }

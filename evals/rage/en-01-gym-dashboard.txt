@@ -1,0 +1,1 @@
+ok so I want like a dashboard thing for my gym app, it should look sick and not boring, show the workouts and progress and stuff, make it fast and dont break anything that already works

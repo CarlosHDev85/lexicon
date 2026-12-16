@@ -1,0 +1,1 @@
+this stupid checkout bug again!!! sometimes the order gets charged twice and I cant reproduce it, I dont want you guessing and changing random stuff, figure out what is actually going on and prove it before touching anything, and tell me if youre not sure

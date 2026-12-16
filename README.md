@@ -1,78 +1,122 @@
 # Lexicon
 
-**A prompting dictionary for Claude Code.** Lexicon keeps the precise words I use to talk to AI models next to the chat, so I can find the right word fast, check my draft against it before sending, and turn a vague prompt into a clear one.
+**The place to rage-prompt.** Spill what you want, however it comes out. Lexicon hands you the words that say it better, each with a plain definition. Pick the ones that resonate, then say it again yourself or let Lexicon weave them into your prompt without losing your voice.
+
+It is a dictionary that starts from what you mean instead of from a word you already know.
 
 > *Resumen en español más abajo.*
 
-## Why
+## How it goes
 
-Models do what you *say*, not what you *mean*. Most bad answers trace back to a prompt that was ambiguous, wordy or loose, not to a weak model. My way of working with AI comes down to one habit: **say exactly what I mean, in plain words, with as little as possible.**
+```
+1. Spill it      ok so I want like a dashboard thing for my gym app, it should look sick
+                 and not boring, show the workouts and progress and stuff, make it fast
+                 and dont break anything that already works
 
-A good vocabulary is the cheapest way to get there:
+2. Your words    What I heard: You want a gym dashboard that feels exciting rather than
+                 dull, shows your workouts and progress at a glance, loads fast, and
+                 leaves the parts of your app that already work untouched.
 
-- **Clear.** One precise word removes a whole family of misreadings. *"Logging is orthogonal to this change"* leaves less room than *"logging doesn't really have much to do with this"*.
-- **Efficient.** One word often replaces a sentence. *"Don't hedge"* says what *"please don't fill the answer with qualifiers and 'it depends' to avoid committing"* says.
-- **Rigorous.** Some words carry a standard with them. Asking for a *falsifiable* hypothesis, the *invariants* of a function or the *root cause* of a bug sets a bar the model has to meet.
-- **Not complicated.** No tricks, templates or magic phrases. Just the right word in the right place, the way you'd brief a sharp colleague.
+                 Say it sharper       kinetic · punchy
+                 Terms of the craft   sparkline · skeleton screen · progressive disclosure
+                 Raise the bar        regression test · performance budget · acceptance criteria
+                 Open it up           bento grid · heatmap
 
-Lexicon is the tool I built to practise that habit every day.
+3. Weave         ok so I want like a dashboard thing for my gym app, it should look sick
+                 and kinetic, show the workouts and progress and stuff in a bento grid,
+                 make it fast and add a regression test for anything that already works
 
-## What it does
+                 left out: sparkline (would invent a chart you never asked for)
+```
 
-A pane beside the chat in every Claude Code session:
+That is a real run, unedited; `evals/proof-live.md` has it and three more (Spanish, Spanglish, a short story).
 
-- **Search as you type.** Matches in the word rank above matches in the definition. Accents and case are ignored, and small typos are tolerated when nothing matches exactly.
-- **Search by meaning.** Press Enter and Claude (Haiku) finds the entry you half-remember from a fragment of its definition, a synonym or a related idea.
-- **Read and add fast.** Click a word for its definition. Add one with `word: definition` in the pane, or with `/lex word: definition` from the prompt.
-- **Bilingual entries.** One entry can hold an English and a Spanish word that share a definition: `orthogonal / ortogonal: independent; changing one doesn't affect the other`.
-- **Review my draft.** "review prompt" reads the unsent draft and underlines the places where a dictionary word would be more precise, with the suggestion shown inline. Click a suggestion to apply it. Nothing is ever sent for you.
-- **Improve a pasted prompt.** Paste a prompt and Claude (Sonnet) rewrites it with your words where they truly add precision. It keeps your intent, requirements, language and length, and shows which words it used and why. One click puts the result in the message box.
+Every word comes with a definition a 14-year-old would get, why it fits *your* prompt, and a phrase showing it in use. The four groups say what a word does for you:
 
-It starts with **59 words** from my own dictionary, for reasoning, precise language, engineering and design, and communication: *steelman*, *falsifiable*, *parsimony*, *conflate*, *invariant*, *blast radius*, *Chesterton's fence*, *survivorship bias*, *Goodhart's law*, *sycophancy*, and more. Each comes with an example of use in a prompt. Seeding only ever adds: your own words and edits are never touched, and a word you delete stays deleted.
-
-### English, Spanish or both
-
-The `language` option sets the language of the pane (buttons, hints, toasts) and of the starter words. `en` shows the pane in English; `es` and `en-es` show it in Spanish:
-
-| Option | Entry looks like |
+| Group | What it gives you |
 | --- | --- |
-| `en` (default) | **orthogonal**: independent; changing one doesn't affect the other. E.g. "logging is orthogonal to this change, don't touch it" |
-| `es` | **ortogonal**: independiente; cambiar uno no afecta al otro. Ej: "el logging es ortogonal a este cambio, no lo toques" |
-| `en-es` | **orthogonal / ortogonal**: independiente; cambiar uno no afecta al otro. Ej: … |
+| **Say it sharper** | The exact word for something you said loosely |
+| **Terms of the craft** | What people in that field call it |
+| **Raise the bar** | A standard that asks for better work |
+| **Open it up** | A neighbouring idea you might want |
 
-`en-es` keeps both words with the Spanish definition: it's for Spanish speakers learning the English terms models know best. You pick the option when you install, and can change it later in the plugin's settings. Changing it switches the starter words you haven't edited; anything you edited or added stays as it is.
+Then it is up to you:
 
-## Install
+- **Retell it yourself.** Keep typing. Each picked word lights up when you use it.
+- **Weave them in.** Lexicon rewrites as little as it can: same voice, same energy, same requirements, with your picked words where they earn their place. Words that do not fit are left out, and it says why.
+- **Take it with you.** Copy it, put it straight in the message box, or read it out loud to your agent.
 
-At the prompt of a terminal Claude Code session:
+The words you pick go on **your shelf**, so you leave every session with a few more.
+
+## Two ways to use it
+
+**The Claude Code mod** (this repo): a pane beside the chat.
 
 ```
 /plugin install lexicon --marketplace CarlosHDev85/lexicon
 ```
 
-From a shell:
+From a shell: `claude plugin install lexicon --marketplace CarlosHDev85/lexicon`. In the Claude desktop app (Code tab): **+** next to the prompt box, **Plugins**, **Add marketplace** with `CarlosHDev85/lexicon`, then **Add plugin**.
 
-```
-claude plugin install lexicon --marketplace CarlosHDev85/lexicon
-```
+- `/lex` opens the pane (it also opens by itself at the start of a session).
+- `/lex <what you want>` finds words for it right away. With no pane to draw in (a headless run), the words come back as the answer.
+- `/lex word: definition` adds a word to your shelf.
+- **Use my message box** pulls in the draft you were typing; **Put in message box** sends the woven prompt back. Nothing is ever sent for you.
 
-In the Claude desktop app (Code tab): click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `CarlosHDev85/lexicon`, then **Add plugin**.
+**The Claude artifact** (`artifact/`): the same flow as a shareable page, for people who are not in Claude Code. It adds dictation (spill by voice) and a read-aloud view. Build it with `cd artifact && npm install && node build.mjs`.
 
-Then open the pane with `/lex`. It also opens by itself at the start of each session.
+Both run on the same shared modules, so they suggest and rewrite the same way.
+
+## Languages
+
+English, Spanish, or **Auto**, which follows the language you type in. Switch it in the pane, or set the `language` option:
+
+| Option | What you get |
+| --- | --- |
+| `en` (default) | English pane, English words and definitions |
+| `es` | Spanish pane, Spanish words and definitions |
+| `auto` | Follows the language of each spill |
+| `en-es` | Spanish pane; starter words show both the English and Spanish word, for learning the English terms models know best |
+
+In Spanish, a term the trade says in English (*bento grid*, *rollback*) stays in English, and the definition explains it.
+
+## Where the words come from
+
+1. **The bank**: 265 hand-written words, each in English and Spanish with a definition, an example and the rough phrases that hint you need it ("dont break anything" → *regression*). It answers while you type, on your machine, with no model call.
+2. **Claude's reading**: *Find my words* sends your spill to Claude (Haiku), which reads what you are after and offers words for this prompt specifically.
+3. **Your shelf**: 59 starter words to begin with, plus every word you keep. Search it as you type, or press Enter to search by meaning.
 
 ## Privacy and cost
 
-- Your dictionary is stored locally, in Claude Code's plugin store on your machine.
-- Search by meaning, draft review and prompt improvement send your dictionary and the text involved to Claude through your own Claude Code session. Those calls count toward your usage like any other request. Plain search, reading and adding make no model calls.
+- Your shelf is stored locally, in Claude Code's plugin store (the artifact keeps it in your browser).
+- Typing, bank words, picking, retelling, copying and the shelf make **no model calls**.
+- *Find my words* is one Haiku call; *Weave them in* is one Haiku call; *search by meaning* is one Haiku call. They run through your own Claude session and count toward your usage like any request. The instructions sent with each call are kept short on purpose. `evals/` has the runs these choices came from.
+
+## What changed in 0.3
+
+- New: spill → words → pick → weave, the bank, the four groups, auto language, the in-pane language switch, copy, `/lex <what you want>`.
+- The dictionary is now **your shelf**; search, search by meaning, add and delete work as before, and your saved words are untouched.
+- *Review my draft* and *Improve a pasted prompt* are gone: **Use my message box** followed by the new flow does both, and lets you choose the words.
 
 ## Development
 
 ```
 claude plugin validate .
 claude plugin test .
+node tools/try.mjs suggest --file evals/rage/en-01-gym-dashboard.txt    # a real model call
+node tools/build-bank.mjs                                              # after editing bank/*.json
 ```
 
-The code is a single hooks module (`hooks/register.tsx`), the starter words are in `hooks/seed.ts`, and the tests are in `hooks/lexicon.test.tsx`.
+| Path | What it holds |
+| --- | --- |
+| `hooks/register.tsx` | The mod: pane, `/lex`, shelf |
+| `hooks/core.ts` | Shared: language detection, readers for the model's replies, marks, bank matching |
+| `hooks/playbook-suggest.ts`, `hooks/playbook-weave.ts` | Shared: the two prompts |
+| `hooks/voice.ts`, `hooks/copy.ts` | What Lexicon says, in English and Spanish |
+| `bank/*.json` → `hooks/bank.ts` | The word bank |
+| `hooks/seed.ts` | The 59 starter words |
+| `artifact/` | The Claude artifact page |
+| `evals/` | Rough prompts used for tuning, and the reports |
 
 ## License
 
@@ -82,6 +126,10 @@ MIT
 
 ## Resumen en español
 
-**Lexicon es un diccionario para escribir prompts en Claude Code.** Lo hice porque creo que los modelos hacen lo que dices, no lo que quieres decir. Por eso intento decir exactamente lo que quiero, con palabras simples y las menos posibles. Una palabra precisa hace un prompt más **claro** (menos interpretaciones), más **eficiente** (una palabra reemplaza una frase) y más **riguroso** (palabras como *falsable* o *invariante* le ponen un estándar al modelo), sin complicarlo con trucos.
+**Lexicon es el lugar para soltar tu prompt como salga.** Escribes lo que quieres, sin ordenarlo. Lexicon te da las palabras que lo dicen mejor, cada una con una definición simple, por qué encaja en *tu* prompt y un ejemplo. Eliges las que te resuenan y luego lo vuelves a decir tú, o dejas que Lexicon las entreteja en tu prompt sin cambiarte la voz ni la intención.
 
-Es un panel junto al chat con búsqueda instantánea y por significado, 59 palabras iniciales que puedes usar en inglés, en español o en ambos (opción `language`: `en`, `es` o `en-es`), una revisión de tu borrador antes de enviarlo y una función que mejora un prompt pegado usando tus palabras. Para instalarlo: `/plugin install lexicon --marketplace CarlosHDev85/lexicon`.
+Las palabras vienen en cuatro grupos: **Dilo más preciso** (la palabra exacta para algo que dijiste a medias), **Términos del oficio** (cómo lo llama la gente de ese campo), **Sube el listón** (un estándar que pide mejor trabajo) y **Ábrelo** (una idea vecina que quizá quieras). Las que eliges se guardan en **tu estante**.
+
+Funciona en inglés, en español o en **Auto**, que sigue el idioma en que escribes (opción `language`: `en`, `es`, `auto` o `en-es`; también se cambia en el panel). El banco de 265 palabras responde mientras escribes, sin llamar a ningún modelo; *Busca mis palabras* y *Entretejerlas* le preguntan a Claude y cuentan en tu uso.
+
+Para instalarlo: `/plugin install lexicon --marketplace CarlosHDev85/lexicon`. Luego `/lex` abre el panel y `/lex <lo que quieres>` busca palabras al momento.
