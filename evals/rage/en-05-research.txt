@@ -1,0 +1,1 @@
+I need to know if we should move from postgres to dynamo. dont just tell me what I want to hear, give me both sides for real, what could go wrong later that we arent seeing now, and how sure you are about each thing

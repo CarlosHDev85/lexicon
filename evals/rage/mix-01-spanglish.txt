@@ -1,0 +1,1 @@
+bro necesito que el agent revise todo el repo y me diga que esta mal pero sin inventar cosas, que cada cosa que diga tenga el file y la linea, y que priorice lo que de verdad puede romper production

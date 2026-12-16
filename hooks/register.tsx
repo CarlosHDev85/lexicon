@@ -1,11 +1,18 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { Entry, Improved, Review, Semantic, Suggestion } from '../types'
+import type { Entry, Heard, Semantic, Weave } from '../types'
+import { BANK } from './bank'
 import { copyFor } from './copy'
 import type { Copy } from './copy'
+import { KINDS, detect, fromBank, marks, norm, readReading, readWoven } from './core'
+import type { Mode, Offer, Tongue } from './core'
+import { suggestPrompt } from './playbook-suggest'
+import { weavePrompt } from './playbook-weave'
 import { LANGS, SEED, render } from './seed'
 import type { Lang } from './seed'
+import { voice } from './voice'
+import type { Voice } from './voice'
 
 const PANE = 'lexicon'
 const TITLE = 'Lexicon'
@@ -17,19 +24,33 @@ const semantic = atom({ plugin: 'lexicon', key: 'semantic' } as const, null as S
 const busy = atom({ plugin: 'lexicon', key: 'busy' } as const, false, { shape: 'busy-1' })
 const open = atom({ plugin: 'lexicon', key: 'open' } as const, '', { shape: 'open-1' })
 const armed = atom({ plugin: 'lexicon', key: 'armed' } as const, '', { shape: 'armed-1' })
-const review = atom({ plugin: 'lexicon', key: 'review' } as const, null as Review, { shape: 'review-1' })
-const reviewing = atom({ plugin: 'lexicon', key: 'reviewing' } as const, false, { shape: 'reviewing-1' })
-const improved = atom({ plugin: 'lexicon', key: 'improved' } as const, null as Improved, { shape: 'improved-1' })
-const improving = atom({ plugin: 'lexicon', key: 'improving' } as const, false, { shape: 'improving-1' })
-const pasteNonce = atom({ plugin: 'lexicon', key: 'pasteNonce' } as const, 0, { shape: 'pasteNonce-1' })
 const nonce = atom({ plugin: 'lexicon', key: 'nonce' } as const, 0, { shape: 'nonce-1' })
+const mode = atom({ plugin: 'lexicon', key: 'mode' } as const, 'auto' as Mode, { shape: 'mode-1' })
+const draft = atom({ plugin: 'lexicon', key: 'draft' } as const, '', { shape: 'draft-1' })
+const heard = atom({ plugin: 'lexicon', key: 'heard' } as const, null as Heard, { shape: 'heard-1' })
+const finding = atom({ plugin: 'lexicon', key: 'finding' } as const, false, { shape: 'finding-1' })
+const picks = atom({ plugin: 'lexicon', key: 'picks' } as const, [] as Offer[], { shape: 'picks-1' })
+const weave = atom({ plugin: 'lexicon', key: 'weave' } as const, null as Weave, { shape: 'weave-1' })
+const weaving = atom({ plugin: 'lexicon', key: 'weaving' } as const, false, { shape: 'weaving-1' })
+const shelfOpen = atom({ plugin: 'lexicon', key: 'shelfOpen' } as const, false, { shape: 'shelfOpen-1' })
 
-// The words the pane, toasts and /lex show; set from the language option.
+// The models asked: the cheap, fast one reads the spill; the careful one
+// rewrites it. evals/ holds the runs these were chosen from.
+export const SUGGEST_MODEL = 'haiku'
+export const WEAVE_MODEL = 'sonnet'
+
+// The language the pane speaks: the mode, or in auto the language of the
+// spill (the last one heard while the spill is empty).
+let last: Tongue = 'en'
 let t: Copy = copyFor('en')
-
-// Lowercase and drop accents, so "canción" matches "cancion".
-const norm = (s: string) =>
-  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase()
+let v: Voice = voice('en')
+const speak = (m: Mode, text: string): Tongue => {
+  last = m === 'auto' ? (text.trim() ? detect(text, last) : last) : m
+  t = copyFor(last)
+  v = voice(last)
+  return last
+}
+const tune = async ($: EngineInterface) => speak(await read($, mode), await read($, draft))
 
 // An entry holds one or more words sharing one definition, stored "terse / conciso".
 export const heads = (w: string) => w.split('/').map(x => x.trim()).filter(Boolean)
@@ -235,190 +256,233 @@ async function searchByMeaning($: EngineInterface, q: string) {
   await update($, busy, () => false)
 }
 
-// ---- Prompt review: where a dictionary word would say the draft better ----
 
-// Keeps only suggestions that point at text really in the draft and at a word
-// really in the dictionary, one per phrase, at most 6.
-export const parseSuggestions = (reply: string, draft: string, list: readonly Entry[]): Suggestion[] => {
-  let raw: unknown
-  try {
-    raw = JSON.parse(reply.match(/\[[\s\S]*\]/)?.[0] ?? '[]')
-  } catch {
-    return []
+// ---- Spill → words → weave ----
+
+const sameW = (a: string, b: string) => norm(a) === norm(b)
+// Is this word on the shelf already, under any of an entry's spellings?
+export const onShelf = (list: readonly Entry[], w: string) =>
+  list.some(e => heads(e.w).some(h => sameW(h, w)))
+
+// The shelf entry a picked word becomes: its definition, then its example.
+export const entryOf = (o: Offer, eg: string, at: number): Entry => ({
+  w: o.w,
+  d: o.eg ? `${o.d.trim()}${/[.!?]$/.test(o.d.trim()) ? '' : '.'} ${eg} "${o.eg}"` : o.d,
+  at,
+})
+
+// What the pane offers for a spill: Claude's words for this very text first,
+// then bank words its phrases hint at, each word once.
+export const offersFor = (text: string, lang: Tongue, h: Heard, limit = 5): Offer[] => {
+  const mine = h && h.source === text ? h.offers : []
+  const bank = text.trim() ? fromBank(BANK, text, lang, mine.map(o => o.w), limit) : []
+  return [...mine, ...bank]
+}
+
+// One call at a time; Stop ends it.
+let running: AbortController | null = null
+const stopRunning = () => {
+  running?.abort()
+  running = null
+}
+
+async function find($: EngineInterface, more = false) {
+  const text = await read($, draft)
+  const m = await read($, mode)
+  const lang = speak(m, text)
+  if (!text.trim()) return void $.ui.toast(t.writeFirst)
+  stopRunning()
+  const stop = (running = new AbortController())
+  const before = await read($, heard)
+  const kept = more && before && before.source === text ? before : null
+  // More words: none of what is already on screen.
+  const skip = kept ? offersFor(text, lang, kept).map(o => o.w) : []
+  await update($, weave, () => null)
+  await update($, finding, () => true)
+  await update($, heard, () =>
+    kept ? { ...kept, isDone: false } : { source: text, lang, intent: '', offers: [], isDone: false },
+  )
+  const show = async (reply: string, isDone: boolean) => {
+    const r = readReading(reply, kept?.lang ?? lang, skip)
+    await update($, heard, () => ({
+      source: text,
+      lang: r.lang,
+      intent: kept?.intent || r.intent,
+      offers: [...(kept?.offers ?? []), ...r.offers],
+      isDone,
+    }))
+    return r
   }
-  if (!Array.isArray(raw)) return []
-  const known = new Set(list.flatMap(e => heads(e.w)).map(norm))
-  const out: Suggestion[] = []
-  for (const r of raw as Record<string, unknown>[]) {
-    const s = {
-      phrase: String(r?.phrase ?? ''),
-      word: String(r?.word ?? ''),
-      replacement: String(r?.replacement ?? ''),
-      why: String(r?.why ?? ''),
+  const call = $.model.stream(
+    {
+      model: SUGGEST_MODEL,
+      effort: 'low',
+      maxTokens: 2500,
+      prompt: suggestPrompt({ prompt: text, lang: m, count: more ? 6 : 12, skip }),
+    },
+    { signal: stop.signal },
+  )
+  let reply = ''
+  let lines = 0
+  for await (const piece of call) {
+    reply += piece.text
+    // A word is whole once its line ends: draw then, not on every piece.
+    const n = reply.split('\n').length
+    if (n !== lines) {
+      lines = n
+      await show(reply, false)
     }
-    if (!s.phrase || !s.replacement || !draft.includes(s.phrase)) continue
-    if (!heads(s.word).some(h => known.has(norm(h)))) continue
-    if (out.some(o => o.phrase === s.phrase)) continue
-    out.push(s)
   }
-  return out.slice(0, 6)
+  const r = await call.result
+  const got = await show(r.isAnswered ? r.text || reply : reply, true)
+  if (running === stop) running = null
+  await update($, finding, () => false)
+  // Nothing new came: the pane goes back to what it had, so Find can be pressed again.
+  if (got.offers.length === 0) await update($, heard, () => (kept ? { ...kept, isDone: true } : null))
+  if (stop.signal.aborted) return
+  if (!r.isAnswered) $.ui.toast(t.findFailed(r.reason))
+  else if (got.offers.length === 0) $.ui.toast(t.noWords)
 }
 
-// The draft with the suggestion's phrase replaced, or null if it is gone.
-export const applyTo = (draft: string, s: Suggestion): string | null => {
-  const i = draft.indexOf(s.phrase)
-  return i < 0 ? null : draft.slice(0, i) + s.replacement + draft.slice(i + s.phrase.length)
+async function togglePick($: EngineInterface, o: Offer) {
+  await update($, picks, list =>
+    list.some(x => sameW(x.w, o.w)) ? list.filter(x => !sameW(x.w, o.w)) : [...list, o],
+  )
 }
 
-// Each phrase underlined, the suggested word drawn dim right after it.
-export const marksFor = (draft: string, items: readonly Suggestion[]) =>
-  items.flatMap(s => {
-    const start = draft.indexOf(s.phrase)
-    if (start < 0) return []
-    const end = start + s.phrase.length
-    return [
-      { start, end, underline: true, color: 'warning' as const },
-      { start: end, end, virtualText: ` →${s.word}`, dimColor: true },
-    ]
+// Puts picked words on the shelf, skipping those already there.
+async function keep($: EngineInterface, chosen: readonly Offer[], quiet = false) {
+  let n = 0
+  const at = Date.now()
+  await save($, list => {
+    const fresh = chosen.filter(o => !onShelf(list, o.w))
+    n = fresh.length
+    return [...list, ...fresh.map((o, i) => entryOf(o, t.eg, at + i))]
   })
-
-async function paintReview($: EngineInterface, r: Review) {
-  if (!r) return void (await $.prompt.paint({ decorations: [] }))
-  await $.prompt.paint({ text: r.draft, decorations: marksFor(r.draft, r.items) })
+  if (n > 0) $.ui.toast(v.kept(n))
+  else if (!quiet) $.ui.toast(t.alreadyKept)
+  return n
 }
 
-async function reviewDraft($: EngineInterface) {
-  const { text: draft } = await $.prompt.read()
-  if (!draft.trim()) {
-    $.ui.toast(t.writeFirst)
+async function weaveIn($: EngineInterface) {
+  const text = await read($, draft)
+  const chosen = await read($, picks)
+  const m = await read($, mode)
+  speak(m, text)
+  if (!text.trim()) return void $.ui.toast(t.writeFirst)
+  if (chosen.length === 0) return void $.ui.toast(t.pickFirst)
+  stopRunning()
+  const stop = (running = new AbortController())
+  const words = chosen.map(o => o.w)
+  await update($, weaving, () => true)
+  await update($, weave, () => ({ source: text, text: '', notes: [], words, isDone: false }))
+  const call = $.model.stream(
+    {
+      model: WEAVE_MODEL,
+      effort: 'low',
+      maxTokens: 4000,
+      prompt: weavePrompt({ prompt: text, words: chosen.map(o => ({ w: o.w, d: o.d })), lang: m }),
+    },
+    { signal: stop.signal },
+  )
+  let reply = ''
+  let drawn = 0
+  for await (const piece of call) {
+    reply += piece.text
+    if (reply.length - drawn < 60) continue
+    drawn = reply.length
+    const w = readWoven(reply)
+    if (w) await update($, weave, () => ({ source: text, text: w.text, notes: w.notes, words, isDone: false }))
+  }
+  const r = await call.result
+  const w = readWoven(r.isAnswered ? r.text || reply : reply)
+  if (running === stop) running = null
+  await update($, weaving, () => false)
+  if (stop.signal.aborted || !r.isAnswered || !w) {
+    await update($, weave, () => null)
+    if (!stop.signal.aborted) $.ui.toast(r.isAnswered ? t.weaveUnreadable : t.weaveFailed(r.reason))
     return
   }
-  const list = await read($, entries)
-  if (list.length === 0) return
-  await update($, reviewing, () => true)
-  const catalog = list.map(e => `- ${e.w}: ${e.d}`).join('\n')
-  const r = await $.model.complete({
-    model: 'haiku',
-    effort: 'low',
-    maxTokens: 1200,
-    prompt:
-      `You help someone write clearer prompts for an AI using words from their personal dictionary (Spanish and English; words sharing an entry are separated by /):\n${catalog}\n\n` +
-      `Their draft prompt, not yet sent:\n<draft>\n${draft}\n</draft>\n\n` +
-      `Find places where the draft is vague, wordy or imprecise and one dictionary word would make the request clearer or more exact. ` +
-      `Only real improvements, at most 6; none is fine.\n` +
-      `Reply with a JSON array only, each item:\n` +
-      `{"phrase": exact text copied character for character from the draft, as short as possible,\n` +
-      ` "word": the dictionary word to use, in the draft's language when the entry has both,\n` +
-      ` "replacement": the text to put in place of phrase so the sentence still reads naturally,\n` +
-      ` "why": at most 12 words, in the draft's language}\n` +
-      `Reply [] if nothing would help.`,
-  })
-  let items: Suggestion[] = []
-  if (r.isAnswered) items = parseSuggestions(r.text, draft, list)
-  else $.ui.toast(t.reviewFailed(r.reason))
-  const next: Review = { draft, items }
-  await update($, review, () => next)
-  await update($, reviewing, () => false)
-  if (r.isAnswered && items.length === 0) $.ui.toast(t.nothingToImprove)
-  await paintReview($, next)
+  await update($, weave, () => ({ source: text, text: w.text, notes: w.notes, words, isDone: true }))
+  // The words you picked are yours now.
+  await keep($, chosen, true)
 }
 
-// Applies suggestions to the draft as it stands now, then repaints the rest.
-async function applySuggestions($: EngineInterface, picked: readonly Suggestion[]) {
-  const r = await read($, review)
-  if (!r) return
-  let { text } = await $.prompt.read()
-  const missed: string[] = []
-  for (const s of picked) {
-    const next = applyTo(text, s)
-    if (next === null) missed.push(s.phrase)
-    else text = next
+async function toBox($: EngineInterface) {
+  const w = await read($, weave)
+  if (!w) return
+  const { isFilled } = await $.prompt.fill({ text: w.text, mode: 'replace' })
+  $.ui.toast(isFilled ? t.placed : t.cannotWrite)
+}
+
+async function setDraft($: EngineInterface, text: string) {
+  await update($, draft, () => text)
+  await update($, nonce, k => k + 1)
+}
+
+async function fromBox($: EngineInterface) {
+  const { text } = await $.prompt.read()
+  if (!text.trim()) return void $.ui.toast(t.boxEmpty)
+  await setDraft($, text)
+}
+
+// The woven prompt becomes the spill, to go on by hand or for another round.
+async function keepEditing($: EngineInterface) {
+  const w = await read($, weave)
+  if (!w) return
+  await setDraft($, w.text)
+  await update($, weave, () => null)
+  await update($, picks, () => [])
+  await update($, heard, () => null)
+}
+
+async function startOver($: EngineInterface) {
+  stopRunning()
+  await setDraft($, '')
+  await update($, heard, () => null)
+  await update($, picks, () => [])
+  await update($, weave, () => null)
+  await update($, finding, () => false)
+  await update($, weaving, () => false)
+}
+
+// A text cut where the picked words sit, so they can be drawn marked.
+export const pieces = (text: string, words: readonly string[]): { text: string; isMarked: boolean }[] => {
+  const out: { text: string; isMarked: boolean }[] = []
+  let at = 0
+  for (const m of marks(text, words)) {
+    if (m.start > at) out.push({ text: text.slice(at, m.start), isMarked: false })
+    out.push({ text: text.slice(m.start, m.end), isMarked: true })
+    at = m.end
   }
-  const { isFilled } = await $.prompt.fill({ text, mode: 'replace' })
-  if (!isFilled) {
-    $.ui.toast(t.cannotEdit)
-    return
-  }
-  if (missed.length) $.ui.toast(t.goneFromDraft(missed[0]!))
-  const rest = r.items.filter(s => !picked.includes(s) && text.includes(s.phrase))
-  const next: Review = rest.length ? { draft: text, items: rest } : null
-  await update($, review, () => next)
-  await paintReview($, next)
+  if (at < text.length) out.push({ text: text.slice(at), isMarked: false })
+  return out
 }
 
-async function closeReview($: EngineInterface) {
-  await update($, review, () => null)
-  await paintReview($, null)
+// /lex with a short word and a separator adds a word; with a sentence, it is a spill.
+export const isSpill = (args: string) => {
+  const entry = parseAdd(args)
+  return !entry || heads(entry.w).some(h => h.split(/\s+/).length > 4)
 }
 
-// ---- Improve a pasted prompt with the dictionary's words ----
-
-// Reads the model's reply; keeps only words really in the dictionary.
-export const parseImproved = (reply: string, source: string, list: readonly Entry[]): Improved => {
-  let raw: { improved?: unknown; used?: unknown }
-  try {
-    raw = JSON.parse(reply.match(/\{[\s\S]*\}/)?.[0] ?? '{}')
-  } catch {
-    return null
-  }
-  const text = typeof raw.improved === 'string' ? raw.improved.trim() : ''
-  if (!text) return null
-  const known = new Set(list.flatMap(e => heads(e.w)).map(norm))
-  const used = (Array.isArray(raw.used) ? raw.used : [])
-    .map((u: Record<string, unknown>) => ({ word: String(u?.word ?? ''), why: String(u?.why ?? '') }))
-    .filter(u => heads(u.word).some(h => known.has(norm(h))))
-  return { source, text, used }
-}
-
-async function improvePrompt($: EngineInterface, source: string) {
-  if (!source.trim()) return
-  const list = await read($, entries)
-  await update($, improving, () => true)
-  const catalog = list.map(e => `- ${e.w}: ${e.d}`).join('\n')
-  const r = await $.model.complete({
-    model: 'sonnet',
-    effort: 'low',
-    maxTokens: 4000,
-    prompt:
-      `You improve prompts someone will send to an AI coding assistant, using words from their personal dictionary (Spanish and English; words sharing an entry are separated by /):\n${catalog}\n\n` +
-      `Their prompt:\n<prompt>\n${source}\n</prompt>\n\n` +
-      `Rewrite it so it is clearer and more precise, mainly by using dictionary words where they say something better than the original wording. ` +
-      `Keep the intent, every requirement and detail, the language it is written in, and roughly its length; do not add requirements or invent facts. ` +
-      `Do not force words in where they don't fit. If the prompt is vague, you may tighten it, but never answer it.\n` +
-      `Reply with JSON only: {"improved": the rewritten prompt, "used": [{"word": dictionary word used, "why": at most 10 words, in the prompt's language}]}`,
-  })
-  let next: Improved = null
-  if (r.isAnswered) next = parseImproved(r.text, source, list)
-  if (!next) $.ui.toast(r.isAnswered ? t.cannotRead : t.improveFailed(r.reason))
-  await update($, improved, () => next)
-  await update($, improving, () => false)
-}
-
-async function useImproved($: EngineInterface) {
-  const r = await read($, improved)
-  if (!r) return
-  const { isFilled } = await $.prompt.fill({ text: r.text, mode: 'replace' })
-  if (!isFilled) {
-    $.ui.toast(t.cannotWrite)
-    return
-  }
-  $.ui.toast(t.improvedPlaced)
-}
-
-async function closeImproved($: EngineInterface) {
-  await update($, improved, () => null)
-  await update($, pasteNonce, k => k + 1)
-}
+const MODES: readonly Mode[] = ['en', 'es', 'auto']
 
 export const register: Register = (on, options) => {
-  const lang: Lang = LANGS.find(l => l === options.language) ?? 'en'
-  t = copyFor(lang)
+  const option = typeof options.language === 'string' ? options.language : 'en'
+  // The starter words come in one language; auto starts them in English.
+  const lang: Lang = LANGS.find(l => l === option) ?? 'en'
+  const optionMode: Mode = option === 'auto' ? 'auto' : option === 'en' ? 'en' : 'es'
+  speak(optionMode === 'auto' ? 'en' : optionMode, '')
 
   on('session.start', async ($, e, next) => {
-    await $.command.register({
-      name: 'lex',
-      description: t.commandDescription,
-    })
+    // The mode picked in the pane stands until the option itself changes.
+    const stored = await $.store.get('mode')
+    const storedFor = await $.store.get('mode-option')
+    const m = storedFor === option && MODES.includes(stored as Mode) ? (stored as Mode) : optionMode
+    await $.store.set('mode-option', option)
+    await update($, mode, () => m)
+    await tune($)
+    await $.command.register({ name: 'lex', description: t.commandDescription })
     await seedOnce($, lang)
     await applyLanguage($, lang)
     await repairAccentsOnce($)
@@ -428,15 +492,34 @@ export const register: Register = (on, options) => {
     return next(e)
   })
 
-  // Once the prompt is sent, its review is done.
-  on('prompt.submit', async ($, e, next) => {
-    if (await read($, review)) await update($, review, () => null)
-    return next(e)
-  })
-
   on('command.run', { command: 'lex' }, async ($, e) => {
-    if (e.args.trim()) {
-      const ok = await add($, e.args)
+    await tune($)
+    const args = e.args.trim()
+    if (args && isSpill(args)) {
+      await setDraft($, args)
+      const placed = await $.ui.open({ id: PANE, title: TITLE }).catch(() => ({ isPlaced: false }))
+      if (placed.isPlaced) {
+        void find($)
+        return { text: t.commandReading }
+      }
+      // No pane to draw in (a headless run): the words come back as the answer.
+      await find($)
+      const got = await read($, heard)
+      const lang = await tune($)
+      const all = offersFor(args, lang, got)
+      if (all.length === 0) return { text: t.noWords }
+      return {
+        text: [
+          ...(got?.intent ? [`${v.heard}: ${got.intent}`, ''] : []),
+          ...KINDS.filter(k => all.some(o => o.kind === k)).flatMap(k => [
+            `${v.kind[k].name}`,
+            ...all.filter(o => o.kind === k).map(o => `  ${o.w}: ${o.d}${o.why ? `  (${o.why})` : ''}`),
+          ]),
+        ].join('\n'),
+      }
+    }
+    if (args) {
+      const ok = await add($, args)
       return { text: ok ? t.commandSaved : t.commandUsage }
     }
     await load($)
@@ -453,30 +536,43 @@ export const register: Register = (on, options) => {
     const opened = await read($, open)
     const armedFor = await read($, armed)
     const n = await read($, nonce)
-    const rev = await read($, review)
-    const isReviewing = await read($, reviewing)
-    const imp = await read($, improved)
-    const isImproving = await read($, improving)
-    const pn = await read($, pasteNonce)
+    const m = await read($, mode)
+    const text = await read($, draft)
+    const hd = await read($, heard)
+    const isFinding = await read($, finding)
+    const chosen = await read($, picks)
+    const w = await read($, weave)
+    const isWeaving = await read($, weaving)
+    const isShelfOpen = await read($, shelfOpen)
+    const ui = speak(m, text)
+
+    const fresh = hd && hd.source === text ? hd : null
+    const offers = offersFor(text, ui, hd)
+    const isPicked = (o: Offer) => chosen.some(x => sameW(x.w, o.w))
 
     const bySem = sem && sem.q === q && q.trim() !== ''
     const shown: Entry[] = bySem
-      ? sem.words.map(w => list.find(x => x.w === w)).filter((x): x is Entry => !!x)
+      ? sem.words.map(x => list.find(y => y.w === x)).filter((x): x is Entry => !!x)
       : lexical(list, q)
+    const showShelf = isShelfOpen || q.trim() !== ''
 
-    const toggle = (w: string) => async () => {
+    const toggle = (word: string) => async () => {
       await update($, armed, () => '')
-      await update($, open, cur => (cur === w ? '' : w))
+      await update($, open, cur => (cur === word ? '' : word))
     }
-    const remove = (w: string) => async () => {
-      if ((await read($, armed)) !== w) {
-        await update($, armed, () => w)
+    const remove = (word: string) => async () => {
+      if ((await read($, armed)) !== word) {
+        await update($, armed, () => word)
         return
       }
-      await save($, l => l.filter(x => x.w !== w))
+      await save($, l => l.filter(x => x.w !== word))
       await update($, armed, () => '')
       await update($, open, () => '')
-      $.ui.toast(t.removed(w))
+      $.ui.toast(t.removed(word))
+    }
+    const setMode = (next: Mode) => async () => {
+      await update($, mode, () => next)
+      await $.store.set('mode', next)
     }
 
     // A section's name: small, spaced capitals in the accent color.
@@ -485,6 +581,43 @@ export const register: Register = (on, options) => {
         {label.toUpperCase()}
       </Text>
     )
+    // A picked word wears the highlighter.
+    const marked = (s: string) => (
+      <Text color="warning" weight="bold" underline>
+        {s}
+      </Text>
+    )
+
+    const entry = (o: Offer) => {
+      const isOn = isPicked(o)
+      return (
+        <Button key={`pick:${norm(o.w)}`} plain onPress={() => void togglePick($, o)}>
+          <Box flexDirection="column" paddingLeft={1}>
+            <Text wrap="wrap">
+              <Text color={isOn ? 'warning' : 'subtle'}>{isOn ? '◆ ' : '◇ '}</Text>
+              {isOn ? marked(o.w) : <Text weight="bold">{o.w}</Text>}
+              {onShelf(list, o.w) && (
+                <Text dimColor size="caption">
+                  {'  ·  '}
+                  {v.onShelf.toLowerCase()}
+                </Text>
+              )}
+            </Text>
+            <Text wrap="wrap">{o.d}</Text>
+            {o.why !== '' && (
+              <Text dimColor size="footnote" wrap="wrap">
+                {o.why}
+              </Text>
+            )}
+            {isOn && o.eg !== '' && (
+              <Text italic size="footnote" wrap="wrap">
+                {`“${o.eg}”`}
+              </Text>
+            )}
+          </Box>
+        </Button>
+      )
+    }
 
     const status = isBusy
       ? t.searchingMeaning
@@ -496,104 +629,194 @@ export const register: Register = (on, options) => {
 
     return (
       <Box flexDirection="column" gap={1} paddingX={1} paddingY={1}>
-        {/* ---- Sharpen a prompt: review the draft, or rewrite a pasted one ---- */}
+        {/* ---- Masthead: what this is, and the language it works in ---- */}
+        <Box flexDirection="row" justifyContent="space-between" alignItems="center">
+          <Text dimColor size="footnote" wrap="wrap">
+            {v.tagline}
+          </Text>
+          <Box flexDirection="row" gap={1}>
+            {MODES.map(x => (
+              <Button key={`mode:${x}`} plain dimColor={m !== x} onPress={setMode(x)}>
+                <Text color={m === x ? 'claude' : undefined} weight={m === x ? 'bold' : 'regular'} size="footnote">
+                  {x === 'auto' ? v.mode.auto : x.toUpperCase()}
+                </Text>
+              </Button>
+            ))}
+          </Box>
+        </Box>
+
+        {/* ---- 1. Spill it ---- */}
         <Box flexDirection="column" gap={1}>
-          {heading(t.sharpen)}
+          {heading(v.spill)}
+          <Input
+            key={`spill-${n}`}
+            rows={5}
+            value={text}
+            placeholder={t.spillPlaceholder}
+            submitLabel={v.find.toLowerCase()}
+            autoFocus
+            onInput={x => void update($, draft, () => x)}
+            onSubmit={async x => {
+              await update($, draft, () => x)
+              await find($)
+            }}
+          />
           <Box flexDirection="row" gap={2} alignItems="center">
-            <Button key="review" variant={rev ? 'secondary' : 'primary'} onPress={() => void reviewDraft($)}>
-              {isReviewing ? t.reviewing : t.review}
-            </Button>
-            {rev && rev.items.length > 1 && (
-              <Button key="apply-all" plain onPress={() => void applySuggestions($, rev.items)}>
-                {t.applyAll}
+            {isFinding || isWeaving ? (
+              <Button
+                key="stop"
+                variant="secondary"
+                onPress={async () => {
+                  stopRunning()
+                  await update($, finding, () => false)
+                  await update($, weaving, () => false)
+                }}
+              >
+                {t.stop}
+              </Button>
+            ) : (
+              <Button key="find" variant={fresh ? 'secondary' : 'primary'} onPress={() => void find($, !!fresh)}>
+                {fresh ? v.more : v.find}
               </Button>
             )}
-            {rev && (
-              <Button key="close-review" plain dimColor onPress={() => void closeReview($)}>
-                {t.close}
+            <Button key="from-box" plain onPress={() => void fromBox($)}>
+              {t.fromBox}
+            </Button>
+            {(text.trim() !== '' || hd) && (
+              <Button key="again" plain dimColor onPress={() => void startOver($)}>
+                {v.again}
               </Button>
             )}
           </Box>
-          {isReviewing && <Progress label={t.reviewing} color="claude" />}
-          {!rev && !isReviewing && (
+          {isFinding && <Progress label={v.finding} color="claude" />}
+          {text.trim() === '' && (
             <Text dimColor size="footnote" wrap="wrap">
-              {t.reviewHint}
+              {`${v.spillHint} ${t.cost}`}
             </Text>
-          )}
-          {rev && rev.items.length > 0 && (
-            <Box flexDirection="column" gap={1}>
-              <Text dimColor size="footnote">
-                {t.suggestions(rev.items.length)}
-              </Text>
-              {rev.items.map((s, i) => (
-                <Button key={`use:${i}:${s.phrase}`} plain onPress={() => void applySuggestions($, [s])}>
-                  <Box flexDirection="column" borderStyle="round" borderColor="subtle" paddingX={1}>
-                    <Text wrap="wrap">
-                      <Text dimColor strikethrough>
-                        {s.phrase}
-                      </Text>
-                      <Text color="subtle">{'  →  '}</Text>
-                      <Text color="claude" weight="semibold">
-                        {s.word}
-                      </Text>
-                    </Text>
-                    <Text dimColor size="footnote" wrap="wrap">
-                      {s.replacement !== s.word ? `“${s.replacement}” · ` : ''}
-                      {s.why}
-                    </Text>
-                  </Box>
-                </Button>
-              ))}
-            </Box>
-          )}
-
-          <Input
-            key={`paste-${pn}`}
-            rows={3}
-            placeholder={t.pastePlaceholder}
-            submitLabel={t.improveLabel}
-            onSubmit={v => void improvePrompt($, v)}
-          />
-          {isImproving && <Progress label={t.improving} color="claude" />}
-          {imp && !isImproving && (
-            <Box flexDirection="column" gap={1} borderStyle="round" borderColor="claude" paddingX={1}>
-              <Text color="claude" size="caption" weight="semibold">
-                {`✦ ${t.rewritten.toUpperCase()}`}
-              </Text>
-              <Text wrap="wrap">{imp.text}</Text>
-              {imp.used.length > 0 && (
-                <Box flexDirection="column">
-                  {imp.used.map(u => (
-                    <Text dimColor size="footnote" wrap="wrap">
-                      <Text color="claude" weight="semibold">
-                        {u.word}
-                      </Text>{' '}
-                      · {u.why}
-                    </Text>
-                  ))}
-                </Box>
-              )}
-              {imp.used.length === 0 && (
-                <Text dimColor size="footnote">
-                  {t.noneFit}
-                </Text>
-              )}
-              <Box flexDirection="row" gap={2} alignItems="center">
-                <Button key="use-improved" variant="primary" onPress={() => void useImproved($)}>
-                  {t.useRewrite}
-                </Button>
-                <Button key="close-improved" plain dimColor onPress={() => void closeImproved($)}>
-                  {t.close}
-                </Button>
-              </Box>
-            </Box>
           )}
         </Box>
 
-        {/* ---- Dictionary: search, entries, add ---- */}
+        {/* ---- What I heard ---- */}
+        {fresh && fresh.intent !== '' && (
+          <Box flexDirection="column" borderStyle="round" borderColor="subtle" paddingX={1}>
+            <Text dimColor size="caption" weight="semibold">
+              {v.heard.toUpperCase()}
+            </Text>
+            <Text italic wrap="wrap">
+              {fresh.intent}
+            </Text>
+          </Box>
+        )}
+
+        {/* ---- 2. Your words, by what each does for the prompt ---- */}
+        {offers.length > 0 && (
+          <Box flexDirection="column" gap={1}>
+            <Box flexDirection="row" justifyContent="space-between" alignItems="center">
+              {heading(v.words)}
+              <Text dimColor size="footnote">
+                {fresh ? t.pickHint : t.instant}
+              </Text>
+            </Box>
+            {KINDS.filter(k => offers.some(o => o.kind === k)).map(k => (
+              <Box key={`kind:${k}`} flexDirection="column">
+                <Text wrap="wrap">
+                  <Text weight="semibold">{v.kind[k].name}</Text>
+                  <Text dimColor size="footnote">
+                    {`  ${v.kind[k].does}`}
+                  </Text>
+                </Text>
+                {offers.filter(o => o.kind === k).map(entry)}
+              </Box>
+            ))}
+          </Box>
+        )}
+
+        {/* ---- Picked: retell it yourself, or weave ---- */}
+        {chosen.length > 0 && (
+          <Box flexDirection="column" gap={1} borderStyle="round" borderColor="warning" paddingX={1}>
+            <Text color="warning" size="caption" weight="semibold">
+              {`◆ ${v.picked(chosen.length).toUpperCase()}`}
+            </Text>
+            <Text wrap="wrap">
+              {chosen.map((o, i) => (
+                <Text>
+                  {i > 0 ? '  ·  ' : ''}
+                  {marks(text, [o.w]).length > 0 ? marked(`✓ ${o.w}`) : <Text weight="semibold">{o.w}</Text>}
+                </Text>
+              ))}
+            </Text>
+            <Text dimColor size="footnote" wrap="wrap">
+              {t.retellHint}
+            </Text>
+            <Box flexDirection="row" gap={2} alignItems="center">
+              <Button key="weave" variant="primary" onPress={() => void weaveIn($)}>
+                {isWeaving ? v.weaving : `✦ ${v.weaveIt}`}
+              </Button>
+              <Button key="keep" plain onPress={() => void keep($, chosen)}>
+                {v.keep}
+              </Button>
+            </Box>
+            {isWeaving && <Progress label={v.weaving} color="warning" />}
+          </Box>
+        )}
+
+        {/* ---- 3. Woven: your prompt, with your words in it ---- */}
+        {w && w.text !== '' && (
+          <Box flexDirection="column" gap={1} borderStyle="round" borderColor="claude" paddingX={1}>
+            <Text color="claude" size="caption" weight="semibold">
+              {`✦ ${v.weave.toUpperCase()}`}
+            </Text>
+            <Text wrap="wrap">
+              {pieces(w.text, w.words).map(p => (p.isMarked ? marked(p.text) : <Text>{p.text}</Text>))}
+            </Text>
+            {w.isDone && w.notes.length > 0 && (
+              <Box flexDirection="column">
+                {w.notes.map(x => (
+                  <Text dimColor size="footnote" wrap="wrap">
+                    <Text color={x.used ? 'warning' : 'subtle'} weight="semibold">
+                      {`${x.used ? '◆' : '◇'} ${x.w}`}
+                    </Text>
+                    {`  ${x.used ? t.used : t.skipped}${x.note ? ` · ${x.note}` : ''}`}
+                  </Text>
+                ))}
+              </Box>
+            )}
+            {w.isDone && (
+              <Box flexDirection="column" gap={1}>
+                <Box flexDirection="row" gap={2} alignItems="center">
+                  <Button key="to-box" variant="primary" onPress={() => void toBox($)}>
+                    {t.toBox}
+                  </Button>
+                  <Button
+                    key="copy"
+                    variant="secondary"
+                    onPress={async press => {
+                      const r = await $.ui.copy({ text: w.text, surface: press.surface })
+                      $.ui.toast(r.isCopied ? v.copied : t.cannotCopy)
+                    }}
+                  >
+                    {v.copy}
+                  </Button>
+                  <Button key="keep-editing" plain onPress={() => void keepEditing($)}>
+                    {t.keepEditing}
+                  </Button>
+                </Box>
+                <Text dimColor size="footnote" wrap="wrap">
+                  {t.readAloud}
+                </Text>
+              </Box>
+            )}
+          </Box>
+        )}
+
+        {/* ---- Your shelf: the words you keep ---- */}
         <Box flexDirection="column" gap={1} marginTop={1}>
           <Box flexDirection="row" justifyContent="space-between" alignItems="center">
-            {heading(t.dictionary)}
+            <Button key="shelf" plain onPress={() => void update($, shelfOpen, x => !x)}>
+              <Text color="claude" size="caption" weight="semibold">
+                {`${v.shelf.toUpperCase()}  ${showShelf ? '▾' : '▸'}`}
+              </Text>
+            </Button>
             <Text color={bySem ? 'suggestion' : undefined} dimColor={!bySem} size="footnote" tabular>
               {status}
             </Text>
@@ -603,11 +826,10 @@ export const register: Register = (on, options) => {
             value={q}
             placeholder={t.searchPlaceholder}
             submitLabel={t.meaningLabel}
-            autoFocus
-            onInput={v => void update($, query, () => v)}
-            onSubmit={async v => {
-              await update($, query, () => v)
-              await searchByMeaning($, v)
+            onInput={x => void update($, query, () => x)}
+            onSubmit={async x => {
+              await update($, query, () => x)
+              await searchByMeaning($, x)
             }}
           />
           {isBusy && <Progress label={t.searchingMeaning} color="suggestion" />}
@@ -629,54 +851,54 @@ export const register: Register = (on, options) => {
               </Text>
             </Box>
           ) : (
-            <Box flexDirection="column">
-              {shown.map(x =>
-                opened === x.w ? (
-                  <Box
-                    key={`o:${x.w}`}
-                    flexDirection="column"
-                    gap={1}
-                    borderStyle="round"
-                    borderColor="claude"
-                    paddingX={1}
-                    marginY={1}
-                  >
+            showShelf && (
+              <Box flexDirection="column">
+                {shown.map(x =>
+                  opened === x.w ? (
+                    <Box
+                      key={`o:${x.w}`}
+                      flexDirection="column"
+                      gap={1}
+                      borderStyle="round"
+                      borderColor="claude"
+                      paddingX={1}
+                      marginY={1}
+                    >
+                      <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
+                        <Text color="claude" weight="bold" size="heading">
+                          {x.w}
+                        </Text>
+                      </Button>
+                      <Text wrap="wrap">{x.d}</Text>
+                      <Button key={`del:${x.w}`} plain dimColor={armedFor !== x.w} onPress={remove(x.w)}>
+                        <Text color={armedFor === x.w ? 'error' : undefined} size="footnote">
+                          {armedFor === x.w ? t.removeArmed : t.remove}
+                        </Text>
+                      </Button>
+                    </Box>
+                  ) : (
                     <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
-                      <Text color="claude" weight="bold" size="heading">
-                        {x.w}
+                      <Text weight="semibold">{x.w}</Text>
+                      <Text dimColor wrap="truncate-end">
+                        {'   '}
+                        {x.d}
                       </Text>
                     </Button>
-                    <Text wrap="wrap">{x.d}</Text>
-                    <Button key={`del:${x.w}`} plain dimColor={armedFor !== x.w} onPress={remove(x.w)}>
-                      <Text color={armedFor === x.w ? 'error' : undefined} size="footnote">
-                        {armedFor === x.w ? t.removeArmed : t.remove}
-                      </Text>
-                    </Button>
-                  </Box>
-                ) : (
-                  <Button key={`w:${x.w}`} plain onPress={toggle(x.w)}>
-                    <Text weight="semibold">{x.w}</Text>
-                    <Text dimColor wrap="truncate-end">
-                      {'   '}
-                      {x.d}
-                    </Text>
-                  </Button>
-                ),
-              )}
-            </Box>
+                  ),
+                )}
+              </Box>
+            )
           )}
-        </Box>
-
-        <Box flexDirection="column" gap={1} marginTop={1}>
-          {heading(t.addTitle)}
-          <Input
-            key={`add-${n}`}
-            placeholder={t.addPlaceholder}
-            submitLabel={t.addLabel}
-            onSubmit={async v => {
-              if (await add($, v)) await update($, nonce, k => k + 1)
-            }}
-          />
+          {showShelf && (
+            <Input
+              key={`add-${n}`}
+              placeholder={t.addPlaceholder}
+              submitLabel={t.addLabel}
+              onSubmit={async x => {
+                if (await add($, x)) await update($, nonce, k => k + 1)
+              }}
+            />
+          )}
         </Box>
       </Box>
     )
