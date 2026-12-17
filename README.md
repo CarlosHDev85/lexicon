@@ -48,7 +48,9 @@ Then it is up to you:
 
 The words you pick go on **your shelf**, so you leave every session with a few more.
 
-## Two ways to use it
+## Ways to use it
+
+**Codex skill 1.0** · [Download ZIP / Descargar ZIP](https://github.com/CarlosHDev85/lexicon/raw/main/lexicon-1.0.zip) · [Installation, demo and ChatGPT fallback · Instalación y demo](INSTALL.md). Run `node tools/generate-skill-references.mjs` after bank changes and append `--check` to verify parity.
 
 **The Claude Code mod** (this repo): a pane beside the chat.
 
