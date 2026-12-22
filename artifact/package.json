@@ -2,6 +2,15 @@
   "name": "lexicon-artifact",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "test": "node build.mjs && node test.mjs" },
-  "devDependencies": { "esbuild": "0.25.10" }
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test.mjs",
+    "web:build": "node web/build.mjs",
+    "web": "npm run web:build && node web/server.mjs",
+    "web:test": "npm run web:build && node web/test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright-core": "1.57.0"
+  }
 }

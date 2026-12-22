@@ -1,0 +1,130 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --lime: #daff74; --ink: #fffef4; background: #000; color: var(--ink); font: clamp(18px,1.85vw,31px)/1.2 "Times New Roman", serif }
+body { margin: 0; min-height: 100svh; padding: 0 2.6vw; display: flex; flex-direction: column }
+header, .line, .input, footer, #picks, nav, .title, button, .row { display: flex; align-items: center }
+header { gap: 2.2vw; padding: .48em .35em .8em }
+#languages { display: flex; border-radius: 2em; border: 1px solid #55564d; padding: 2px; font: 600 14px system-ui, sans-serif }
+#languages button { min-width: 42px; min-height: 32px; border-radius: 2em }
+#languages [aria-pressed=true] { color: #111; background: var(--ink) }
+h1, h2, p { margin: 0 }
+h1 { margin-right: auto; font-size: 2.2em; letter-spacing: -.055em; line-height: 1 }
+button, select, textarea, input { color: inherit; font: inherit; border: none; background: transparent; padding: 0 }
+button, select { cursor: pointer; gap: .42em; min-height: 38px; justify-content: center }
+option { background: #111 }
+button:hover, select:hover, a, #count, #pick, .lit, #example { color: var(--lime) }
+button:disabled { opacity: .6; cursor: wait }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px }
+svg { width: 1.24em; fill: none; stroke: currentColor; stroke-width: 1.5 }
+#connect, #save, #retell, #weave, #reset, dialog button:not(#close), .chip { border: 1px solid #888; border-radius: .48em; font-size: .84em; padding: .3em .65em }
+#connect { color: var(--lime); border-color: #98ae59 }
+main { flex: 1; display: flex; flex-direction: column }
+.line { justify-content: space-between; margin: 0 .5em .14em }
+#source, #status, #why, nav, #hint, #reset, #credit, #after { color: #c2c0bb; font-size: .73em }
+#credit { margin: .5em .6em 0 }
+#credit, #source, #after, #status, #hint { font: 400 clamp(14px, 1.13vw, 18px)/1.4 system-ui, sans-serif }
+#empty { position: relative; width: min(57vw, 28em); text-align: center }
+#empty p { margin-top: .75em }
+#credit a { color: inherit; text-underline-offset: 3px }
+#hint { flex: 1 1 220px }
+#after { margin: 1em 0 .3em }
+#example strong { font-weight: normal; text-decoration: underline; text-underline-offset: .15em }
+.input { border-radius: .5em; box-shadow: inset 0 0 0 1px #ddd; background: #090909; overflow: hidden }
+.input:focus-within { box-shadow: inset 0 0 0 2px var(--lime) }
+textarea { resize: none; flex: 1; width: 100%; font-size: 1.13em; padding: .4em .82em; max-height: 25svh; field-sizing: content }
+textarea:focus { outline: none }
+textarea::placeholder { color: #f2f1ea; opacity: 1 }
+#mic { padding: .42em; margin-right: .35em }
+#mic[aria-pressed=true] { color: #ffa89b }
+.lime, .chip { background: var(--lime); color: #101403; border: 0; font-weight: bold }
+.lime:hover, .chip:hover { background: #edffbc; color: black }
+#find { align-self: stretch; padding: .48em .78em; white-space: nowrap }
+#status:not(:empty) { padding: .55em .6em 0; overflow-wrap: anywhere }
+#stage { position: relative; flex: 1; display: grid; place-items: center; min-height: 52svh; padding: 2.3em 0 2.8em }
+canvas { position: absolute; inset: 0 -2.6vw; width: calc(100% + 5.2vw); height: 100%; pointer-events: none;
+  mask-image: linear-gradient(transparent,black 10%,black 90%,transparent) }
+article { position: relative; width: 49vw; overflow-wrap: anywhere; text-shadow: 0 0 12px #000, 0 0 20px #000 }
+.title { gap: .75em }
+h2 { min-width: 0; font-size: 1.65em; line-height: 1 }
+.title h2 { font-size: clamp(1.6rem,12.7vw,22svh); letter-spacing: -.055em }
+#word { display: block; text-align: left; line-height: .98; letter-spacing: inherit; max-width: 100% }
+article[data-size=medium] h2 { font-size: min(7.6vw,15svh) }
+article[data-size=long] h2 { font-size: min(5vw,10svh) }
+article[data-size=huge] h2 { font-size: min(3.75vw,8svh) }
+#pick { padding: .3em; flex: none }
+#pick svg { width: 1.43em }
+#pick[aria-pressed=true] svg { fill: var(--lime) }
+#pick[aria-pressed=true] #plus { stroke: black; fill: none }
+#kind { display: block; margin: .1em 0 .45em; font-size: 1em; color: #cccbbf }
+#definition, #example { font-size: 1.18em; line-height: 1.14 }
+#example { font-style: italic; margin-top: .24em; max-height: max(8em, 27svh); overflow: auto }
+#why:not(:empty) { margin-top: .55em }
+nav, #pause { position: absolute; bottom: .35em }
+nav { gap: 1em; background: #000c; padding: 0 .5em; border-radius: 2em }
+nav button { font-size: 1.45em; min-width: 40px }
+#more { font-size: 1em; text-decoration: underline }
+#pause { right: 0; color: #b7b7ad; font: 16px sans-serif; width: 40px }
+footer { border-top: 1px solid #c1c1b8; gap: .7em; padding: .62em 0 .94em; flex-wrap: wrap }
+#picks, .row { flex-wrap: wrap; gap: .5em; max-width: 100% }
+.chip { max-width: 100%; overflow-wrap: anywhere }
+.chip.lit { background: #141810; color: var(--lime); border-color: var(--lime) }
+#save { margin-left: auto }
+dialog { color: var(--ink); background: #10110f; width: min(620px,94vw); max-height: 88svh; border: 1px solid #55564d; border-radius: 18px; padding: 26px; font-size: clamp(18px,1.55vw,24px); overflow-wrap: anywhere }
+dialog::backdrop { background: #000c }
+#close { float: right; font-size: 1.6em; width: 40px }
+#heading { margin-bottom: .7em }
+#content > * { margin: .65em 0 }
+#content button { font-size: 1em!important }
+code { display: block; color: var(--lime); font-size: .83em }
+#content input { width: 100%; padding: .5em; background: #222 }
+#content p { white-space: pre-wrap }
+#content .row button:first-child { background: var(--lime); color: #101403; border-color: var(--lime) }
+#content .row button:first-child:hover { background: #edffbc }
+#content section { border-top: 1px solid #444; padding-top: .5em }
+#content section p { margin: .38em 0 }
+mark { background: var(--lime); color: black }
+[hidden] { display: none!important }
+@media(max-width:760px) {
+  body { padding: 0 4vw }
+  header { flex-wrap: wrap; padding: .65em 0; gap: .5em .75em }
+  h1 { font-size: 1.94em }
+  #model { margin-left: auto }
+  #connect { font-size: 17px }
+  .line { margin: .35em 0 }
+  .input { flex-wrap: wrap }
+  #find { width: 100%; min-height: 46px }
+  textarea { padding: .68em; font-size: 19px; min-height: 4em }
+  #stage { min-height: 46svh; padding: 3em 0 }
+  canvas { inset: 0 -4vw; width: calc(100% + 8vw) }
+  article, #empty { width: 74vw }
+  .title { gap: .35em }
+  .title h2 { font-size: 19vw }
+  article[data-size=medium] h2 { font-size: 11vw }
+  article[data-size=long] h2 { font-size: 8vw }
+  article[data-size=huge] h2 { font-size: 7vw }
+  #definition, #example { font-size: 1.08em }
+  #kind { font-size: 1em }
+  #pick svg { width: 1.28em }
+  #source, #status, #why, #credit, #hint, #after, nav { font-size: 14px }
+  nav { gap: .55em }
+  footer { gap: .45em }
+  #save { margin-left: 0 }
+}
+@media(max-width:620px) {
+  header { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "brand brand shelf" "langs model key" }
+  h1 { grid-area: brand }
+  #shelf { grid-area: shelf; justify-self: end }
+  #model { grid-area: model; justify-self: end }
+  #languages { grid-area: langs }
+  #connect { grid-area: key }
+  #languages button { min-width: 36px; min-height: 30px }
+  footer { padding-bottom: max(1em, env(safe-area-inset-bottom)) }
+  #weave { order: -1; width: 100%; font-size: 1.05em; min-height: 46px }
+}
+@media(max-width:360px) {
+  header { gap: .4em }
+  #connect { font-size: 15px; padding: .3em }
+  #shelf { font-size: 16px }
+  #pick svg { width: 1em }
+  #languages button { min-width: 32px }
+}
+@media(prefers-reduced-motion:reduce) { #pause { display: none } }

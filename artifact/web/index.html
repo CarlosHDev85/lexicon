@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://127.0.0.1:4317; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Mejora tus prompts sin perder tu voz. Find the right words for your prompt in English or Spanish.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>LexiCon · Diccionario inverso</title>
+  <link rel="stylesheet" href="./orbit.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <h1>LexiCon</h1>
+  <button id="shelf"><svg viewBox="0 0 24 24"><path d="M1 4q5-3 11 0 6-3 11 0v16q-5-3-11 0-6-3-11 0zM12 4v16"/></svg><span id="shelf-label">Tu estante</span> <span id="count"></span></button>
+  <div id="languages" role="group" aria-label="Idioma"><button id="es" lang="es" aria-label="Español">ES</button><button id="en" lang="en" aria-label="English">EN</button></div>
+  <select aria-label="Modelo" id="model"><option value="luna">Luna</option><option value="haiku">Haiku</option></select>
+  <button id="connect">Conectar clave</button>
+</header>
+<main>
+  <section>
+    <div class="line"><label id="spill" for="draft">Suéltalo</label><span id="source">Diccionario local</span></div>
+    <div class="input">
+      <textarea id="draft" rows="1" maxlength="8000" placeholder="Cuéntalo como te salga…"></textarea>
+      <button id="mic" aria-label="Dictar en español" title="Dictar en español"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg></button>
+      <button id="find" class="lime"><span id="find-label">Busca mis palabras</span> <svg viewBox="0 0 24 24"><path d="M1 12h21m-8-8 8 8-8 8"/></svg></button>
+    </div>
+    <div id="credit"><span>Ejemplo original</span><a target="_blank" rel="noopener noreferrer" hidden>xQc · Ver fragmento ↗</a></div>
+    <p id="status" role="status"></p>
+  </section>
+  <section id="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div id="empty" hidden><h2></h2><p></p></div>
+    <article>
+      <div class="title"><h2><button id="word" title="Elegir palabra"></button></h2>
+      <button id="pick" aria-label="Elegir palabra"><svg viewBox="0 0 24 32"><path d="M2 30V4Q2 2 4 2H20Q22 2 22 4V30L12 25Z"/><path id="plus" d="M6 13h12M12 7v12"/></svg></button></div>
+      <em id="kind"></em>
+      <p id="definition"></p><p id="why"></p>
+      <p id="after">Así queda tu prompt</p><p id="example"></p>
+    </article>
+    <nav id="nav" aria-label="Palabras"><button id="prev" aria-label="Anterior">←</button><span id="position"></span><button id="next" aria-label="Siguiente">→</button><button id="more" hidden>Más palabras</button></nav>
+    <button id="pause" aria-label="Pausar movimiento" title="Pausar movimiento">Ⅱ</button>
+  </section>
+</main>
+<footer>
+  <span id="margin-label">En el margen</span><div id="picks"></div><span id="hint">Elige las palabras que te suenen y mejora tu prompt sin perder tu voz.</span>
+  <button id="save" hidden>Guardar</button><button id="retell" hidden>Lo intento yo</button>
+  <button class="lime" id="weave" hidden>Mejorar mi prompt</button>
+  <button id="reset" hidden>Empezar de nuevo</button>
+</footer>
+<dialog aria-labelledby="heading">
+  <button id="close" aria-label="Cerrar">×</button>
+  <h2 id="heading"></h2><div id="content"></div>
+</dialog>
+<noscript>Activa JavaScript para usar LexiCon. Enable JavaScript to use LexiCon.</noscript>
+</body></html>
