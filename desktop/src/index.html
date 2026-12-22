@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LexiCon</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vosk.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>LexiCon</h1>
+  <button id="float" title="Chat flotante · Siempre encima" aria-label="Chat flotante"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1" fill="currentColor"/></svg></button>
+  <button id="shelf"><svg viewBox="0 0 24 24"><path d="M1 4q5-3 11 0 6-3 11 0v16q-5-3-11 0-6-3-11 0zM12 4v16"/></svg>Tu estante <span id="count"></span></button>
+  <button id="settings" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
+</header>
+<section class="controls">
+  <button class="mini" id="grip" title="Arrastra para mover" aria-label="Mover chat">⠿ LexiCon</button>
+  <select id="compactMood" aria-label="Ambiente del chat flotante" title="Ambiente del chat"></select>
+  <button id="mic"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg><span id="voiceState">Voz apagada</span></button>
+  <button id="screen"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/></svg><span id="screenState">Sin captura</span></button>
+  <button id="pause">Ⅱ Pausar</button>
+  <button class="mini" id="restore" aria-label="Volver a la vista completa" title="Volver a la vista completa"><svg viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6M3 3l7 7m4 4 7 7M21 3l-7 7m-4 4-7 7"/></svg></button>
+</section>
+<main>
+  <section id="stage">
+    <canvas aria-hidden="true"></canvas>
+    <article>
+      <div id="title"><h2><button id="word" title="Guardar o quitar del estante"></button></h2>
+      <button id="pick" aria-label="Guardar palabra"><svg viewBox="0 0 24 32"><path d="M2 30V4Q2 2 4 2H20Q22 2 22 4V30L12 25Z"/><path id="plus" d="M6 13h12M12 7v12"/></svg></button></div>
+      <em id="kind"></em>
+      <p id="definition"></p>
+      <p id="example"></p>
+    </article>
+    <button id="motion" title="Pausar movimiento" aria-label="Pausar movimiento">Ⅱ</button>
+  </section>
+  <aside>
+    <div class="line"><select id="mode" aria-label="Modo de chat"><option value="words">Solo palabras</option><option value="stream">Modo stream</option></select>
+      <select id="mood" aria-label="Ambiente del chat" title="Ambiente del chat" hidden>
+        <option value="mix">Mixto</option><option value="creative">Creativo</option><option value="fun">Cotorreo</option><option value="game">Gaming</option>
+      </select>
+      <span id="source">Diccionario local</span>
+    </div>
+    <div id="featured" aria-live="polite" hidden></div>
+    <div id="feed" role="log" aria-label="Chat de espectadores ficticios"></div>
+    <p id="notice" role="status"></p>
+    <div class="input">
+      <textarea rows="1" id="draft" aria-label="Tu idea" maxlength="8000" placeholder="Suéltalo como te salga…"></textarea>
+      <button id="emotes" aria-label="Emotes del chat" title="Emotes del chat" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9v2m8-2v2m-9 3q5 6 10 0"/></svg></button>
+      <button id="send" class="lime" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M1 12h21m-8-8 8 8-8 8"/></svg></button>
+    </div>
+    <div class="line extra"><button id="demo">Probar ejemplo local ↗</button><button id="profile">Equilibrado</button></div>
+  </aside>
+</main>
+<footer>
+  <div class="line"><span>Gasto estimado · USD</span><button id="account">Conectar clave</button></div>
+  <div class="line" id="cost"></div>
+  <button class="mini" id="resize" aria-label="Cambiar tamaño" title="Arrastra para ajustar el tamaño"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M12 20l8-8"/></svg></button>
+</footer>
+<dialog id="picker" aria-label="Emotes del chat">
+  <div class="line"><b>Emotes del chat</b><button class="close" aria-label="Cerrar">×</button></div>
+  <div class="line" id="faces"></div>
+</dialog>
+<dialog id="detail">
+  <div class="line"><h2 id="term"></h2><button class="close" aria-label="Cerrar">×</button></div>
+  <p id="meaning"></p><em id="usage"></em>
+  <button class="lime" id="keep">Guardar</button>
+</dialog>
+<dialog id="options">
+  <div class="line"><h2>Ajustes</h2><button aria-label="Cerrar" class="close">×</button></div>
+  <h3>Conexión</h3>
+  <p id="identity"></p>
+  <p id="totals"></p>
+  <select id="provider" aria-label="Proveedor">
+    <option value="local">Diccionario local · 265 términos</option>
+    <option value="openai">OpenAI · GPT-6 Luna</option>
+    <option value="anthropic">Anthropic · Claude Haiku 5.5</option>
+  </select>
+  <div id="cloud" hidden>
+    <p id="keyInfo"></p>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="Clave personal">
+    <p>El proveedor recibe tus envíos y cobra por uso. El audio se queda en este equipo. En Modo stream puedes apagar la memoria de sesión en Chat y ritmo.</p>
+  </div>
+  <button class="outline" id="connect">Volver al modo local</button>
+  <button id="forget" hidden>Borrar clave guardada</button>
+  <p id="connectionStatus" role="status"></p>
+  <label>Tope de sesión en USD por clave y modelo<input id="budget" type="number" step=".01" min=".01" value="1"></label>
+  <p>Solo uso de LexiCon. Aviso al 80 %. Pausa al alcanzar el tope o si falta el costo. La última consulta puede rebasarlo.</p>
+  <h3 id="chatHead">Chat y ritmo</h3>
+  <select id="chatMode" aria-label="Modo de chat en ajustes"><option value="words">Solo palabras</option><option value="stream">Modo stream</option></select>
+  <section id="streamInfo" hidden>
+    <label>Ambiente<select id="chatMood"></select></label>
+    <p id="moodInfo"></p>
+    <p>Las suscripciones son ficticias y gratuitas. Toca una palabra subrayada para verla o guardarla.</p>
+    <label>Memoria de sesión<input id="memory" type="checkbox" checked></label>
+    <p>Con una clave, el proveedor recibe hasta tres notas recientes y un resumen. Puede aumentar el gasto en tokens. Las capturas anteriores no se reenvían.</p>
+    <div class="line"><span id="memoryState" role="status"></span><button id="clearMemory" class="outline">Olvidar</button></div>
+  </section>
+  <select id="preset" aria-label="Perfil"><option>Ahorro</option><option selected>Equilibrado</option><option>En vivo</option></select>
+  <label>Comentarios por consulta<select id="pace"><option>1</option><option selected>2</option><option>3</option></select>
+    <select id="streamPace" hidden><option value="auto">3 a 5</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  </label>
+  <h3 id="voiceHead">Voz local · Español</h3>
+  <p id="voiceInfo"></p>
+  <label>Texto nuevo cada<select id="voiceEvery"><option value="5">5 s</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">1 min</option></select></label>
+  <button class="outline" id="listen">Activar micrófono</button>
+  <h3 id="screenHead">Capturas</h3>
+  <select id="scope" aria-label="Qué capturar"><option value="window">Una ventana</option><option value="monitor">Pantalla completa</option></select>
+  <p id="screenInfo"></p>
+  <label>Captura cada<select id="screenEvery"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option></select></label>
+  <button class="outline" id="choose">Elegir ventana</button>
+  <select hidden aria-label="Ventana o pantalla" id="windows"></select>
+  <button hidden class="outline" id="share">Activar capturas y enviar</button>
+  <p id="windowStatus" role="status"></p>
+  <p>Al pausar o cambiar de proveedor se apagan ambas fuentes y se descarta el texto pendiente. Las consultas ya enviadas pueden generar gasto.</p>
+  <button class="lime close">Listo</button>
+</dialog>
+<dialog id="library">
+  <div class="line"><h2>Tu estante</h2><button class="close" aria-label="Cerrar">×</button></div>
+  <div id="saved"></div>
+</dialog>
+</body>
+</html>

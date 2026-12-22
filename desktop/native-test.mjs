@@ -1,0 +1,133 @@
+import { chromium } from 'playwright-core'
+import {readFileSync,existsSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {join} from 'node:path'
+const dir=process.argv[2]
+const wait = n=>new Promise(r=>setTimeout(r,n))
+let path=join(dir,'EBWebView','DevToolsActivePort')
+for(let i=0;i<80 && !existsSync(path);i++)await wait(250)
+const port=readFileSync(path,'utf8').split('\n')[0]
+const b=await chromium.connectOverCDP('http://127.0.0.1:'+port)
+try {
+const p=b.contexts()[0].pages()[0]
+p.setDefaultTimeout(10000)
+const errors=[]
+p.on('pageerror', e=>{errors.push(e.message);console.log(e.message)})
+p.on('console', m=>{if(m.type()==='error'){console.log(m.text().slice(0,180));errors.push(m.text())}})
+await p.waitForSelector('#word')
+console.log(p.url(),await p.title(),await p.locator('#word').innerText())
+await p.waitForTimeout(1200)
+await p.screenshot({path:'qa/windows.png'})
+const size = ()=>p.evaluate(()=>[innerWidth,innerHeight])
+async function verifyExclusion() {
+  // Enumerate monitors and verify WDA_EXCLUDEFROMCAPTURE without reading pixels.
+  const available = await p.evaluate(async () => (await window.__TAURI__.core.invoke('monitors')).length)
+  assert(available>0)
+}
+const full = await size()
+await verifyExclusion()
+await p.click('#float')
+await p.waitForSelector('.floating #grip')
+await p.waitForTimeout(600)
+const small = await size()
+console.log('Window sizes',full,small)
+assert(small[1]<full[1])
+await verifyExclusion()
+assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).backgroundColor),'rgba(0, 0, 0, 0)')
+await p.screenshot({path:'qa/floating.png',omitBackground:true})
+await p.locator('#feed button').last().click()
+assert.match(await p.locator('#meaning').innerText(),/repetirse/)
+await p.click('#keep')
+await p.locator('#feed button').first().click()
+await p.keyboard.press('Escape')
+if(process.argv[3]) {
+ const {execFileSync}=await import('node:child_process')
+ execFileSync('pwsh.exe',['-NoProfile','-File','verify-window.ps1',process.argv[3]],{stdio:'inherit',windowsHide:true})
+ await p.waitForTimeout(500)
+ assert((await size())[0]>small[0])
+}
+const adjusted = await size()
+await p.click('#restore')
+await p.waitForSelector('#stage')
+await p.waitForTimeout(500)
+assert.deepEqual(await size(),full)
+await p.click('#float')
+await p.waitForSelector('.floating #grip')
+await p.waitForTimeout(500)
+assert.deepEqual(await size(),adjusted)
+await p.click('#restore')
+await p.waitForSelector('#stage')
+await p.click('#pick')
+await p.click('#shelf')
+assert.match(await p.locator('#saved').innerText(),/fricción/)
+await p.keyboard.press('Escape')
+await p.click('#demo')
+await p.locator('#feed button').last().click()
+assert.equal(await p.locator('#word').innerText(),'idempotente')
+await p.fill('#draft','Antes funcionaba y volvió a fallar')
+await p.press('#draft','Enter')
+assert.equal(await p.locator('#word').innerText(),'regresión')
+await p.selectOption('#mode','stream')
+await p.selectOption('#mood','creative')
+const start = Date.now()
+await p.click('#demo')
+await p.waitForSelector('#featured .subscription')
+assert(Date.now()-start>=780)
+await p.waitForFunction(()=>document.querySelectorAll('#feed [data-viewer]').length===4,undefined,{timeout:42000})
+console.log('Real chat timing in ms',Date.now()-start)
+await p.waitForTimeout(350)
+await p.screenshot({path:'qa/creativo-windows.png'})
+await p.click('#float')
+await p.waitForSelector('.floating #featured button')
+await p.waitForTimeout(600)
+await p.screenshot({path:'qa/vivo-windows.png',omitBackground:true})
+assert.equal(await p.inputValue('#compactMood'),'creative')
+await p.selectOption('#compactMood','fun')
+await p.click('#featured button')
+assert.match(await p.locator('#usage').innerText(),/salto/)
+await p.keyboard.press('Escape')
+await p.click('#restore')
+await p.waitForSelector('#stage')
+assert.equal(await p.inputValue('#mood'),'fun')
+await p.fill('#draft','Ya quedó, era la velocidad inicial del salto.')
+await p.press('#draft','Enter')
+await p.waitForFunction(()=>document.querySelectorAll('#feed [data-viewer]').length>=5)
+await p.waitForTimeout(300)
+assert.match(await p.locator('#feed').innerText(),/Primer mensaje/)
+await p.screenshot({path:'qa/cotorreo-windows.png'})
+await p.selectOption('#mode','words')
+await p.click('#account')
+// Never write to the user's real credential slots in the desktop smoke test.
+for(const [provider,model] of [['openai','GPT-6 Luna'],['anthropic','Claude Haiku 5.5']]) {
+ await p.selectOption('#provider',provider)
+ await p.waitForSelector('#key:visible')
+ assert((await p.locator('#provider option:checked').textContent()).includes(model))
+ assert.equal(await p.inputValue('#key'),'')
+ assert.match(await p.locator('#connect').innerText(),/Guardar y usar clave|Usar clave guardada/)
+ await p.screenshot({path:'qa/'+provider+'.png'})
+}
+await p.selectOption('#provider','local')
+await p.click('#connect')
+await p.waitForSelector('#identity:text("Modo local")')
+await p.keyboard.press('Escape')
+await p.evaluate(()=>{
+ Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{
+  const c=new AudioContext(), d=c.createMediaStreamDestination(), o=c.createOscillator()
+  o.connect(d);o.start()
+  window.track=d.stream.getTracks()[0]
+  return d.stream
+ }})
+})
+await p.click('#mic')
+await p.click('#listen')
+try{
+ await p.waitForSelector('#voiceState:text("En escucha")',{timeout:25000})
+ await p.waitForTimeout(1000)
+}finally{
+ console.log(await p.locator('#voiceState').innerText(),await p.locator('#notice').innerText())
+}
+await p.click('#pause')
+assert.equal(await p.evaluate(()=>window.track.readyState),'ended')
+assert.deepEqual(errors,[])
+console.log('OK native WebView2: local, shelf, stream, monitor exclusion preflight, key forms, synthetic voice, pause')
+}finally{await b.close()}

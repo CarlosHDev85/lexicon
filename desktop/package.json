@@ -1,0 +1,17 @@
+{
+  "name": "lexicon-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "exe": "npm run build && cargo build --release",
+    "test": "npm run build && node test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright-core": "1.56.1"
+  },
+  "dependencies": {
+    "vosk-browser": "0.0.8"
+  }
+}
