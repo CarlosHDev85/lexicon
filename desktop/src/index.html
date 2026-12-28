@@ -26,6 +26,15 @@
 <main>
   <section id="stage">
     <canvas aria-hidden="true"></canvas>
+    <section id="officeStage" hidden>
+      <p id="officeLabel"></p>
+      <h2 id="officeTitle"></h2>
+      <p id="officeNext"></p>
+      <div class="planActions">
+        <button class="outline" id="officeEdit">Fijar meta</button>
+        <button id="guideTips" title="Cambiar a Pistas y configurar una fuente. La voz y la captura se activan por separado.">Configurar pistas</button>
+      </div>
+    </section>
     <article>
       <div id="title"><h2><button id="word" title="Guardar o quitar del estante"></button></h2>
       <button id="pick" aria-label="Guardar palabra"><svg viewBox="0 0 24 32"><path d="M2 30V4Q2 2 4 2H20Q22 2 22 4V30L12 25Z"/><path id="plus" d="M6 13h12M12 7v12"/></svg></button></div>
@@ -36,13 +45,38 @@
     <button id="motion" title="Pausar movimiento" aria-label="Pausar movimiento">Ⅱ</button>
   </section>
   <aside>
-    <div class="line"><select id="mode" aria-label="Modo de chat"><option value="words">Solo palabras</option><option value="stream">Modo stream</option></select>
+    <div class="line"><select id="mode" aria-label="Modo de chat"><option value="words">Solo palabras</option><option value="stream">Modo stream</option><option value="project">Modo proyecto</option></select>
       <select id="mood" aria-label="Ambiente del chat" title="Ambiente del chat" hidden>
         <option value="mix">Mixto</option><option value="creative">Creativo</option><option value="fun">Cotorreo</option><option value="game">Gaming</option>
+        <option value="office">Oficina</option>
       </select>
       <span id="source">Diccionario local</span>
     </div>
     <div id="featured" aria-live="polite" hidden></div>
+    <section id="officeBar" aria-label="Controles de Oficina" hidden>
+      <div id="officeActions">
+        <button id="officePlan">Mi plan</button>
+        <button id="officeTimers">Avisos</button>
+        <button id="officeAway">Dejar aquí</button>
+        <button id="officeBack">Volví</button>
+      </div>
+      <button hidden id="officeDue" aria-live="polite"></button>
+    </section>
+    <section id="brief" hidden>
+      <form id="briefForm">
+        <h2>Palabras para tu proyecto</h2>
+        <label for="project">¿En qué vas a trabajar?</label>
+        <textarea id="project" required maxlength="500" rows="2" placeholder="Un videojuego en primera persona"></textarea>
+        <label for="projectGoal">¿Qué quieres conseguir?</label>
+        <textarea id="projectGoal" required maxlength="700" rows="2" placeholder="Que las calles mojadas se vean realistas al atardecer"></textarea>
+        <button class="lime" id="generate">Ver términos</button>
+        <button type="button" id="tryProject" class="outline">Probar ejemplo local de videojuego ↗</button>
+      </form>
+      <div id="briefResults" hidden>
+        <div class="line"><span id="briefCount" role="status"></span><button class="outline" id="editProject">Editar proyecto</button></div>
+        <ol id="terms"></ol>
+      </div>
+    </section>
     <div id="feed" role="log" aria-label="Chat de espectadores ficticios"></div>
     <p id="notice" role="status"></p>
     <div class="input">
@@ -50,7 +84,7 @@
       <button id="emotes" aria-label="Emotes del chat" title="Emotes del chat" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9v2m8-2v2m-9 3q5 6 10 0"/></svg></button>
       <button id="send" class="lime" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M1 12h21m-8-8 8 8-8 8"/></svg></button>
     </div>
-    <div class="line extra"><button id="demo">Probar ejemplo local ↗</button><button id="profile">Equilibrado</button></div>
+    <div class="line extra"><button id="demo">Probar ejemplo local ↗</button><button id="officeWrap" hidden>Cierre</button><button id="profile">Equilibrado</button></div>
   </aside>
 </main>
 <footer>
@@ -70,6 +104,7 @@
 <dialog id="options">
   <div class="line"><h2>Ajustes</h2><button aria-label="Cerrar" class="close">×</button></div>
   <h3>Conexión</h3>
+  <p id="tipsGuide">Para recibir pistas, conecta una clave, fija una meta y activa una ventana o la voz. Solo se envían cambios y tu plan al proveedor. Revisa el costo y el contenido que compartes.</p>
   <p id="identity"></p>
   <p id="totals"></p>
   <select id="provider" aria-label="Proveedor">
@@ -88,14 +123,22 @@
   <label>Tope de sesión en USD por clave y modelo<input id="budget" type="number" step=".01" min=".01" value="1"></label>
   <p>Solo uso de LexiCon. Aviso al 80 %. Pausa al alcanzar el tope o si falta el costo. La última consulta puede rebasarlo.</p>
   <h3 id="chatHead">Chat y ritmo</h3>
-  <select id="chatMode" aria-label="Modo de chat en ajustes"><option value="words">Solo palabras</option><option value="stream">Modo stream</option></select>
+  <select id="chatMode" aria-label="Modo de chat en ajustes"><option value="words">Solo palabras</option><option value="stream">Modo stream</option><option value="project">Modo proyecto</option></select>
   <section id="streamInfo" hidden>
     <label>Ambiente<select id="chatMood"></select></label>
     <p id="moodInfo"></p>
-    <p>Las suscripciones son ficticias y gratuitas. Toca una palabra subrayada para verla o guardarla.</p>
+    <p id="subscriptions">Las suscripciones son ficticias y gratuitas. Toca una palabra subrayada para verla o guardarla.</p>
+    <section id="officeSettings" hidden>
+      <label>Estilo<select id="officeStyle"><option value="cast">Audiencia</option><option value="card">Ficha neutra</option></select></label>
+      <label>Ritmo<select id="officePace"><option value="focus">Foco</option><option value="tips">Pistas</option></select></label>
+      <p>En Foco solo respondo cuando lo pides. En Pistas, si activas voz o ventana, puedo comentar un cambio relevante una vez cada 10 min. Cambiar de ritmo apaga las fuentes.</p>
+      <p>Con una clave se envían tu consulta, plan y notas recientes. Tus avisos quedan en este equipo y duran hasta cerrar. Pausar los suspende.</p>
+    </section>
+    <div id="streamMemory">
     <label>Memoria de sesión<input id="memory" type="checkbox" checked></label>
     <p>Con una clave, el proveedor recibe hasta tres notas recientes y un resumen. Puede aumentar el gasto en tokens. Las capturas anteriores no se reenvían.</p>
     <div class="line"><span id="memoryState" role="status"></span><button id="clearMemory" class="outline">Olvidar</button></div>
+    </div>
   </section>
   <select id="preset" aria-label="Perfil"><option>Ahorro</option><option selected>Equilibrado</option><option>En vivo</option></select>
   <label>Comentarios por consulta<select id="pace"><option>1</option><option selected>2</option><option>3</option></select>
@@ -115,6 +158,37 @@
   <p id="windowStatus" role="status"></p>
   <p>Al pausar o cambiar de proveedor se apagan ambas fuentes y se descarta el texto pendiente. Las consultas ya enviadas pueden generar gasto.</p>
   <button class="lime close">Listo</button>
+</dialog>
+<dialog id="officeDialog" aria-labelledby="officeHeading">
+  <div class="line"><h2 id="officeHeading">Oficina</h2><button class="close" aria-label="Cerrar Oficina">×</button></div>
+  <nav id="officeTabs" aria-label="Sesión">
+    <button id="planTab">Mi plan</button><button id="timersTab">Avisos</button><button id="wrapTab">Cierre</button>
+  </nav>
+  <section id="planPane">
+    <label>¿Qué quieres dejar listo?<input id="goal" maxlength="240" placeholder="Ej. Probar el chat sin micrófono"></label>
+    <label>¿Cómo sabrás que quedó?<input id="criteria" maxlength="240" placeholder="Criterio opcional"></label>
+    <label>Último avance<input id="progress" maxlength="240" placeholder="Ya funciona con permiso"></label>
+    <label>Siguiente paso<input id="next" maxlength="240" placeholder="Denegar el permiso y enviar un mensaje"></label>
+    <p id="officeShareInfo"></p>
+    <button class="lime" id="savePlan">Guardar plan</button>
+    <div class="line"><button id="askOffice">¿Qué falta?</button><button id="phraseOffice">Afinar petición</button></div>
+    <button class="outline" id="officeOptions">Ritmo, fuentes y audiencia</button>
+  </section>
+  <section id="timersPane" hidden>
+    <div id="timerList"></div>
+    <label>Recordarme<input id="taskName" maxlength="240" placeholder="Ej. Revisar las pruebas"></label>
+    <label>Cuándo<select id="taskWhen"><option value="return">Al volver</option><option value="1">En 1 minuto</option><option value="10">En 10 minutos</option><option value="25">En 25 minutos</option><option value="60">En 1 hora</option><option value="time">A una hora…</option></select></label>
+    <label id="hourRow" hidden>Hora local<input type="time" id="taskTime"></label>
+    <p>Los avisos aparecen dentro de Oficina mientras la app esté abierta. Pausarla o cambiar de ambiente los suspende.</p>
+    <button class="lime" id="addTask">Guardar aviso</button>
+  </section>
+  <section id="wrapPane" hidden>
+    <label>Resumen editable<textarea id="wrapText" rows="7"></textarea></label>
+    <button class="outline" id="selectWrap">Seleccionar para copiar</button>
+    <p>Guarda el texto que quieras conservar antes de cerrar. La sesión solo vive en memoria.</p>
+    <button class="lime" id="endOffice">Terminar y olvidar</button>
+  </section>
+  <p id="officeFeedback" role="status"></p>
 </dialog>
 <dialog id="library">
   <div class="line"><h2>Tu estante</h2><button class="close" aria-label="Cerrar">×</button></div>

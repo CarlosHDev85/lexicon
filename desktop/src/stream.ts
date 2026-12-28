@@ -3,7 +3,7 @@ import { local } from './logic'
 
 export const streamSample = 'Antes funcionaba el salto de mi juego. Cambié la gravedad y volvió a fallar.'
 
-export type Mood = 'mix'|'creative'|'fun'|'game'
+export type Mood = 'mix'|'creative'|'fun'|'game'|'office'
 type Viewer = {name:string, color:string, badge:'mod'|'vip'|'sub', voice:string, mood:Mood}
 export type Cast = Viewer[]
 

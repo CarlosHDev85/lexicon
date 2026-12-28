@@ -5,7 +5,10 @@
   "scripts": {
     "build": "node build.mjs",
     "exe": "npm run build && cargo build --release",
-    "test": "npm run build && node test.mjs"
+    "test": "node project-test.mjs && npm run test:office && npm run build && node test.mjs",
+    "test:office": "node office-test.mjs",
+    "mac": "node macos/build.mjs",
+    "mac:test": "node macos/build.mjs --test"
   },
   "devDependencies": {
     "esbuild": "0.25.10",

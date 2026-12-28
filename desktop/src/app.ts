@@ -1,13 +1,15 @@
 import { norm, readReading, type Offer } from '../../hooks/core'
+import { localProject } from './project'
 import { orbit } from './orbit'
 import { listen } from './voice'
 import { cast, localLines, parseStream, streamSample, type Cast, type Mood } from './stream'
 import { Rhythm } from './rhythm'
 import { badge, codes, emote, message } from './emotes'
 import { limit, local, periods, record, sample, voices, type Account, type Ledger } from './logic'
+import { invoke, mac, system, vault } from './native'
+import { createOffice } from './office-ui'
+import type { OfficeIntent, OfficeSource } from './office'
 
-declare global { interface Window { __TAURI__: {core:{invoke<T>(cmd:string,args?:object):Promise<T>}} } }
-const invoke = <T>(cmd:string,args?:object) => window.__TAURI__.core.invoke<T>(cmd,args)
 const el = (id:string) => document.getElementById(id)!
 const button = (id:string) => el(id) as HTMLButtonElement
 const field = (id:string) => el(id) as HTMLInputElement
@@ -35,7 +37,7 @@ function updateRegion() {
   const modal = document.querySelector('dialog[open]')
   if (modal) add(modal)
   else {
-    for (const node of document.querySelectorAll('.controls,.input,#featured,#notice:not(:empty),footer')) add(node)
+    for (const node of document.querySelectorAll('.controls,.input,#brief,#featured,#officeBar,#notice:not(:empty),footer')) add(node)
     const clip = feed.getBoundingClientRect()
     for (const row of feed.children) add(row,clip)
     if (feed.offsetWidth > feed.clientWidth) {
@@ -47,7 +49,7 @@ function updateRegion() {
   })
 }
 const geometry = new ResizeObserver(scheduleRegion)
-for (const node of document.querySelectorAll('#feed,dialog,footer,.controls,.input,#featured,#notice')) geometry.observe(node)
+for (const node of document.querySelectorAll('#feed,dialog,footer,.controls,.input,#brief,#featured,#officeBar,#notice')) geometry.observe(node)
 new MutationObserver(scheduleRegion).observe(document.body,{subtree:true,childList:true,attributeFilter:['open']})
 feed.addEventListener('scroll',scheduleRegion)
 window.addEventListener('resize',scheduleRegion)
@@ -59,7 +61,7 @@ async function toggleChat() {
     document.documentElement.classList.toggle('floating',enabled)
     feed.scrollTop = feed.scrollHeight
     scheduleRegion()
-  } catch { notice('No se pudo cambiar el modo de ventana. Abre LexiCon para Windows.') }
+  } catch { notice(mac ? 'Sal de pantalla completa antes de abrir el chat flotante.' : 'No se pudo cambiar el modo de ventana. Abre LexiCon para Windows.') }
   finally { button('float').disabled = button('restore').disabled = false }
 }
 button('float').onclick = button('restore').onclick = toggleChat
@@ -71,7 +73,8 @@ for (const id of ['grip','resize']) {
   }
 }
 button('keep').onclick = () => {
-  button('pick').click()
+  if (dialogWord) toggleSaved(dialogWord)
+  else button('pick').click()
   detail.close()
 }
 const notice = (message:string) => { el('notice').textContent = message }
@@ -79,6 +82,13 @@ const draft = el('draft') as HTMLTextAreaElement
 const names = {sharpen:'Dilo más preciso',craft:'Términos del oficio',bar:'Sube el listón',spark:'Ábrelo'}
 const shelf:Pick<Offer,'w'|'d'>[] = JSON.parse(localStorage.getItem('words') || '[]')
 let selected:Offer
+let dialogWord:Offer|undefined
+detail.onclose = ()=>{
+  if (dialogWord) {
+    dialogWord = undefined
+    for (const id of ['term','meaning','usage']) el(id).textContent = ''
+  }
+}
 let author = 0
 let paused = false, busy = false, epoch = 0
 let account:Account|null = null
@@ -111,9 +121,10 @@ function bookmarks() {
   el('plus').setAttribute('d',saved ? 'M6 13l4 4 8-9' : 'M6 13h12M12 7v12')
   el('count').textContent = shelf.length ? String(shelf.length) : ''
 }
-button('word').onclick = button('pick').onclick = () => {
-  const index = shelf.findIndex(o => norm(o.w) === norm(selected.w))
-  if (index < 0) shelf.unshift({w:selected.w,d:selected.d})
+button('word').onclick = button('pick').onclick = () => toggleSaved(selected)
+function toggleSaved(offer:Offer) {
+  const index = shelf.findIndex(o => norm(o.w) === norm(offer.w))
+  if (index < 0) shelf.unshift({w:offer.w,d:offer.d})
   else shelf.splice(index,1)
   localStorage.setItem('words',JSON.stringify(shelf))
   bookmarks()
@@ -166,12 +177,15 @@ function wordRow(o:Offer, viewer:string, color:number) {
   return row
 }
 function openWord(o:Offer,row:HTMLElement) {
-  show(o,row)
-  if (!compact()) return
+  if (office.active || visible==='project') dialogWord = o
+  else {
+    show(o,row)
+    if (!compact()) return
+  }
   el('term').textContent = o.w
   el('meaning').textContent = o.d
   el('usage').textContent = o.eg
-  el('keep').textContent = el('pick').getAttribute('aria-pressed') === 'true' ? 'Quitar del estante' : 'Guardar palabra'
+  el('keep').textContent = shelf.some(item=>norm(item.w)===norm(o.w)) ? 'Quitar del estante' : 'Guardar palabra'
   detail.showModal()
 }
 function comments(offers:Offer[], automatic=false) {
@@ -208,11 +222,18 @@ const lastPost = new Map<string,number>()
 const rhythm = new Rhythm()
 let round = 0, subscriptionAt = 0, lastWord = ''
 const histories = {stream:document.createDocumentFragment(), words:document.createDocumentFragment()}
+const office = createOffice({
+  append,say,notice,openWord,refresh,stop,
+  invalidate:()=>{ pending = ''; hash = ''; clearContext() },
+  settings:()=>settings('chatHead'),connected:()=>!!account,busy:()=>busy,paused:()=>paused,
+  ask:(text,intent)=>void submit(text,null,false,false,intent),
+})
 const moods = {
   mix:'Ideas, bromas y reacciones de la comunidad.',
   creative:'Ideas concretas, experimentos y otros caminos para tu proyecto.',
   fun:'Bromas, memes y respuestas entre compas.',
   game:'Reacciones de partida, teorías y jugadas sin spoilers.',
+  office:'Retoma tu plan con una audiencia simulada. El chat y los avisos solo duran esta sesión.',
 }
 const mood = () => field('mood').value as Mood
 for (const id of ['mood','compactMood','chatMood']) {
@@ -222,6 +243,7 @@ for (const id of ['mood','compactMood','chatMood']) {
     for (const other of ['mood','compactMood','chatMood']) field(other).value = value
     el('moodInfo').textContent = moods[mood()]
     rhythm.clear()
+    switchConversation()
   }
 }
 el('moodInfo').textContent = moods[mood()]
@@ -307,28 +329,100 @@ function streamComments(people:Cast, lines:{word?:Offer,chat:string[]}, automati
   })
   rhythm.add(posts)
 }
-function setMode(mode:string) {
-  clearContext()
-  const stream = mode === 'stream'
-  histories[stream ? 'words' : 'stream'].append(...feed.children)
-  feed.append(stream ? histories.stream : histories.words)
-  field('mode').value = field('chatMode').value = mode
-  el('pace').hidden = stream
+const brief = el('brief')
+const form = el('briefForm') as HTMLFormElement
+const results = el('briefResults')
+function editProject() {
+  form.hidden = false
+  results.hidden = true
+  brief.scrollTop = 0
+  field('project').focus()
+}
+button('editProject').onclick = editProject
+function showTerms(offers:Offer[], localOnly:boolean) {
+  const terms = el('terms')
+  terms.replaceChildren()
+  if (!offers.length) {
+    notice(localOnly ? 'Sin coincidencias locales. Añade un detalle concreto o conecta una clave para explorar otros temas.' :
+      'No llegaron términos con ejemplos. Prueba a precisar el resultado.')
+    return
+  }
+  for (const o of offers) {
+    const item = document.createElement('li')
+    const row = document.createElement('button')
+    const title = document.createElement('strong')
+    const example = document.createElement('em')
+    title.textContent = o.w
+    example.textContent = o.eg
+    row.append(title,o.d,example)
+    row.onclick = () => openWord(o,row)
+    item.append(row)
+    terms.append(item)
+  }
+  el('briefCount').textContent = offers.length+(offers.length===1?' término':' términos')+' · '+(localOnly?'Local':source())
+  form.hidden = true
+  results.hidden = false
+  brief.scrollTop = 0
+}
+form.onsubmit = event => {
+  event.preventDefault()
+  const project = field('project').value.trim(), goal = field('projectGoal').value.trim()
+  if (!project || !goal) return field(!project?'project':'projectGoal').focus()
+  void submit(JSON.stringify({project,goal}))
+}
+button('tryProject').onclick = () => {
+  for (const id of ['project','projectGoal']) field(id).value = field(id).placeholder
+  notice('')
+  showTerms(localProject(field('project').value,field('projectGoal').value),true)
+}
+let visible:'project'|'words'|'stream'|'office' = 'words'
+function switchConversation() {
+  const stream = streaming()
+  const next = stream ? mood()==='office' ? 'office' : 'stream' : field('mode').value==='project' ? 'project' : 'words'
+  if (next===visible) return
+  const crossesOffice = visible==='office' || next==='office'
+  const project = next==='project'
+  if (crossesOffice || project || visible==='project') {
+    stop()
+    notice('')
+  } else clearContext()
+  if (crossesOffice) {
+    draft.value = ''
+    field('scope').value = 'window'
+    el('windowStatus').textContent = ''
+  }
+  if (visible==='office') feed.replaceChildren()
+  else if (visible!=='project') histories[visible].append(...feed.children)
+  if (!project && next!=='office') feed.append(histories[next])
+  visible = next
+  document.documentElement.classList.toggle('project',project)
+  brief.hidden = !project
+  feed.hidden = project
+  el('pace').hidden = stream || project
   el('streamPace').hidden = !stream
   el('mood').hidden = !stream
   document.documentElement.classList.toggle('stream',stream)
   el('streamInfo').hidden = !stream
-  el('emotes').hidden = !stream
+  el('emotes').hidden = !stream || next==='office'
   draft.placeholder = stream ? 'Escribe en el chat…' : 'Suéltalo como te salga…'
   el('demo').textContent = stream ? 'Probar stream local ↗' : 'Probar ejemplo local ↗'
-  featured.hidden = !stream || !featured.childElementCount
-  if (stream && !feed.childElementCount && !featured.childElementCount && !paused) {
+  featured.hidden = next!=='stream' || !featured.childElementCount
+  if (crossesOffice) {
+    office.activate(next==='office')
+    if (!office.active && office.state.reminders.length) notice('Oficina · Avisos suspendidos hasta volver a ese ambiente.')
+  }
+  if (next==='stream' && !feed.childElementCount && !featured.childElementCount && !paused) {
     const hint = document.createElement('p')
     hint.textContent = '60 espectadores ficticios · Elige un ambiente y cuéntales qué estás haciendo. Las suscripciones son simuladas.'
     hint.id = 'intro'
     append(hint)
   }
   feed.scrollTop = feed.scrollHeight
+  refresh()
+}
+function setMode(mode:string) {
+  field('mode').value = field('chatMode').value = mode
+  switchConversation()
 }
 for (const id of ['mode','chatMode']) field(id).onchange = () => setMode(field(id).value)
 
@@ -349,11 +443,12 @@ function drawCost() {
   el('account').textContent = label
   el('account').classList.toggle('connected',!!account)
   el('identity').textContent = account ? 'En uso · '+label : 'Modo local · Sin envíos'
-  el('source').textContent = busy ? 'Consultando…' : source()
+  el('source').textContent = busy ? 'Consultando…' : office.active && !account ? 'Local' : source()
 }
 function refresh() {
   drawCost()
   memoryStatus()
+  for (const id of ['generate','tryProject','project','projectGoal']) field(id).disabled = busy || paused
   button('send').disabled = busy || paused
   button('demo').disabled = busy || paused
   field('mode').disabled = field('chatMode').disabled = busy
@@ -371,7 +466,7 @@ function refresh() {
   el('screen').title = screen?.title || 'Captura de ventana o pantalla'
   el('mic').setAttribute('aria-pressed',String(!!stopVoice))
   el('screen').setAttribute('aria-pressed',String(!!screen))
-  el('voiceInfo').textContent = 'Vosk procesa la voz aquí. '+(account ? 'Se enviará la transcripción nueva a '+source()+'.' : 'Solo se consultará el diccionario local.')
+  el('voiceInfo').textContent = (mac ? 'macOS transcribe en español en este Mac. ' : 'Vosk procesa la voz aquí. ')+(account ? 'Se enviará la transcripción nueva a '+source()+'.' : 'Solo se consultará el diccionario local.')
   const monitor = field('scope').value==='monitor'
   field('scope').disabled = !!screen
   el('screenInfo').textContent = screen ? 'Enviando cambios de '+screen.title :
@@ -384,9 +479,39 @@ function refresh() {
   button('choose').disabled = !account || paused || (busy && !screen)
   el('windows').hidden = el('share').hidden = !choices.length
   el('profile').textContent = field('preset').value
+  office.render()
+  if (office.active) {
+    const away = office.state.away
+    const tips = office.tips()
+    const ready = office.automatic && !!account
+    const reason = away ? 'Pulsa Volví para continuar.' : !office.state.goal ? 'Fija una meta primero.' :
+      !account ? 'Conecta una clave para el análisis.' : ''
+    field('scope').disabled = true
+    button('mic').disabled = button('screen').disabled = away
+    button('choose').disabled ||= !screen && (!office.state.goal || away || !!blocked())
+    button('listen').disabled ||= !stopVoice && (away || (tips && (!ready || !!blocked())))
+    el('voiceInfo').textContent = !tips ? 'Dictado local en el cuadro del chat. Revisa el texto antes de enviarlo.' :
+      reason || 'Pistas · La voz se transcribe aquí. Se enviará texto nuevo junto con tu plan a '+source()+' cada minuto, si hay actividad.'
+    el('screenInfo').textContent = reason || (screen ? 'Compartiendo '+screen.title+' con '+source()+'.' :
+      'Solo la ventana elegida. '+(tips?'Cada minuto se pueden enviar cambios y tu plan a ':'Envía una imagen y tu plan a ')+source()+'. Evita datos privados.')
+    button('share').textContent = tips?'Activar y enviar ventana':'Enviar una imagen y revisar'
+    button('share').disabled = paused || busy || away || !office.state.goal || !!blocked()
+    button('demo').disabled ||= away
+    button('guideTips').hidden = away || (tips && !!(screen || stopVoice))
+    button('guideTips').disabled = paused || busy
+    button('guideTips').textContent = !tips ? 'Configurar pistas' : !account ? 'Conectar clave' :
+      !office.state.goal ? 'Pistas · Falta la meta' : 'Elegir fuente'
+  } else {
+    button('mic').disabled = button('screen').disabled = button('share').disabled = visible==='project'
+    if (visible==='project') {
+      button('listen').disabled = button('choose').disabled = true
+      el('voiceInfo').textContent = el('screenInfo').textContent = 'Modo proyecto solo usa tus dos respuestas escritas.'
+    }
+  }
 }
 function silence() {
   if (streaming() && stopVoice) clearContext()
+  if (office.active && stopVoice) office.state.clearObservations()
   stopVoice?.()
   stopVoice = undefined
   listening = false
@@ -394,6 +519,7 @@ function silence() {
 }
 function unshare() {
   if (streaming() && screen) clearContext()
+  if (office.active && screen) office.state.clearObservations()
   screen = undefined
   hash = ''
   choices = []
@@ -402,6 +528,7 @@ function unshare() {
 }
 function stop() {
   clearContext()
+  office.state.clearObservations()
   silence()
   unshare()
   refresh()
@@ -411,16 +538,23 @@ function pause(message:string) {
   stop()
   notice(message)
 }
+function billingStop(message:string) {
+  if (!office.active) return pause(message)
+  // Keep requested reminders and local controls working when a provider is unavailable.
+  stop()
+  notice(message+' Oficina sigue disponible en local.')
+}
 button('pause').onclick = () => {
   if (!paused) return pause('En pausa. Voz y captura apagadas.')
-  if (blocked()) return notice(blocked())
+  if (blocked() && !office.active) return notice(blocked())
   paused = false
   notice('')
   refresh()
+  office.tick()
 }
 field('budget').onchange = () => {
   field('budget').value = String(budget())
-  if (!busy && blocked()) pause(blocked())
+  if (!busy && blocked()) billingStop(blocked())
 }
 function updateUsage(keys:string[], cost:number|null, delta:number) {
   record(sessions,[keys[0]],cost,delta)
@@ -429,17 +563,22 @@ function updateUsage(keys:string[], cost:number|null, delta:number) {
   drawCost()
 }
 
-async function submit(text:string, jpeg:string|null = null, automatic=false, example=false) {
+async function submit(text:string, jpeg:string|null = null, automatic=false, example=false, intent?:OfficeIntent) {
   if (paused || busy || (!text && !jpeg)) return
-  if (!example && blocked()) return pause(blocked())
+  if (!example && blocked()) return billingStop(blocked())
+  if (office.active!==!!intent) return
   notice('')
   el('intro')?.remove()
-  if (text) say(text)
+  const project = visible==='project'
+  if (project && automatic) return
+  if (text && !intent && !project) say(text)
   const pace = field('streamPace').value
   const count = pace==='auto' ? (example ? 5 : 3+Math.floor(Math.random()*3)) : Number(pace)
-  const people = streaming() ? cast(count,mood()) : null
+  const people = streaming() && !intent ? cast(count,mood()) : null
   const tone = mood()
   if (!account || example) {
+    if (intent) return
+    if (project) return showTerms(localProject(field('project').value.trim(),field('projectGoal').value.trim()),true)
     if (!people) return comments(local(text),automatic)
     return streamComments(people,localLines(text,people,true,example ? '' : lastWord,example,tone),automatic,example)
   }
@@ -450,11 +589,17 @@ async function submit(text:string, jpeg:string|null = null, automatic=false, exa
   try {
     updateUsage(keys,null,1)
     const context = memory.checked ? {recent,summary,refresh:turns%3===2} : undefined
-    const stream = people ? {voices:people.map(p=>p.name+' ('+p.voice+')'),feature:true,mood:tone,memory:context} : null
-    const result = await invoke<{reply:string,usd:number|null}>('consult',{id:account.id,text,jpeg,stream})
+    const origin:OfficeSource = jpeg ? text?'both':'window' : automatic?'voice':'text'
+    const stream = intent ? {voices:[],feature:false,mood:'office',office:office.state.context(intent,origin)} :
+      people ? {voices:people.map(p=>p.name+' ('+p.voice+')'),feature:true,mood:tone,memory:context} : null
+    const result = await invoke<{reply:string,usd:number|null}>('consult',{id:account.id,text,jpeg,stream,project})
     updateUsage(keys,result.usd,result.usd === null ? 0 : -1)
     if (generation === epoch) {
-      if (people) {
+      if (project) {
+        showTerms(readReading(result.reply,'es').offers.filter(o=>o.eg).slice(0,10),false)
+      } else if (intent) {
+        office.receive(result.reply,intent,origin)
+      } else if (people) {
         const lines = parseStream(result.reply,true,lastWord)
         if (context) {
           turns++
@@ -471,18 +616,22 @@ async function submit(text:string, jpeg:string|null = null, automatic=false, exa
         }
       } else comments(readReading(result.reply,'es').offers,automatic)
     }
-    if (blocked()) pause(blocked())
-    else if (sessions[keys[0]].usd >= budget()*.8) notice('Ya usaste el 80 % o más del presupuesto.')
+    if (blocked()) billingStop(blocked())
+    else if (generation===epoch && sessions[keys[0]].usd >= budget()*.8) notice('Ya usaste el 80 % o más del presupuesto.')
   } catch (error) {
     if (error === 'rejected') {
       updateUsage(keys,0,-1)
-      pause('Consulta rechazada. Revisa la clave y los límites del proveedor.')
-    } else pause('No se pudo confirmar el costo. En pausa por seguridad.')
+      if (generation===epoch) billingStop('Consulta rechazada. Revisa la clave y los límites del proveedor.')
+    } else billingStop('No se pudo confirmar el costo. Consultas en pausa.')
   } finally { busy = false; refresh() }
 }
 button('send').onclick = () => {
   const text = draft.value.trim()
   if (!text) return draft.focus()
+  if (office.active) {
+    if (office.typed(text)) draft.value = ''
+    return
+  }
   draft.value = ''
   void submit(text)
 }
@@ -492,7 +641,7 @@ draft.onkeydown = e => {
     button('send').click()
   }
 }
-button('demo').onclick = () => void submit(streaming()?streamSample:sample,null,false,true)
+button('demo').onclick = () => office.active ? office.review() : void submit(streaming()?streamSample:sample,null,false,true)
 function settings(target?:string) {
   options.showModal()
   void displayProvider()
@@ -500,6 +649,15 @@ function settings(target?:string) {
   if (target) el(target).scrollIntoView({block:'start'})
 }
 for (const id of ['settings','account','profile']) button(id).onclick = () => settings(id === 'profile' ? 'chatHead' : undefined)
+button('guideTips').onclick = () => {
+  if (!office.tips()) {
+    field('officePace').value = 'tips'
+    stop()
+  }
+  if (!account) settings()
+  else if (!office.state.goal) button('officeEdit').click()
+  else settings('voiceHead')
+}
 document.querySelectorAll<HTMLButtonElement>('.close').forEach(b => b.onclick = () => b.closest('dialog')!.close())
 options.onclose = () => { field('key').value = ''; el('connectionStatus').textContent = '' }
 const provider = el('provider') as HTMLSelectElement
@@ -510,10 +668,10 @@ function keyControls() {
   const local = provider.value === 'local'
   el('cloud').hidden = local || checkingKey
   button('forget').hidden = !savedKey
-  el('keyInfo').textContent = savedKey ? 'Clave guardada en Windows. Deja el campo vacío para usarla.' :
-    'Windows guardará la clave para tu usuario en este equipo.'
+  el('keyInfo').textContent = savedKey ? 'Clave guardada en '+vault+'. Deja el campo vacío para usarla.' :
+    system+' guardará la clave para tu usuario en este equipo.'
   keyField.placeholder = savedKey ? 'Nueva clave para reemplazarla' : 'Clave personal de la API'
-  button('connect').textContent = local ? 'Volver al modo local' : checkingKey ? 'Consultando Windows…' :
+  button('connect').textContent = local ? 'Volver al modo local' : checkingKey ? 'Consultando '+vault+'…' :
     !savedKey ? 'Guardar y usar clave' : keyField.value.trim() ? 'Reemplazar y usar clave' : 'Usar clave guardada'
 }
 async function displayProvider() {
@@ -528,7 +686,7 @@ async function displayProvider() {
   try {
     savedKey = await invoke<boolean>('saved_key',{provider:provider.value})
   } catch {
-    connectionStatus.textContent = 'No se pudo consultar el Administrador de credenciales de Windows.'
+    connectionStatus.textContent = 'No se pudo consultar '+(mac ? vault : 'el Administrador de credenciales de Windows')+'.'
     provider.value = 'local'
   } finally {
     checkingKey = false
@@ -539,7 +697,7 @@ async function displayProvider() {
 provider.onchange = displayProvider
 keyField.oninput = keyControls
 button('forget').onclick = async () => {
-  if (busy || !savedKey || !confirm('¿Borrar de Windows la clave de '+provider.selectedOptions[0].text+'?')) return
+  if (busy || !savedKey || !confirm('¿Borrar la clave de '+provider.selectedOptions[0].text+' guardada en '+vault+'?')) return
   busy = true
   refresh()
   try {
@@ -551,8 +709,8 @@ button('forget').onclick = async () => {
     savedKey = false
     keyField.value = ''
     keyControls()
-    connectionStatus.textContent = 'Clave eliminada de Windows.'
-  } catch { connectionStatus.textContent = 'Windows no pudo borrar la clave.' }
+    connectionStatus.textContent = 'Clave eliminada.'
+  } catch { connectionStatus.textContent = system+' no pudo borrar la clave.' }
   finally { busy = false; refresh() }
 }
 button('connect').onclick = async () => {
@@ -570,15 +728,15 @@ button('connect').onclick = async () => {
     account = null
     if (error === 'missing') savedKey = false
     connectionStatus.textContent = error === 'invalid' ? 'Revisa la clave y el proveedor. No se guardaron cambios.' :
-      error === 'missing' ? 'Ya no hay una clave guardada. Ingresa una nueva.' : 'Windows no pudo guardar o recuperar la clave.'
+      error === 'missing' ? 'Ya no hay una clave guardada. Ingresa una nueva.' : system+' no pudo guardar o recuperar la clave.'
   } finally {
     busy = false
     keyControls()
-    if (blocked()) pause(blocked())
+    if (blocked()) billingStop(blocked())
     refresh()
   }
 }
-const seconds = (id:string) => Number(field(id).value)*1000
+const seconds = (id:string) => office.active ? 60000 : Number(field(id).value)*1000
 function schedule() {
   voiceAt = Date.now()+seconds('voiceEvery')
   captureAt = Date.now()+seconds('screenEvery')
@@ -605,10 +763,19 @@ button('listen').onclick = () => {
   const fail = () => {
     silence()
     refresh()
-    notice('Voz apagada. Comprueba el modelo local y el permiso del micrófono.')
+    notice(mac ? 'Voz apagada. Revisa los permisos de micrófono y reconocimiento de voz, y el dictado local en español.' : 'Voz apagada. Comprueba el modelo local y el permiso del micrófono.')
   }
   try {
-    stopVoice = listen(text => { pending = (pending+' '+text).trim() }, () => {
+    stopVoice = listen(text => {
+      if (office.active) {
+        if (!office.tips()) {
+          draft.value = (draft.value+' '+text).trim().slice(0,draft.maxLength)
+          return
+        }
+        if (!office.canObserve()) return
+      }
+      pending = (pending+' '+text).trim().slice(-8000)
+    }, () => {
       listening = true
       voiceAt = Date.now()+seconds('voiceEvery')
       refresh()
@@ -623,14 +790,15 @@ button('screen').onclick = () => {
 }
 field('scope').onchange = () => { unshare(); refresh() }
 function captureError(error:unknown) {
-  if (error==='exclude') return 'Windows no pudo excluir LexiCon. Elige una ventana.'
+  if (error==='permission') return 'Permite grabar la pantalla en Ajustes del Sistema → Privacidad y seguridad y vuelve a abrir LexiCon.'
+  if (error==='exclude') return system+' no pudo excluir LexiCon. Elige una ventana.'
   if (error==='other') return 'Minimiza las otras copias de LexiCon antes de compartir la pantalla.'
   return 'Comprueba la ventana o pantalla y vuelve a elegirla.'
 }
 button('choose').onclick = async () => {
   if (screen) return button('screen').click()
   const generation = epoch
-  const scope = field('scope').value
+  const scope = office.active?'window':field('scope').value
   try {
     const list = await invoke<Choice[]>(scope==='monitor'?'monitors':'windows')
     if (generation !== epoch || paused || !options.open || scope!==field('scope').value) return
@@ -639,32 +807,55 @@ button('choose').onclick = async () => {
     el('windowStatus').textContent = list.length ? '' : 'No hay fuentes disponibles.'
     refresh()
     el('share').scrollIntoView({block:'nearest'})
-  } catch (error) { unshare(); refresh(); el('windowStatus').textContent = captureError(error) }
+  } catch (error) {
+    if (generation!==epoch) return
+    unshare(); refresh(); el('windowStatus').textContent = captureError(error)
+  }
 }
-button('share').onclick = () => {
-  if (!account || paused) return
-  screen = choices[Number(field('windows').value)]
+button('share').onclick = async () => {
+  if (!account || paused || busy) return
+  const target = choices[Number(field('windows').value)]
+  if (!target || (office.active && ('device' in target || !office.state.goal || office.state.away))) return
   choices = []
   el('windows').replaceChildren()
-  captureAt = Date.now()+seconds('screenEvery')
   options.close()
+  if (office.active && !office.tips() && 'pid' in target) {
+    const generation = epoch
+    busy = true
+    refresh()
+    let frame:Frame = null
+    try {
+      frame = await invoke<Frame>('capture',{id:target.id,pid:target.pid,previous:''})
+    } catch (error) {
+      if (generation===epoch) notice(captureError(error))
+    } finally { busy = false; refresh() }
+    if (generation===epoch && frame) void submit('',frame[1],false,false,'review')
+    return
+  }
+  screen = target
+  captureAt = Date.now()+seconds('screenEvery')
   refresh()
 }
+type Frame = [string,string]|null
 let checking = false
 setInterval(async () => {
   if (paused || busy || checking) return
+  if (office.active && !office.canObserve()) {
+    pending = ''
+    return
+  }
   const now = Date.now()
   let jpeg = null
   if (screen && now >= captureAt) {
     checking = true
     const target = screen
+    const generation = epoch
     captureAt = now+seconds('screenEvery')
     try {
-      type Frame = [string,string]|null
       const frame = 'device' in target
         ? await invoke<Frame>('capture_monitor',{id:target.id,device:target.device,previous:hash})
         : await invoke<Frame>('capture',{id:target.id,pid:target.pid,previous:hash})
-      if (screen !== target || busy || paused) return
+      if (generation!==epoch || screen !== target || busy || paused || (office.active && !office.canObserve())) return
       if (frame) [hash,jpeg] = frame
     } catch (error) {
       if (screen !== target) return
@@ -680,10 +871,15 @@ setInterval(async () => {
     pending = ''
     voiceAt = now+seconds('voiceEvery')
   }
-  if (text || jpeg) void submit(text,jpeg,true)
+  if (text || jpeg) void submit(text,jpeg,true,false,office.active?'observe':undefined)
 },500)
 window.addEventListener('pagehide',stop)
 setInterval(drawCost,60000)
 comments(local('Son muchos pasos para pagar. Es engorroso y la gente abandona. Si reintento, me cobra dos veces.'))
 refresh()
+if ((window as Window & {LEXICON_OFFICE?:boolean}).LEXICON_OFFICE) {
+  for (const id of ['mood','compactMood','chatMood']) field(id).value = 'office'
+  el('moodInfo').textContent = moods.office
+  setMode('stream')
+}
 orbit(document.querySelector('canvas')!,button('motion'))

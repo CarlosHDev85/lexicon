@@ -3,8 +3,14 @@ mod credentials;
 mod provider;
 mod region;
 mod screen;
-use std::sync::Mutex;
-use tauri::{LogicalSize, PhysicalPosition, PhysicalSize, Window};
+use std::sync::{
+    atomic::{AtomicU32, Ordering},
+    Mutex,
+};
+use tauri::{LogicalSize, Manager, PhysicalPosition, PhysicalSize, Window, WindowEvent};
+use windows_sys::Win32::UI::WindowsAndMessaging::{
+    MessageBoxW, IDOK, MB_DEFBUTTON2, MB_ICONWARNING, MB_OKCANCEL,
+};
 
 struct Bounds {
     position: PhysicalPosition<i32>,
@@ -74,12 +80,54 @@ fn drag(window: Window, resize: bool) -> tauri::Result<()> {
     }
 }
 
+// Only the count crosses this bridge. Reminder contents stay in the current WebView session.
+#[tauri::command]
+fn office_reminders(count: u32, state: tauri::State<AtomicU32>) {
+    state.store(count, Ordering::Relaxed);
+}
+
+fn confirm_close(window: &Window, count: u32) -> bool {
+    let Ok(owner) = window.hwnd() else {
+        return false;
+    };
+    let pending = if count == 1 {
+        "Queda un aviso pendiente de Oficina.".to_owned()
+    } else {
+        format!("Quedan {count} avisos pendientes de Oficina.")
+    };
+    let text: Vec<_> = format!(
+        "{pending}\nAl cerrar se borrarán los avisos de la sesión. ¿Cerrar LexiCon?\0"
+    )
+    .encode_utf16()
+    .collect();
+    let title: Vec<_> = "LexiCon · Oficina\0".encode_utf16().collect();
+    // Both buffers stay alive for the modal call. Cancel, escape and failure all keep the window.
+    unsafe {
+        MessageBoxW(
+            owner.0,
+            text.as_ptr(),
+            title.as_ptr(),
+            MB_OKCANCEL | MB_ICONWARNING | MB_DEFBUTTON2,
+        ) == IDOK
+    }
+}
+
 fn main() {
     tauri::Builder::default()
         .manage(provider::Vault::default())
         .manage(Mutex::new(Layout::default()))
+        .manage(AtomicU32::new(0))
+        .on_window_event(|window, event| {
+            if let WindowEvent::CloseRequested { api, .. } = event {
+                let count = window.state::<AtomicU32>().load(Ordering::Relaxed);
+                if count > 0 && !confirm_close(window, count) {
+                    api.prevent_close();
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             floating,
+            office_reminders,
             region::chat_region,
             credentials::saved_key,
             provider::forget_key,

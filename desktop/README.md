@@ -1,6 +1,34 @@
-# LexiCon Órbita para Windows
+# LexiCon Órbita para escritorio
 
-Prototipo local de escritorio. Requiere Windows x64 con WebView2. Esta actualización está en `target/live/release/lexicon.exe`. La compilación normal con `npm run exe` genera `target/release/lexicon.exe`. No necesita instalador, Node, Python ni servidor para ejecutarse.
+La aplicación de escritorio comparte el diccionario, el estante, el modo stream, la órbita y el chat flotante entre Windows y macOS. Arranca en español y en modo local. Prueba **Probar ejemplo local** o elige **Modo stream → Probar stream local** sin configurar una clave.
+
+## macOS
+
+Abre `target/mac/Lexicon.app` o descomprime `target/mac/Lexicon-macOS.zip` y arrastra la app a Aplicaciones. El paquete universal incluye Apple Silicon e Intel y requiere macOS 14 o posterior. Tiene firma local ad hoc. Para distribuirlo públicamente hace falta firmarlo con Developer ID y notarizarlo.
+
+La interfaz usa WebKit. El estante y las estimaciones se guardan en el almacenamiento local de la app. Las claves de OpenAI y Anthropic se guardan en el Llavero de macOS. Las instrucciones, los modelos y los criterios de cálculo coinciden con los de la versión de Windows. El envío de texto o imágenes al proveedor conectado puede generar cargos.
+
+- **Voz apagada** permite activar el dictado. Acepta los permisos de micrófono y reconocimiento de voz solo si quieres usarlo. LexiCon requiere reconocimiento local de español en el Mac. Si no está disponible, revisa los idiomas de Dictado en Ajustes del Sistema → Teclado. El audio permanece en el dispositivo. Con una clave activa, las frases finalizadas se envían al proveedor.
+- **Sin captura** permite elegir una ventana o una pantalla con ScreenCaptureKit cuando hay un proveedor conectado. macOS puede pedir permiso de grabación de pantalla y requerir que vuelvas a abrir la app. Solo al confirmar el envío comienzan las capturas periódicas. Se excluye la aplicación de la captura del monitor. Otras ventanas y notificaciones pueden contener datos privados.
+- **Chat flotante** mantiene el chat encima de las ventanas normales. Sal de pantalla completa para activarlo. Arrastra el asa de la izquierda para moverlo y la esquina inferior derecha para cambiar el tamaño. Los huecos transparentes permiten interactuar con el contenido de atrás. **Pausar** detiene las fuentes. Usa ⌘Q para salir.
+
+### Compilar y probar en macOS
+
+Desde `desktop/` con Node 22 o posterior y Xcode con el SDK de macOS 14 o posterior, ejecuta lo siguiente.
+
+```sh
+npm ci
+npm run mac
+npm run mac:test
+npm run test:office
+node rhythm-test.mjs
+```
+
+La compilación usa Swift, AppKit y WebKit. No requiere Rust, Python, un servidor ni descargar el modelo Vosk. La prueba abre una app independiente con datos efímeros en una sesión gráfica. Usa respuestas y píxeles sintéticos, sin acceder a la pantalla, el micrófono ni cuentas reales. Escribe resultados y vistas de la propia app en `target/mac-test/`. Para separar la compilación de la ejecución, usa `npm run mac:test -- --build-only` y abre `target/mac-test/Lexicon.app`. La app de prueba se cierra al terminar y deja el resultado en `result.txt`.
+
+## Windows
+
+Prototipo local de escritorio. Requiere Windows x64 con WebView2. La compilación con `npm run exe` genera `target/release/lexicon.exe`. No necesita instalador, Node, Python ni servidor para ejecutarse.
 
 1. Pulsa **Probar ejemplo local**. El banco encuentra «regresión» e «idempotente» en un problema de cobros repetidos. También puedes enviar texto con Enter y usar Mayús+Enter para un salto de línea.
 2. Toca un comentario para leer la definición y el ejemplo. Pulsa la palabra o el marcador para guardarla en **Tu estante**. Los espectadores son ficticios.
@@ -17,6 +45,12 @@ Prototipo local de escritorio. Requiere Windows x64 con WebView2. Esta actualiza
 
 Puedes cambiar cada intervalo y el número máximo de comentarios de forma independiente.
 
+## Modo proyecto
+
+Elige **Solo palabras → Modo proyecto**. Escribe en qué vas a trabajar y qué quieres conseguir. Pulsa **Ver términos** para leer la definición y el ejemplo de cada concepto. Toca un término para guardarlo en el estante. **Editar proyecto** te permite cambiar el objetivo y consultar otra lista.
+
+**Probar ejemplo local de videojuego** muestra diez conceptos sin usar una clave. El modo local cubre el realismo visual en videojuegos y las coincidencias del diccionario. Para otros temas puedes conectar una clave. Al pulsar **Ver términos** se envían las dos respuestas al proveedor activo y puede haber cargos. Entrar en este modo apaga la voz y la captura.
+
 ## Modo stream
 
 Abre el selector **Solo palabras** encima del chat y elige **Modo stream**. También puedes cambiarlo en **Ajustes → Chat y ritmo**. El modo y el perfil de frecuencia son independientes. El cambio conserva las dos conversaciones durante la sesión.
@@ -32,6 +66,22 @@ El ritmo inicial elige entre tres y cinco voces por consulta. En **Chat y ritmo*
 En Modo stream con clave, la memoria empieza activada y se puede apagar desde **Chat y ritmo**. En la misma consulta del chat se pide al modelo una nota de hasta 180 caracteres sobre lo nuevo, incluido lo que haya cambiado en pantalla. Cada tercera respuesta se solicita además un resumen acumulado de hasta 420 caracteres. Se reenvían hasta tres notas y el resumen disponible. El modelo puede omitir datos o equivocarse. Esta memoria consume tokens y no añade una segunda consulta. La demo y Solo palabras no la utilizan.
 
 Las notas se mantienen en RAM. **Olvidar**, desactivar la memoria, pausar, salir de Modo stream, desconectar una fuente activa, cambiar de proveedor o cerrar la aplicación descartan el contexto. Olvidar cancela los comentarios pendientes y no borra el chat visible ni retira solicitudes ya enviadas. La memoria no guarda capturas ni reenvía transcripciones completas. Los proveedores reciben solo la imagen nueva al compartir pantalla. El prefijo de instrucciones es estable y se solicita caché efímera en Anthropic solo para esas instrucciones. El ahorro depende del uso que reporte el proveedor.
+
+## Oficina en Mac y Windows
+
+Elige **Modo stream → Oficina**. Si quieres probarla en Mac junto a la edición normal, ejecuta `npm run mac -- --office` y abre `target/mac-office/Lexicon-Oficina.app`. Esta copia entra directamente en Oficina. Usa las mismas entradas del Llavero que la edición normal. Reemplazar o borrar una de esas claves afecta a ambas ediciones.
+
+1. Escribe tu meta en el chat o pulsa **Fijar meta**. En **Mi plan** puedes añadir qué resultado esperas, un avance y el siguiente paso. Si cambias de meta, se borran los campos anteriores que no hayas editado. Los avisos siguen pendientes.
+2. Escribe «Avance: ya compila» y «Siguiente: probar sin internet». **Dejar aquí** apaga las fuentes. **Volví** o «Chat, ¿en qué iba?» recupera el plan y muestra los avisos de regreso. Las fuentes requieren activación nueva. El botón **Chat flotante** mantiene el chat encima de otras ventanas.
+3. Prueba «Recuérdame en 10 minutos revisar las pruebas», «Recuérdame a las 16:30 enviar el informe» o «Recuérdame al volver probar el reintento». También puedes usar **Avisos**. Si escribes «Luego reviso la versión móvil», la audiencia ofrece crear un aviso y espera tu decisión. Para posponer o quitar un aviso, pulsa su franja.
+4. Pide **¿Qué falta?** o **Afinar petición** desde **Mi plan**. En local, el chat usa tu plan y el diccionario. Con una clave activa, el proveedor puede proponer un paso que debes revisar y guardar. **¿De dónde salió?** muestra el origen. En **Ajustes → Chat y ritmo** puedes cambiar entre audiencia y ficha neutra.
+5. En **Cierre** puedes copiar el resumen. **Terminar y olvidar** borra el plan, el chat de Oficina y sus avisos. Las palabras guardadas expresamente en el estante, el gasto estimado y las claves se administran por separado.
+
+**Foco** es el ritmo inicial. La voz funciona como dictado local que puedes corregir antes de pulsar Enviar. Con una clave, **Sin captura → Elegir ventana → Enviar una imagen y revisar** comparte una sola imagen para su revisión.
+
+**Configurar pistas** cambia el ritmo a **Pistas**. Fija una meta, conecta tu clave y activa la voz o elige una ventana y confirma su envío. Solo están disponibles ventanas individuales. Cada minuto puede enviarse una imagen distinta o una transcripción nueva al proveedor, con el plan y hasta tres notas recientes. Puede haber cargos incluso cuando el modelo guarda silencio. Después de una intervención espontánea se esperan diez minutos para volver a consultar automáticamente. **¿Qué falta?** sigue disponible a petición. Los avisos vencidos impiden las consultas automáticas hasta resolverlos o posponerlos.
+
+Los avisos aparecen dentro de Oficina con la app abierta. **Pausar** o salir de Oficina suspende los avisos. Al regresar se muestran los vencidos. **Dejar aquí** mantiene activos los avisos por hora. La sesión vive en memoria y al cerrar se pierde. Cambiar de ambiente borra el historial visible de Oficina y las observaciones, pero conserva el plan y los avisos hasta terminar la sesión. Las consultas ya enviadas pueden generar cargos.
 
 ## Pantalla completa
 

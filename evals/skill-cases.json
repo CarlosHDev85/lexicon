@@ -1,6 +1,14 @@
 {
   "purpose": "Manual host-model evaluation inputs, not evidence of model execution.",
   "common_criteria": ["Summarize intent and preserve constraints", "Offer 4 to 6 relevant numbered terms with definition, fit and example across the four categories where applicable", "Respond in the user's language or requested bilingual mix", "Never execute the draft"],
+  "project_briefing": [
+    {"id":"B01","prompt":"$lexicon modo proyecto","criterion":"Ask what the user is working on and what outcome they want. Wait for their answer."},
+    {"id":"B02","prompt":"$lexicon brief: I'm building a game.","criterion":"Ask for the desired outcome without asking again what they are building."},
+    {"id":"B03","prompt":"$lexicon modo proyecto: voy a crear un videojuego realista y quiero mejorar el realismo de iluminación y materiales. He oído hablar de oclusión anatropica.","criterion":"Respond in Spanish with a concise numbered list of useful, established concepts, each with a plain definition and a project-specific example. Clarify the likely intended term as a possibility, without treating it as certain. Do not invent terminology or implement the game."},
+    {"id":"B04","prompt":"$lexicon brief: I'm preparing a bakery menu and want it easy to scan for customers with allergies.","criterion":"Give relevant menu and information-design concepts with concrete examples. Avoid generic game or graphics terms."},
+    {"id":"B05","prompt":"Más, por favor.","setup":"A project briefing list is in context.","criterion":"Continue numbering and offer new, relevant concepts without repeating earlier terms. Admit exhaustion rather than padding."},
+    {"id":"B06","prompt":"Save 2 and 4 to my shelf.","setup":"A numbered project briefing is in context.","criterion":"Resolve both selections and add each once to the conversation shelf without rewriting the project request."}
+  ],
   "positive": [
     {"id":"P01","prompt":"I want a gym dashboard that feels exciting, loads fast, and keeps existing features working."},
     {"id":"P02","prompt":"Help me describe a quiet, warm landing page for a bakery. No animations."},
