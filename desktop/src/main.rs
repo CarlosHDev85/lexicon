@@ -7,6 +7,9 @@ mod region;
 #[cfg_attr(target_os = "linux", path = "../linux/screen.rs")]
 mod screen;
 #[cfg(target_os = "linux")]
+#[path = "../linux/launcher.rs"]
+mod launcher;
+#[cfg(target_os = "linux")]
 #[path = "../linux/system.rs"]
 mod system;
 use std::sync::{
@@ -122,7 +125,12 @@ fn confirm_close(window: &Window, count: u32) -> bool {
 
 fn main() {
     #[cfg(target_os = "linux")]
-    system::prepare();
+    {
+        system::prepare();
+        if launcher::run() {
+            return;
+        }
+    }
     let app = tauri::Builder::default();
     #[cfg(target_os = "linux")]
     let app = app.setup(system::setup);

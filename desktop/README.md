@@ -31,10 +31,12 @@ La compilación usa Swift, AppKit y WebKit. No requiere Rust, Python, un servido
 La app usa Rust, Tauri y WebKitGTK, con la misma interfaz y las mismas instrucciones que Windows. Los paquetes son para x86-64 y están probados en Ubuntu 24.04. En una distribución más antigua, compílala en tu equipo.
 
 ```sh
-sudo apt install ./Lexicon_0.1.0_amd64.deb     # Ubuntu y Debian
-sudo dnf install ./Lexicon-0.1.0-1.x86_64.rpm  # Fedora
-chmod +x Lexicon_0.1.0_amd64.AppImage && ./Lexicon_0.1.0_amd64.AppImage
+sudo apt install ./Lexicon_0.1.1_amd64.deb     # Ubuntu y Debian
+sudo dnf install ./Lexicon-0.1.1-1.x86_64.rpm  # Fedora
+chmod +x Lexicon_0.1.1_amd64.AppImage && ./Lexicon_0.1.1_amd64.AppImage
 ```
+
+El instalador añade LexiCon al menú de programas y pone un icono en el escritorio de quien lo instala y de quien tenga la sesión abierta. El AppImage crea ambos la primera vez que se abre. Si borras el icono, no vuelve a aparecer. Al desinstalar el paquete también se quita. Ubuntu muestra iconos en el escritorio, pero GNOME sin extensiones y algunos gestores de ventanas no lo hacen. Ahí, usa el menú de programas.
 
 ### Poner tu clave
 
