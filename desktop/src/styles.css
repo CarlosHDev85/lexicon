@@ -160,6 +160,8 @@ label input,label select { width:90px }
 #keep { margin-top:12px }
 .mini { display:none }
 :root.floating { background:transparent; color-scheme:normal }
+/* WebKitGTK draws its own control and would leave light text on white. */
+.floating select { color-scheme:dark }
 .floating body { padding:4px; gap:5px; max-width:none; font-size:16px }
 .floating header,.floating #stage,.floating .extra,.floating aside>.line,
 .floating #voiceState,.floating #screenState,.floating footer .line:first-child>span { display:none }

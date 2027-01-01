@@ -1,6 +1,6 @@
 # LexiCon Órbita para escritorio
 
-La aplicación de escritorio comparte el diccionario, el estante, el modo stream, la órbita y el chat flotante entre Windows y macOS. Arranca en español y en modo local. Prueba **Probar ejemplo local** o elige **Modo stream → Probar stream local** sin configurar una clave.
+La aplicación de escritorio comparte el diccionario, el estante, el modo stream, la órbita y el chat flotante entre Windows, macOS y Linux. Arranca en español y en modo local. Prueba **Probar ejemplo local** o elige **Modo stream → Probar stream local** sin configurar una clave.
 
 ## macOS
 
@@ -25,6 +25,52 @@ node rhythm-test.mjs
 ```
 
 La compilación usa Swift, AppKit y WebKit. No requiere Rust, Python, un servidor ni descargar el modelo Vosk. La prueba abre una app independiente con datos efímeros en una sesión gráfica. Usa respuestas y píxeles sintéticos, sin acceder a la pantalla, el micrófono ni cuentas reales. Escribe resultados y vistas de la propia app en `target/mac-test/`. Para separar la compilación de la ejecución, usa `npm run mac:test -- --build-only` y abre `target/mac-test/Lexicon.app`. La app de prueba se cierra al terminar y deja el resultado en `result.txt`.
+
+## Linux
+
+La app usa Rust, Tauri y WebKitGTK, con la misma interfaz y las mismas instrucciones que Windows. Los paquetes son para x86-64 y están probados en Ubuntu 24.04. En una distribución más antigua, compílala en tu equipo.
+
+```sh
+sudo apt install ./Lexicon_0.1.0_amd64.deb     # Ubuntu y Debian
+sudo dnf install ./Lexicon-0.1.0-1.x86_64.rpm  # Fedora
+chmod +x Lexicon_0.1.0_amd64.AppImage && ./Lexicon_0.1.0_amd64.AppImage
+```
+
+### Poner tu clave
+
+Pulsa **Conectar clave**, elige el proveedor, pega la clave y pulsa **Guardar y usar clave**. Desde ahí funcionan **Modo proyecto** y **Modo stream**. Al reabrir la app, elige el proveedor y pulsa **Usar clave guardada**.
+
+- La clave se guarda en el llavero del escritorio mediante Secret Service (GNOME Keyring, KWallet o KeePassXC).
+- También se reconocen `ANTHROPIC_API_KEY` y `OPENAI_API_KEY`. LexiCon no copia su valor al llavero y solo las usa cuando pulsas **Usar clave del entorno**.
+- Sin llavero, la clave que escribas queda en memoria hasta cerrar la app. Nunca se escribe en un archivo.
+
+### Diferencias en Linux
+
+- **Chat flotante.** En Wayland la app usa XWayland, porque Wayland no permite que una ventana se coloque ni se mantenga encima por su cuenta. Sin un compositor, los huecos se recortan en lugar de ser transparentes.
+- **Pantalla completa.** Linux no puede excluir una ventana de la captura. LexiCon localiza todas sus ventanas, las tapa de negro antes de codificar la imagen y se detiene si no puede localizarlas. El borde que dibujan algunos escritorios alrededor de la ventana puede quedar visible. GNOME y KDE pueden pedir permiso para capturar.
+- **Una ventana.** En Wayland solo aparecen las apps que usan XWayland. En X11 hace falta un compositor, porque sin él la imagen incluiría lo que tape a esa ventana.
+- **Voz.** Necesita los complementos «good» de GStreamer y el de PipeWire o PulseAudio. El paquete `.deb` los recomienda. El audio no sale del equipo.
+
+### Compilar y probar en Linux
+
+En Ubuntu o Debian, con Node 22, Python 3 y Rust estable:
+
+```sh
+sudo apt install build-essential clang libclang-dev libwebkit2gtk-4.1-dev librsvg2-dev libpipewire-0.3-dev libgbm-dev
+npm ci
+npm run linux        # paquetes en target/release/bundle
+npm run linux:bin    # solo el ejecutable target/release/lexicon
+```
+
+La prueba completa necesita además `webkit2gtk-driver xvfb openbox picom xterm xdotool wmctrl imagemagick x11-utils gnome-keyring dbus` y, para la voz, `pulseaudio gstreamer1.0-pulseaudio gstreamer1.0-plugins-good espeak-ng`.
+
+```sh
+npm run linux:test
+```
+
+Ejecuta las pruebas de Rust, el llavero con un perfil desechable y la app real en una pantalla virtual contra un proveedor simulado en `127.0.0.1`. Cubre la clave, Modo proyecto, Modo stream con memoria, las capturas, el chat flotante, el dictado con una voz sintética y el equipo sin llavero. No usa tus claves, tu pantalla ni tu micrófono, y no genera cargos.
+
+`LEXICON_TEST_API` dirige las consultas a ese proveedor simulado. Solo acepta `http://127.0.0.1:puerto`.
 
 ## Windows
 

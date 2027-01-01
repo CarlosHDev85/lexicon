@@ -8,9 +8,13 @@
     "test": "node project-test.mjs && npm run test:office && npm run build && node test.mjs",
     "test:office": "node office-test.mjs",
     "mac": "node macos/build.mjs",
-    "mac:test": "node macos/build.mjs --test"
+    "mac:test": "node macos/build.mjs --test",
+    "linux:bin": "npm run build && cargo build --release --locked",
+    "linux": "npm run build && tauri build --bundles deb,rpm,appimage -- --locked",
+    "linux:test": "linux/test.sh"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "2.13.1",
     "esbuild": "0.25.10",
     "playwright-core": "1.56.1"
   },

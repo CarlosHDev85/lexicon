@@ -6,7 +6,7 @@ import { cast, localLines, parseStream, streamSample, type Cast, type Mood } fro
 import { Rhythm } from './rhythm'
 import { badge, codes, emote, message } from './emotes'
 import { limit, local, periods, record, sample, voices, type Account, type Ledger } from './logic'
-import { invoke, mac, system, vault } from './native'
+import { invoke, linux, mac, system, vault } from './native'
 import { createOffice } from './office-ui'
 import type { OfficeIntent, OfficeSource } from './office'
 
@@ -61,7 +61,7 @@ async function toggleChat() {
     document.documentElement.classList.toggle('floating',enabled)
     feed.scrollTop = feed.scrollHeight
     scheduleRegion()
-  } catch { notice(mac ? 'Sal de pantalla completa antes de abrir el chat flotante.' : 'No se pudo cambiar el modo de ventana. Abre LexiCon para Windows.') }
+  } catch { notice(mac ? 'Sal de pantalla completa antes de abrir el chat flotante.' : 'No se pudo cambiar el modo de ventana. Abre LexiCon para '+system+'.') }
   finally { button('float').disabled = button('restore').disabled = false }
 }
 button('float').onclick = button('restore').onclick = toggleChat
@@ -663,16 +663,21 @@ options.onclose = () => { field('key').value = ''; el('connectionStatus').textCo
 const provider = el('provider') as HTMLSelectElement
 const keyField = field('key')
 const connectionStatus = el('connectionStatus')
-let checkingKey = false, savedKey = false
+// Linux also says where the key comes from. The other systems only have one place.
+type Saved = boolean|'vault'|'session'|'env'|null
+let checkingKey = false, savedKey:Saved = false
 function keyControls() {
   const local = provider.value === 'local'
   el('cloud').hidden = local || checkingKey
-  button('forget').hidden = !savedKey
-  el('keyInfo').textContent = savedKey ? 'Clave guardada en '+vault+'. Deja el campo vacío para usarla.' :
+  button('forget').hidden = !savedKey || savedKey==='env'
+  el('keyInfo').textContent = savedKey==='env' ? 'Clave encontrada en la variable '+(provider.value==='openai'?'OPENAI':'ANTHROPIC')+'_API_KEY. Deja el campo vacío para usarla.' :
+    savedKey==='session' ? 'No hay un llavero disponible. La clave solo está en memoria hasta que cierres LexiCon.' :
+    savedKey ? 'Clave guardada en '+vault+'. Deja el campo vacío para usarla.' :
     system+' guardará la clave para tu usuario en este equipo.'
   keyField.placeholder = savedKey ? 'Nueva clave para reemplazarla' : 'Clave personal de la API'
   button('connect').textContent = local ? 'Volver al modo local' : checkingKey ? 'Consultando '+vault+'…' :
-    !savedKey ? 'Guardar y usar clave' : keyField.value.trim() ? 'Reemplazar y usar clave' : 'Usar clave guardada'
+    !savedKey ? 'Guardar y usar clave' : keyField.value.trim() ? 'Reemplazar y usar clave' :
+    savedKey==='env' ? 'Usar clave del entorno' : 'Usar clave guardada'
 }
 async function displayProvider() {
   if (checkingKey) return
@@ -684,9 +689,9 @@ async function displayProvider() {
   refresh()
   if (!checkingKey) return
   try {
-    savedKey = await invoke<boolean>('saved_key',{provider:provider.value})
+    savedKey = await invoke<Saved>('saved_key',{provider:provider.value})
   } catch {
-    connectionStatus.textContent = 'No se pudo consultar '+(mac ? vault : 'el Administrador de credenciales de Windows')+'.'
+    connectionStatus.textContent = 'No se pudo consultar '+(mac || linux ? vault : 'el Administrador de credenciales de Windows')+'.'
     provider.value = 'local'
   } finally {
     checkingKey = false
@@ -722,8 +727,8 @@ button('connect').onclick = async () => {
   keyField.value = ''
   try {
     account = await invoke<Account|null>('configure',{provider:provider.value,key})
-    savedKey = !!account
-    connectionStatus.textContent = account ? 'Clave guardada. Se comprobará en tu primer envío.' : 'Modo local. Tus claves siguen guardadas.'
+    savedKey = !!account && (!linux || await invoke<Saved>('saved_key',{provider:provider.value}))
+    connectionStatus.textContent = account ? (savedKey==='session' || savedKey==='env' ? 'Clave en uso.' : 'Clave guardada.')+' Se comprobará en tu primer envío.' : 'Modo local. Tus claves siguen guardadas.'
   } catch (error) {
     account = null
     if (error === 'missing') savedKey = false
@@ -792,6 +797,7 @@ field('scope').onchange = () => { unshare(); refresh() }
 function captureError(error:unknown) {
   if (error==='permission') return 'Permite grabar la pantalla en Ajustes del Sistema → Privacidad y seguridad y vuelve a abrir LexiCon.'
   if (error==='exclude') return system+' no pudo excluir LexiCon. Elige una ventana.'
+  if (error==='compositor') return 'Este escritorio no usa un compositor. Activa uno o elige Pantalla completa.'
   if (error==='other') return 'Minimiza las otras copias de LexiCon antes de compartir la pantalla.'
   return 'Comprueba la ventana o pantalla y vuelve a elegirla.'
 }
@@ -804,7 +810,8 @@ button('choose').onclick = async () => {
     if (generation !== epoch || paused || !options.open || scope!==field('scope').value) return
     choices = list
     el('windows').replaceChildren(...list.map((w,i) => new Option(w.title,String(i))))
-    el('windowStatus').textContent = list.length ? '' : 'No hay fuentes disponibles.'
+    el('windowStatus').textContent = (list.length ? '' : 'No hay fuentes disponibles. ')+
+      (linux && scope!=='monitor' ? 'En Wayland solo aparecen las apps que usan XWayland.' : '')
     refresh()
     el('share').scrollIntoView({block:'nearest'})
   } catch (error) {

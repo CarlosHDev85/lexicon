@@ -54,7 +54,7 @@ The words you pick go on **your shelf**, so you leave every session with a few m
 
 ## Ways to use it
 
-**[LexiCon Órbita for macOS and Windows](desktop/README.md)** · A Spanish desktop companion with a floating chat, local dictionary and simulated stream mode. On macOS 14 or later, run `npm ci` and `npm run mac` in `desktop/` to build a universal Mac app.
+**[LexiCon Órbita for Linux, macOS and Windows](desktop/README.md)** · A Spanish desktop companion with a floating chat, local dictionary and simulated stream mode. On macOS 14 or later, run `npm ci` and `npm run mac` in `desktop/` to build a universal Mac app. On Linux, `npm run linux` builds the `.deb`, `.rpm` and AppImage.
 
 **Codex skill 1.0** · [Download ZIP / Descargar ZIP](https://github.com/CarlosHDev85/lexicon/raw/main/lexicon-1.0.zip) · [Installation, demo and ChatGPT fallback · Instalación y demo](INSTALL.md). Run `node tools/generate-skill-references.mjs` after bank changes and append `--check` to verify parity.
 
