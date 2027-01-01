@@ -1,13 +1,23 @@
 #![windows_subsystem = "windows"]
+#[cfg_attr(target_os = "linux", path = "../linux/credentials.rs")]
 mod credentials;
 mod provider;
+#[cfg_attr(target_os = "linux", path = "../linux/region.rs")]
 mod region;
+#[cfg_attr(target_os = "linux", path = "../linux/screen.rs")]
 mod screen;
+#[cfg(target_os = "linux")]
+#[path = "../linux/launcher.rs"]
+mod launcher;
+#[cfg(target_os = "linux")]
+#[path = "../linux/system.rs"]
+mod system;
 use std::sync::{
     atomic::{AtomicU32, Ordering},
     Mutex,
 };
 use tauri::{LogicalSize, Manager, PhysicalPosition, PhysicalSize, Window, WindowEvent};
+#[cfg(windows)]
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     MessageBoxW, IDOK, MB_DEFBUTTON2, MB_ICONWARNING, MB_OKCANCEL,
 };
@@ -86,6 +96,7 @@ fn office_reminders(count: u32, state: tauri::State<AtomicU32>) {
     state.store(count, Ordering::Relaxed);
 }
 
+#[cfg(windows)]
 fn confirm_close(window: &Window, count: u32) -> bool {
     let Ok(owner) = window.hwnd() else {
         return false;
@@ -113,15 +124,31 @@ fn confirm_close(window: &Window, count: u32) -> bool {
 }
 
 fn main() {
-    tauri::Builder::default()
+    #[cfg(target_os = "linux")]
+    {
+        system::prepare();
+        if launcher::run() {
+            return;
+        }
+    }
+    let app = tauri::Builder::default();
+    #[cfg(target_os = "linux")]
+    let app = app.setup(system::setup);
+    app
         .manage(provider::Vault::default())
         .manage(Mutex::new(Layout::default()))
         .manage(AtomicU32::new(0))
         .on_window_event(|window, event| {
             if let WindowEvent::CloseRequested { api, .. } = event {
                 let count = window.state::<AtomicU32>().load(Ordering::Relaxed);
+                #[cfg(windows)]
                 if count > 0 && !confirm_close(window, count) {
                     api.prevent_close();
+                }
+                #[cfg(target_os = "linux")]
+                if count > 0 {
+                    api.prevent_close();
+                    system::confirm_close(window, count);
                 }
             }
         })

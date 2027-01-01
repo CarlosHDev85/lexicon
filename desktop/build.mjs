@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, copyFileSync, writeFileSync } from 'node:fs'
 
 mkdirSync('dist', {recursive: true})
-if (!existsSync('dist/es-0.42.tar.gz')) execFileSync('python', ['model.py'])
+if (!existsSync('dist/es-0.42.tar.gz')) execFileSync(process.platform==='win32' ? 'python' : 'python3', ['model.py'])
 // Serve the bundled Emscripten worker as its own local asset. Its bindings
 // generate JS at runtime, while the main document forbids eval and blob URLs.
 const vosk = readFileSync('node_modules/vosk-browser/dist/vosk.js', 'utf8')

@@ -5,12 +5,11 @@ edition = "2021"
 license = "MIT"
 
 [build-dependencies]
-tauri-build = "2"
+tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = "2"
+tauri = { version = "2", features = [] }
 tauri-runtime = "2"
-windows-sys = { version = "0.61", features = ["Win32_Graphics_Gdi", "Win32_Security_Credentials", "Win32_UI_WindowsAndMessaging"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.11"
@@ -19,6 +18,14 @@ reqwest = { version = "0.12", default-features = false, features = ["json", "rus
 xcap = { version = "0.10", features = ["wgc"] }
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 base64 = "0.22"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Graphics_Gdi", "Win32_Security_Credentials", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+webkit2gtk = { version = "3.1", features = ["v2_8"] }
+secret-service = { version = "6", features = ["crypto-rust"] }
 
 [profile.release]
 opt-level = 1

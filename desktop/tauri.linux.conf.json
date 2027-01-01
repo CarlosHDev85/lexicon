@@ -1,0 +1,51 @@
+{
+  "version": "0.1.1",
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/256x256.png"
+    ],
+    "category": "Utility",
+    "license": "MIT",
+    "shortDescription": "Diccionario vivo para tus prompts",
+    "linux": {
+      "deb": {
+        "section": "utils",
+        "recommends": [
+          "gnome-keyring | kwalletmanager",
+          "gstreamer1.0-plugins-good",
+          "gstreamer1.0-pipewire | gstreamer1.0-pulseaudio",
+          "libglib2.0-bin"
+        ],
+        "depends": [
+          "libgbm1",
+          "libwayland-client0"
+        ],
+        "files": {
+          "/usr/share/doc/lexicon/LICENSE": "../LICENSE",
+          "/usr/share/doc/lexicon/LICENSE-APACHE-2.0": "LICENSE-APACHE-2.0"
+        },
+        "postInstallScript": "linux/postinst.sh",
+        "preRemoveScript": "linux/prerm.sh"
+      },
+      "rpm": {
+        "files": {
+          "/usr/share/doc/lexicon/LICENSE": "../LICENSE",
+          "/usr/share/doc/lexicon/LICENSE-APACHE-2.0": "LICENSE-APACHE-2.0"
+        },
+        "postInstallScript": "linux/postinst.sh",
+        "preRemoveScript": "linux/prerm.sh"
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    }
+  }
+}

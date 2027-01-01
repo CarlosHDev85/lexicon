@@ -10,8 +10,9 @@ declare global {
 
 const bridge = window.webkit?.messageHandlers?.lexicon
 export const mac = !!bridge
-export const system = mac ? 'macOS' : 'Windows'
-export const vault = mac ? 'el Llavero de macOS' : 'Windows'
+export const linux = !mac && /Linux/.test(navigator.userAgent)
+export const system = mac ? 'macOS' : linux ? 'Linux' : 'Windows'
+export const vault = mac ? 'el Llavero de macOS' : linux ? 'el llavero de Linux' : 'Windows'
 
 export async function invoke<T>(cmd:string,args:object = {}):Promise<T> {
   if (!bridge) return window.__TAURI__.core.invoke<T>(cmd,args)

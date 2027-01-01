@@ -16,7 +16,8 @@ pub struct Account {
 }
 pub type Vault = Mutex<Option<Account>>;
 
-#[tauri::command]
+// Off the main thread, because a Linux keyring can wait for its unlock prompt.
+#[tauri::command(async)]
 pub fn configure(
     provider: String,
     key: String,
@@ -58,7 +59,7 @@ pub fn configure(
     Ok(info)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn forget_key(provider: &str, vault: tauri::State<Vault>) -> Result<bool, &'static str> {
     let mut account = vault.lock().map_err(|_| "storage")?;
     Credential::for_provider(provider)?.remove()?;
@@ -241,6 +242,54 @@ fn reply(data: &Value) -> Option<&str> {
         .find_map(|block| block["text"].as_str())
 }
 
+fn address(model: &str) -> String {
+    let (origin, path) = if model == OPENAI {
+        ("https://api.openai.com", "/v1/responses")
+    } else {
+        ("https://api.anthropic.com", "/v1/messages")
+    };
+    #[cfg(target_os = "linux")]
+    if let Some(local) = std::env::var("LEXICON_TEST_API").ok().and_then(|v| loopback(&v)) {
+        return local + path;
+    }
+    origin.to_owned() + path
+}
+
+// Tests drive the shipped binary against a simulated provider. Only a numeric
+// port on this computer is accepted, so the key cannot be sent anywhere else.
+#[cfg(target_os = "linux")]
+fn loopback(value: &str) -> Option<String> {
+    let port: u16 = value.strip_prefix("http://127.0.0.1:")?.parse().ok()?;
+    Some(format!("http://127.0.0.1:{port}"))
+}
+
+async fn exchange(url: &str, model: &str, key: &str, body: &Value) -> Result<Value, &'static str> {
+    let client = Client::builder()
+        .timeout(Duration::from_secs(40))
+        .redirect(reqwest::redirect::Policy::none())
+        .retry(reqwest::retry::never())
+        .build()
+        .map_err(|_| "network")?;
+    let request = if model == OPENAI {
+        client.post(url).bearer_auth(key)
+    } else {
+        client
+            .post(url)
+            .header("anthropic-version", "2026-10-21")
+            .header("x-api-key", key)
+    };
+    let response = request.json(body).send().await.map_err(|_| "network")?;
+    if response.status().is_client_error() {
+        return Err("rejected");
+    }
+    response
+        .error_for_status()
+        .map_err(|_| "network")?
+        .json::<Value>()
+        .await
+        .map_err(|_| "network")
+}
+
 #[tauri::command]
 pub async fn consult(
     id: String,
@@ -253,37 +302,13 @@ pub async fn consult(
     if text.is_empty() && jpeg.is_none() {
         return Err("empty");
     }
-    let client = Client::builder()
-        .timeout(Duration::from_secs(40))
-        .redirect(reqwest::redirect::Policy::none())
-        .retry(reqwest::retry::never())
-        .build()
-        .map_err(|_| "network")?;
-    let request = {
+    let (model, key) = {
         let guard = vault.lock().map_err(|_| "key")?;
         let a = guard.as_ref().filter(|a| a.id == id).ok_or("key")?;
-        let req = if a.model == OPENAI {
-            client
-                .post("https://api.openai.com/v1/responses")
-                .bearer_auth(a.key.as_str())
-        } else {
-            client
-                .post("https://api.anthropic.com/v1/messages")
-                .header("anthropic-version", "2026-10-21")
-                .header("x-api-key", a.key.as_str())
-        };
-        req.json(&payload(a.model, &text, jpeg.as_deref(), stream.as_ref(), project.unwrap_or(false))?)
+        (a.model, a.key.clone())
     };
-    let response = request.send().await.map_err(|_| "network")?;
-    if response.status().is_client_error() {
-        return Err("rejected");
-    }
-    let data = response
-        .error_for_status()
-        .map_err(|_| "network")?
-        .json::<Value>()
-        .await
-        .map_err(|_| "network")?;
+    let body = payload(model, &text, jpeg.as_deref(), stream.as_ref(), project.unwrap_or(false))?;
+    let data = exchange(&address(model), model, &key, &body).await?;
     Ok(json!({"reply":reply(&data).unwrap_or(""),"usd":usd(&data)}))
 }
 
@@ -459,5 +484,93 @@ mod tests {
         assert!(request(&stream).is_err());
         stream.office = None;
         assert!(request(&stream).is_err());
+    }
+
+    // Answers one request over a real socket and returns what the client sent.
+    fn server(status: &str, answer: &str) -> (String, std::thread::JoinHandle<(String, Value)>) {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        let response = format!(
+            "HTTP/1.1 {status}\r\nLocation: http://127.0.0.1:9/\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{answer}",
+            answer.len()
+        );
+        let thread = std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            let mut data = Vec::new();
+            let mut chunk = [0; 4096];
+            loop {
+                let size = socket.read(&mut chunk).unwrap();
+                data.extend_from_slice(&chunk[..size]);
+                let text = String::from_utf8_lossy(&data).into_owned();
+                let Some((head, body)) = text.split_once("\r\n\r\n") else { continue };
+                let head = head.to_lowercase();
+                let length = head
+                    .lines()
+                    .find_map(|l| l.strip_prefix("content-length: "))
+                    .unwrap()
+                    .parse::<usize>()
+                    .unwrap();
+                if body.len() >= length {
+                    socket.write_all(response.as_bytes()).unwrap();
+                    return (head, serde_json::from_str(body).unwrap());
+                }
+            }
+        });
+        (url, thread)
+    }
+
+    fn send(url: &str, model: &str, body: &Value) -> Result<Value, &'static str> {
+        tauri::async_runtime::block_on(exchange(url, model, "sk-synthetic", body))
+    }
+
+    #[test]
+    fn sends_the_stream_request_and_reads_the_answer() {
+        let stream: Stream =
+            serde_json::from_value(json!({"voices":["voz A"],"feature":true,"mood":"mix"})).unwrap();
+        for (model, path, auth, answer) in [
+            (OPENAI, "/v1/responses", "authorization: bearer sk-synthetic",
+             json!({"model":OPENAI,"output":[{"type":"message","content":[{"text":"ok"}]}],
+                    "usage":{"input_tokens":1000,"input_tokens_details":{"cached_tokens":0},"output_tokens":100}})),
+            (CLAUDE, "/v1/messages", "x-api-key: sk-synthetic",
+             json!({"model":CLAUDE,"content":[{"type":"text","text":"ok"}],
+                    "usage":{"input_tokens":1000,"output_tokens":100}})),
+        ] {
+            let body = payload(model, "proyecto nuevo", None, Some(&stream), false).unwrap();
+            let (url, thread) = server("200 OK", &answer.to_string());
+            let data = send(&(url + path), model, &body).unwrap();
+            let (head, received) = thread.join().unwrap();
+            assert!(head.starts_with(&format!("post {path} http/1.1")));
+            assert!(head.contains(auth));
+            assert_eq!(head.contains("anthropic-version: 2026-10-21"), model == CLAUDE);
+            assert_eq!(received, body);
+            assert_eq!(reply(&data), Some("ok"));
+            assert_eq!(usd(&data), Some(0.00015));
+        }
+    }
+
+    #[test]
+    fn separates_rejections_from_answers_with_unknown_cost() {
+        for (status, answer, expected) in [
+            ("401 Unauthorized", "{}", "rejected"),
+            ("429 Too Many Requests", "{}", "rejected"),
+            ("302 Found", "<html>", "network"),
+            ("529 Overloaded", "{}", "network"),
+            ("200 OK", "not json", "network"),
+        ] {
+            let (url, thread) = server(status, answer);
+            assert_eq!(send(&url, CLAUDE, &json!({})), Err(expected), "{status}");
+            thread.join().unwrap();
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_test_address_only_accepts_this_computer() {
+        assert_eq!(loopback("http://127.0.0.1:8080"), Some("http://127.0.0.1:8080".into()));
+        for value in ["", "http://127.0.0.1", "http://127.0.0.1:80@evil.test", "http://127.0.0.1:80/x",
+                      "https://api.evil.test", "http://127.0.0.1.evil.test:80", "http://localhost:80"] {
+            assert_eq!(loopback(value), None, "{value}");
+        }
     }
 }
